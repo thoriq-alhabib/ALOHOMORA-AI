@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "sumber": "SiakadCloud UPGRISBA — list_berita (Kalender Akademik 2026 Ganjil tidak memuat data kegiatan)",
+    "prodi": "S1 Sains Data — UPGRISBA",
+    "status_data": "Data asli daftar pengumuman (isi detail panduan belum tersedia di file list_berita)",
+    "diperbarui": "2026-12-29",
+    "catatan": "Berisi 2 pengumuman dari halaman daftar (list_berita) SiakadCloud per Juni 2025. File Kalender Akademik_2.html periode 2026 Ganjil tidak memuat data kegiatan. Lengkapi kolom isi dan tenggat setelah membuka tombol Detail (ikon mata) di SiakadCloud atau menambahkan jadwal dari kalender akademik resmi."
+  },
+  "items": [
+    {
+      "id": "P01",
+      "id_siakad": "2",
+      "judul": "Cara Pembayaran Kuliah melalui Bank BTN",
+      "isi": "Detail isi pengumuman belum tersedia pada file daftar pengumuman (list_berita). Silakan buka menu Jadwal > Pengumuman di SiakadCloud UPGRISBA (ID 2) untuk melihat panduan lengkap.",
+      "penulis": "Adelia Purvita Sari",
+      "tanggal": "2025-06-26",
+      "waktu": "11:07:15",
+      "tenggat": null
+    },
+    {
+      "id": "P02",
+      "id_siakad": "1",
+      "judul": "Cara Pembayaran Kuliah melalui Bank Mandiri",
+      "isi": "Detail isi pengumuman belum tersedia pada file daftar pengumuman (list_berita). Silakan buka menu Jadwal > Pengumuman di SiakadCloud UPGRISBA (ID 1) untuk melihat panduan lengkap.",
+      "penulis": "Adelia Purvita Sari",
+      "tanggal": "2025-06-25",
+      "waktu": "15:44:24",
+      "tenggat": null
+    }
+  ]
+}

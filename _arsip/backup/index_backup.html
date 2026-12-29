@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALOHOMORA AI - Asisten Akademik Sains Data UPGRISBA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold-bright: #f2da8a;
+      --gold-mid: #d3b15b;
+      --gold-deep: #a98332;
+      --gold-line: rgba(214, 179, 93, 0.72);
+      --gold-soft: rgba(214, 179, 93, 0.28);
+      --glow-rgb: 212, 175, 55;
+      --navy-bg: #11192a;
+      --navy-panel: #182235;
+      --sidebar-bg: #121a2b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #f3efe4;
+      background:
+        radial-gradient(ellipse 68% 52% at 56% 18%, #1f2d47 0%, #131c2e 52%, #0c1220 100%);
+      overflow: hidden;
+    }
+
+    .font-magic { font-family: 'Cinzel', serif; }
+
+    /* Lapisan bintang halus + sparkles lokal */
+    .starfield-layer {
+      background-image:
+        radial-gradient(1px 1px at 14% 20%, rgba(255, 244, 204, 0.65) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 78% 12%, rgba(255, 236, 173, 0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 42% 38%, rgba(255, 255, 255, 0.4) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 66% 28%, rgba(255, 232, 160, 0.5) 50%, transparent 100%),
+        radial-gradient(1px 1px at 28% 72%, rgba(255, 240, 195, 0.45) 50%, transparent 100%),
+        radial-gradient(1px 1px at 88% 62%, rgba(255, 240, 195, 0.45) 50%, transparent 100%),
+        radial-gradient(1.2px 1.2px at 52% 84%, rgba(255, 236, 173, 0.4) 50%, transparent 100%),
+        radial-gradient(1px 1px at 9% 54%, rgba(255, 255, 255, 0.35) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .sparkles-layer {
+      background-image: url("{{ url_for('static', filename='img/sparkles-bg.png', v='3') }}");
+      background-size: cover;
+      background-position: center;
+      mix-blend-mode: screen;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+
+    /* Sidebar */
+    .sidebar-surface {
+      background: linear-gradient(180deg, #161f31 0%, #101726 100%);
+      border-right: 1px solid rgba(214, 179, 93, 0.28);
+      box-shadow: inset -1px 0 0 rgba(214, 179, 93, 0.08);
+    }
+
+    .topbar-surface {
+      background: linear-gradient(180deg, rgba(19, 27, 44, 0.94) 0%, rgba(15, 22, 37, 0.88) 100%);
+      border-bottom: 1px solid rgba(214, 179, 93, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Pendaran lambang bebas (tanpa lingkaran) */
+    .crest-hero-glow {
+      background: radial-gradient(circle, rgba(var(--glow-rgb), 0.36) 0%, rgba(var(--glow-rgb), 0.12) 42%, transparent 72%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .crest-blend {
+      mix-blend-mode: lighten;
+      filter: drop-shadow(0 0 14px rgba(var(--glow-rgb), 0.38));
+    }
+
+    /* Bingkai chamfered outer gold + inner dark */
+    .chamfer-shell {
+      position: relative;
+      filter: drop-shadow(0 0 12px rgba(var(--glow-rgb), 0.12));
+    }
+
+    .chamfer-outer {
+      clip-path: polygon(
+        8px 0%, calc(100% - 8px) 0%,
+        100% 8px, 100% calc(100% - 8px),
+        calc(100% - 8px) 100%, 8px 100%,
+        0% calc(100% - 8px), 0% 8px
+      );
+      background: linear-gradient(135deg, rgba(242, 218, 138, 0.78), rgba(169, 131, 50, 0.45), rgba(242, 218, 138, 0.78));
+      padding: 1px;
+    }
+
+    .chamfer-inner {
+      clip-path: polygon(
+        7px 0%, calc(100% - 7px) 0%,
+        100% 7px, 100% calc(100% - 7px),
+        calc(100% - 7px) 100%, 7px 100%,
+        0% calc(100% - 7px), 0% 7px
+      );
+      background: linear-gradient(180deg, rgba(27, 37, 56, 0.94) 0%, rgba(18, 26, 43, 0.94) 100%);
+    }
+
+    /* Bingkai ganda chamfer untuk kartu utama & input */
+    .ornate-outer {
+      clip-path: polygon(
+        10px 0%, calc(100% - 10px) 0%,
+        100% 10px, 100% calc(100% - 10px),
+        calc(100% - 10px) 100%, 10px 100%,
+        0% calc(100% - 10px), 0% 10px
+      );
+      background: linear-gradient(135deg, rgba(242, 218, 138, 0.85), rgba(169, 131, 50, 0.42), rgba(242, 218, 138, 0.82));
+      padding: 1px;
+    }
+
+    .ornate-mid {
+      clip-path: polygon(
+        9px 0%, calc(100% - 9px) 0%,
+        100% 9px, 100% calc(100% - 9px),
+        calc(100% - 9px) 100%, 9px 100%,
+        0% calc(100% - 9px), 0% 9px
+      );
+      background: linear-gradient(180deg, rgba(24, 34, 52, 0.95) 0%, rgba(16, 23, 38, 0.96) 100%);
+      padding: 3px;
+    }
+
+    .ornate-inner {
+      clip-path: polygon(
+        7px 0%, calc(100% - 7px) 0%,
+        100% 7px, 100% calc(100% - 7px),
+        calc(100% - 7px) 100%, 7px 100%,
+        0% calc(100% - 7px), 0% 7px
+      );
+      border: 1px solid rgba(214, 179, 93, 0.34);
+      background:
+        radial-gradient(ellipse 55% 45% at 15% 0%, rgba(var(--glow-rgb), 0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 45% at 88% 100%, rgba(var(--glow-rgb), 0.11) 0%, transparent 70%),
+        linear-gradient(180deg, rgba(31, 41, 61, 0.9) 0%, rgba(20, 28, 45, 0.92) 100%);
+    }
+
+    /* Tombol gradien emas pill */
+    .gold-pill-btn {
+      background: linear-gradient(180deg, #f5e096 0%, #dfc063 52%, #bf9534 100%);
+      color: #1c1608;
+      box-shadow: inset 0 1px 0 rgba(255, 250, 224, 0.75), 0 2px 10px rgba(0, 0, 0, 0.32), 0 0 14px rgba(var(--glow-rgb), 0.24);
+    }
+
+    .gold-pill-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Bingkai tombol Sesi Baru */
+    .newchat-frame {
+      clip-path: polygon(
+        7px 0%, calc(100% - 7px) 0%,
+        100% 7px, 100% calc(100% - 7px),
+        calc(100% - 7px) 100%, 7px 100%,
+        0% calc(100% - 7px), 0% 7px
+      );
+      background: linear-gradient(135deg, rgba(242, 218, 138, 0.75), rgba(169, 131, 50, 0.45), rgba(242, 218, 138, 0.75));
+      padding: 1px;
+    }
+
+    .newchat-inner {
+      clip-path: polygon(
+        6px 0%, calc(100% - 6px) 0%,
+        100% 6px, 100% calc(100% - 6px),
+        calc(100% - 6px) 100%, 6px 100%,
+        0% calc(100% - 6px), 0% 6px
+      );
+      background: #141c2c;
+      padding: 3px;
+    }
+
+    .starter-btn {
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .starter-btn:hover {
+      filter: drop-shadow(0 0 14px rgba(var(--glow-rgb), 0.28));
+      transform: translateY(-1px);
+    }
+
+    .starter-btn:hover .chamfer-inner {
+      background: linear-gradient(180deg, rgba(39, 51, 74, 0.96) 0%, rgba(25, 34, 54, 0.96) 100%);
+    }
+
+    .card-subbox {
+      background: linear-gradient(180deg, rgba(46, 51, 63, 0.56) 0%, rgba(33, 39, 52, 0.52) 100%);
+      border: 1px solid rgba(214, 179, 93, 0.26);
+    }
+
+    .warning-bar {
+      background: linear-gradient(90deg, rgba(114, 88, 36, 0.58) 0%, rgba(92, 70, 29, 0.46) 100%);
+      border: 1px solid rgba(214, 179, 93, 0.28);
+    }
+
+    .wand-graphic {
+      mix-blend-mode: screen;
+      transform: rotate(-36deg);
+      filter: drop-shadow(0 0 10px rgba(255, 224, 130, 0.72));
+    }
+
+    /* Bintang 4 titik sudut */
+    .sparkle-star {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 4;
+      filter: drop-shadow(0 0 5px rgba(255, 232, 150, 0.95));
+    }
+
+    #chat-container {
+      scrollbar-gutter: stable both-edges;
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(214, 179, 93, 0.3); border-radius: 999px; }
+
+    @media (min-height: 820px) {
+      .hero-crest-wrap { width: 104px; height: 104px; }
+      .hero-heading { font-size: 1.25rem; }
+      .main-flow { gap: 15px; }
+    }
+  </style>
+</head>
+<body class="flex relative selection:bg-amber-500/30 selection:text-amber-100">
+
+  <!-- Lapisan Bintang & Sparkle -->
+  <div class="starfield-layer fixed inset-0 z-0"></div>
+  <div class="sparkles-layer fixed inset-0 z-0"></div>
+
+  <!-- Backdrop Mobile -->
+  <div id="mobile-backdrop" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-black/60 z-20 md:hidden"></div>
+
+  <!-- Sidebar Kiri -->
+  <aside id="sidebar" class="sidebar-surface fixed md:static inset-y-0 left-0 z-30 w-[238px] -translate-x-full md:translate-x-0 transition-transform duration-200 flex flex-col justify-between px-3.5 py-3.5 shrink-0">
+    <div>
+      <div class="flex items-center justify-between md:hidden mb-3">
+        <span class="font-magic text-xs text-[#f2da8a] font-bold tracking-wide">Menu Akademik</span>
+        <button type="button" onclick="toggleSidebar(false)" class="text-slate-300 hover:text-amber-200 text-lg px-2" aria-label="Tutup menu">&times;</button>
+      </div>
+
+      <!-- Tombol + Sesi Baru / New Chat -->
+      <div class="relative mb-5">
+        <svg class="sparkle-star -top-2 left-1/2 -translate-x-1/2 w-3 h-3" viewBox="0 0 24 24" fill="#fff1b8"><path d="M12 1l2.2 8.2L22 12l-7.8 2.8L12 23l-2.2-8.2L2 12l7.8-2.8z"/></svg>
+        <div class="newchat-frame">
+          <div class="newchat-inner">
+            <button type="button" onclick="resetChat()" class="gold-pill-btn w-full py-2 px-3 rounded-full text-[12.5px] font-semibold flex items-center justify-center gap-1.5 transition">
+              <span class="text-sm font-bold leading-none">+</span>
+              <span>Sesi Baru / New Chat</span>
+            </button>
+          </div>
+        </div>
+        <svg class="sparkle-star -bottom-2 left-[42%] w-2.5 h-2.5" viewBox="0 0 24 24" fill="#ffe79e"><path d="M12 1l2.2 8.2L22 12l-7.8 2.8L12 23l-2.2-8.2L2 12l7.8-2.8z"/></svg>
+      </div>
+
+      <!-- Pintasan Layanan Sesuai Rancangan RPS -->
+      <nav class="space-y-4 overflow-y-auto max-h-[58vh] pr-0.5 text-[12.5px]">
+        <div>
+          <p class="text-[11px] font-medium text-[#cbb170] px-2 mb-1.5">Pintasan Utama</p>
+          <button type="button" onclick="sendStarter('Jadwal kuliah hari ini apa saja?')" class="w-full text-left px-2.5 py-2 rounded-[4px] bg-[#413f36]/85 border border-[#c9b06b]/15 text-[#f4efe2] font-medium truncate hover:bg-[#4e4a3d]/90 transition">
+            Jadwal Kuliah &amp; Ruangan
+          </button>
+        </div>
+
+        <div class="space-y-0.5">
+          <p class="text-[11px] font-medium text-[#cbb170] px-2 mb-1">Layanan &amp; Pakar</p>
+          <button type="button" onclick="sendStarter('Bagaimana cara mengajukan cuti?')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#cfd5e0] hover:bg-white/5 hover:text-[#f4efe2] truncate transition">
+            Syarat Cuti &amp; Cek Berkas
+          </button>
+          <button type="button" onclick="sendStarter('Apa syarat mengisi KRS?')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#cfd5e0] hover:bg-white/5 hover:text-[#f4efe2] truncate transition">
+            Prosedur KRS &amp; Administrasi
+          </button>
+          <button type="button" onclick="sendStarter('Jam konsultasi dosen pembimbing kapan?')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#cfd5e0] hover:bg-white/5 hover:text-[#f4efe2] truncate transition">
+            Info Dosen &amp; Konsultasi
+          </button>
+        </div>
+
+        <div class="space-y-0.5">
+          <p class="text-[11px] font-medium text-[#cbb170] px-2 mb-1">Modul AI &amp; Info</p>
+          <button type="button" onclick="sendStarter('Rute terpendek antar gedung kampus')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#cfd5e0] hover:bg-white/5 hover:text-[#f4efe2] truncate transition">
+            Rute Gedung Kampus (A*)
+          </button>
+          <button type="button" onclick="sendStarter('Rekomendasi waktu bimbingan tanpa bentrok')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#cfd5e0] hover:bg-white/5 hover:text-[#f4efe2] truncate transition">
+            Optimasi Bimbingan (GA)
+          </button>
+          <button type="button" onclick="sendStarter('Status antrean dan prioritas layanan')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#cfd5e0] hover:bg-white/5 hover:text-[#f4efe2] truncate transition">
+            Prioritas Antrean (Fuzzy)
+          </button>
+          <button type="button" onclick="sendStarter('Ada pengumuman terbaru?')" class="w-full text-left px-2.5 py-1.5 rounded-[4px] text-[#cfd5e0] hover:bg-white/5 hover:text-[#f4efe2] truncate transition">
+            Pengumuman Terbaru
+          </button>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Footer Sidebar -->
+    <div class="space-y-1.5 pt-2 relative">
+      <!-- Toggle Badge Intent & Model -->
+      <label class="flex items-center justify-between px-1.5 py-1.5 rounded-md hover:bg-white/5 cursor-pointer select-none transition">
+        <span class="flex items-center gap-2.5 text-[12.5px] text-[#d9dde6]">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.5L4.5 5.3v6.2c0 4.6 3.2 8.7 7.5 10 4.3-1.3 7.5-5.4 7.5-10V5.3L12 2.5z" fill="#1d273b" stroke="#d4af55" stroke-width="1.4"/>
+            <path d="M12 3.8v7.6H5.8V6.2L12 3.8z" fill="#b43c3c"/>
+            <path d="M12 3.8v7.6h6.2V6.2L12 3.8z" fill="#2f6f4e"/>
+            <path d="M12 11.4v8.6c-3.4-1.2-6-4.5-6.2-8.6H12z" fill="#d4a63d"/>
+            <path d="M12 11.4v8.6c3.4-1.2 6-4.5 6.2-8.6H12z" fill="#2c5c9c"/>
+          </svg>
+          <span>Badge Intent &amp; Model</span>
+        </span>
+        <span class="relative inline-flex items-center shrink-0">
+          <input id="toggle-meta" type="checkbox" checked onchange="applyMetaVisibility()" class="sr-only peer">
+          <span class="w-8 h-[18px] bg-[#374151] peer-checked:bg-[#5c626d] rounded-full transition-colors border border-white/10"></span>
+          <span class="absolute left-[2px] w-[14px] h-[14px] bg-[#f4f1ea] rounded-full shadow transition-transform peer-checked:translate-x-[14px]"></span>
+        </span>
+      </label>
+
+      <!-- Status 6 Modul Wajib RPS -->
+      <button type="button" onclick="toggleModulesPopover(event)" class="w-full flex items-center justify-between px-1.5 py-1.5 rounded-md hover:bg-white/5 text-[12.5px] text-[#d9dde6] transition">
+        <span class="flex items-center gap-2.5">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20L15.5 8.5" stroke="#d5a94c" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M15.5 8.5L18.5 5.5" stroke="#fff3c4" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M17 2.5l.6 1.9L19.5 5l-1.9.6L17 7.5l-.6-1.9L14.5 5l1.9-.6z" fill="#f6df8f"/>
+            <circle cx="11" cy="5.5" r="0.9" fill="#f6df8f"/>
+            <circle cx="20.5" cy="9.5" r="0.8" fill="#ffe9a6"/>
+          </svg>
+          <span>Modul AI (6 RPS)</span>
+        </span>
+        <svg class="w-3.5 h-3.5 text-[#a2aabc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+
+      <!-- Popover 6 Modul Wajib -->
+      <div id="modules-popover" class="hidden absolute bottom-[92px] left-1 right-1 z-40 rounded-lg bg-[#162033] border border-[#d4af55]/45 p-2.5 shadow-2xl space-y-1.5 text-[11px]">
+        <p class="text-[10px] uppercase tracking-wider text-[#cbb170] pb-1 border-b border-white/10">6 Modul Wajib SDT16016</p>
+        <div class="flex justify-between gap-2"><span class="text-slate-200">1. Agen Tujuan (M2)</span><span class="text-emerald-400">Aktif</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-200">2. Rute A* vs BFS (M3–6)</span><span class="text-slate-400">Integrasi</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-200">3. Pakar &amp; Fuzzy (M7)</span><span class="text-amber-300">Parsial</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-200">4. Intent TF/PyTorch (M9–10)</span><span class="text-amber-300">Starter</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-200">5. Optimasi GA (M11–12)</span><span class="text-slate-400">Integrasi</span></div>
+        <div class="flex justify-between gap-2"><span class="text-slate-200">6. Pembanding SVM (M13–14)</span><span class="text-slate-400">Integrasi</span></div>
+      </div>
+
+      <div class="border-t border-white/10 my-1.5"></div>
+
+      <!-- Profil Tim Sains Data -->
+      <button type="button" onclick="toggleStudentInfo(event)" class="w-full flex items-center justify-between px-1.5 py-1.5 rounded-md hover:bg-white/5 text-[12.5px] text-[#e6eaf2] transition">
+        <span class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-full bg-[#e6dfd1] border border-[#d4af55]/60 flex items-center justify-center overflow-hidden shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="9.2" r="3.4" fill="#2d2622"/>
+              <path d="M6.5 19.5c.8-3.4 3-5.2 5.5-5.2s4.7 1.8 5.5 5.2" fill="#232a3b"/>
+              <path d="M9.6 14.8l2.4 2.8 2.4-2.8" stroke="#d4af55" stroke-width="1.2"/>
+            </svg>
+          </span>
+          <span class="font-medium">Tim Sains Data</span>
+        </span>
+        <svg class="w-3.5 h-3.5 text-[#a2aabc]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+      </button>
+
+      <!-- Info Popover Tim -->
+      <div id="student-popover" class="hidden absolute bottom-[52px] left-1 right-1 z-40 rounded-lg bg-[#162033] border border-[#d4af55]/45 p-3 shadow-2xl text-[11px] text-slate-200 space-y-1">
+        <p class="font-semibold text-[#f2da8a]">Sains Data • UPGRISBA</p>
+        <p class="text-slate-300 leading-snug">M. Thoriq Al Habib, Siti Nurhaliza Firsha, M. Hagil Ramdan</p>
+        <p class="text-slate-400">SDT16016 • Proposal M15, Demo M16</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Area Utama -->
+  <main class="flex-1 flex flex-col relative h-full z-10 min-w-0">
+
+    <!-- Header Atas -->
+    <header class="topbar-surface h-[56px] flex items-center justify-between px-4 md:px-6 sticky top-0 z-10 shrink-0">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" onclick="toggleSidebar(true)" class="md:hidden w-8 h-8 rounded-md bg-white/5 border border-[#d4af55]/35 text-[#f2da8a] flex items-center justify-center shrink-0" aria-label="Buka menu">
+          ☰
+        </button>
+
+        <!-- Lambang Header (Bebas Tanpa Lingkaran) -->
+        <div class="w-9 h-9 flex items-center justify-center shrink-0">
+          <img src="{{ url_for('static', filename='img/crest.png', v='3') }}" alt="Lambang" class="w-full h-full object-contain crest-blend" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+          <svg class="w-8 h-8 hidden" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4.5 5v6.5c0 4.6 3.2 8.8 7.5 10.5 4.3-1.7 7.5-5.9 7.5-10.5V5L12 2z" fill="#222d44" stroke="#d4af55" stroke-width="1.4"/>
+            <text x="12" y="15" text-anchor="middle" fill="#f2da8a" font-size="8.2" font-family="Cinzel, serif" font-weight="700">SD</text>
+          </svg>
+        </div>
+
+        <div class="min-w-0 leading-tight">
+          <h1 class="font-magic text-[13.5px] md:text-[16px] font-bold text-[#f4e4b5] tracking-wide truncate">ALOHOMORA AI - Asisten Akademik Sains Data</h1>
+          <p class="text-[10.5px] text-[#aeb9cc] flex items-center gap-1.5 mt-0.5 truncate">
+            <span class="w-2 h-2 rounded-full bg-[#38d391] shadow-[0_0_6px_#38d391] shrink-0"></span>
+            <span>Online • Agen Berbasis Tujuan &amp; Data JSON Real-Time</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Kanan Header -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:block chamfer-outer">
+          <div class="chamfer-inner px-3.5 py-1 text-[11.5px] font-medium text-[#efe6cf] whitespace-nowrap">
+            SDT16016 • Demo M16
+          </div>
+        </div>
+
+        <!-- Ikon Emas Bersayap (Shortcut Pengumuman) -->
+        <button type="button" onclick="sendStarter('Ada pengumuman terbaru?')" title="Lihat pengumuman terbaru" class="hidden sm:flex items-center justify-center hover:scale-105 transition">
+          <svg class="w-9 h-5" viewBox="0 0 64 28" fill="none">
+            <path d="M25 14C17 7 8 4 1 6c6 4 11 9 13 13 3-1.5 7-3 11-5z" fill="url(#wingL)" stroke="#e5c770" stroke-width="0.9"/>
+            <path d="M39 14C47 7 56 4 63 6c-6 4-11 9-13 13-3-1.5-7-3-11-5z" fill="url(#wingR)" stroke="#e5c770" stroke-width="0.9"/>
+            <circle cx="32" cy="16" r="5.5" fill="url(#snitchBall)" stroke="#fff3c4" stroke-width="0.8"/>
+            <defs>
+              <linearGradient id="wingL" x1="1" y1="6" x2="25" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff4c4" stop-opacity="0.78"/>
+                <stop offset="1" stop-color="#c99c38" stop-opacity="0.35"/>
+              </linearGradient>
+              <linearGradient id="wingR" x1="63" y1="6" x2="39" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fff4c4" stop-opacity="0.78"/>
+                <stop offset="1" stop-color="#c99c38" stop-opacity="0.35"/>
+              </linearGradient>
+              <radialGradient id="snitchBall" cx="0.35" cy="0.35" r="0.8">
+                <stop stop-color="#fff6cf"/>
+                <stop offset="0.6" stop-color="#d4a946"/>
+                <stop offset="1" stop-color="#8b651f"/>
+              </radialGradient>
+            </defs>
+          </svg>
+        </button>
+
+        <!-- Pengaturan: Toggle Badge Teknis -->
+        <button type="button" onclick="toggleMetaQuick()" title="Tampilkan / Sembunyikan Badge Intent & Model" class="text-[#d9dee8] hover:text-[#f2da8a] transition">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+            <circle cx="12" cy="12" r="3.2"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Area Percakapan -->
+    <section id="chat-container" class="flex-1 overflow-y-auto px-4 md:px-10 py-2.5">
+      <div class="main-flow max-w-[780px] mx-auto flex flex-col gap-3 pb-2">
+
+        <!-- Hero Lambang Bebas + Sapaan -->
+        <div class="text-center flex flex-col items-center gap-1.5 pt-0.5">
+          <div class="hero-crest-wrap relative w-[84px] h-[84px] flex items-center justify-center">
+            <div class="crest-hero-glow absolute inset-[-14px] rounded-full"></div>
+            <img src="{{ url_for('static', filename='img/crest.png', v='3') }}" alt="Lambang Sains Data" class="relative z-10 w-full h-full object-contain crest-blend" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <svg class="relative z-10 w-20 h-20 hidden" viewBox="0 0 64 64" fill="none">
+              <path d="M32 6L12 13v17c0 13 8.5 24 20 29 11.5-5 20-16 20-29V13L32 6z" fill="#1e2940" stroke="#e4c36d" stroke-width="2.5"/>
+              <text x="32" y="40" text-anchor="middle" fill="#f3dc90" font-size="20" font-family="Cinzel, serif" font-weight="700">SD</text>
+            </svg>
+          </div>
+          <h2 class="hero-heading text-[17px] md:text-[18.5px] font-medium text-[#f2efe8] tracking-tight">
+            Halo, Mahasiswa Sains Data! Ada info akademik yang ingin dicek?
+          </h2>
+        </div>
+
+        <!-- Grid 2x2 Kartu Starter Sesuai Layanan & Modul RPS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <!-- Starter 1: Jadwal Kuliah & Ruangan -->
+          <button type="button" onclick="sendStarter('Jadwal kuliah hari ini apa saja?')" class="starter-btn chamfer-shell text-left w-full">
+            <div class="chamfer-outer h-full">
+              <div class="chamfer-inner px-3.5 py-2.5 flex items-center gap-3 h-full">
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                  <rect x="6" y="4" width="12" height="16" rx="1.5" fill="#e8dcc0" stroke="#9f8145" stroke-width="1.2"/>
+                  <ellipse cx="12" cy="4.5" rx="7" ry="1.8" fill="#d3bd8d" stroke="#8f7239" stroke-width="1"/>
+                  <ellipse cx="12" cy="19.5" rx="7" ry="1.8" fill="#cbb27c" stroke="#8f7239" stroke-width="1"/>
+                  <path d="M9 9h6M9 12h6M9 15h4" stroke="#7d6332" stroke-width="1.1" stroke-linecap="round"/>
+                </svg>
+                <span class="text-[12.5px] font-medium text-[#f1eee6] leading-snug">Cek jadwal kuliah &amp; status ruangan</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Starter 2: Rute Kampus (A*) -->
+          <button type="button" onclick="sendStarter('Rute terpendek antar gedung kampus')" class="starter-btn chamfer-shell text-left w-full">
+            <div class="chamfer-outer h-full">
+              <div class="chamfer-inner px-3.5 py-2.5 flex items-center gap-3 h-full">
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="8.5" fill="#253356" stroke="#b4c2f2" stroke-width="1.2"/>
+                  <path d="M15.8 8.2l-2.3 5.3-5.3 2.3 2.3-5.3 5.3-2.3z" fill="#8292dd" stroke="#eef2ff" stroke-width="0.9"/>
+                  <circle cx="12" cy="12" r="1.2" fill="#ffe9a6"/>
+                </svg>
+                <span class="text-[12.5px] font-medium text-[#f1eee6] leading-snug">Rute terpendek antar gedung (A*)</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Starter 3: Optimasi Jadwal Bimbingan (GA) -->
+          <button type="button" onclick="sendStarter('Rekomendasi waktu bimbingan tanpa bentrok')" class="starter-btn chamfer-shell text-left w-full">
+            <div class="chamfer-outer h-full">
+              <div class="chamfer-inner px-3.5 py-2.5 flex items-center gap-3 h-full">
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                  <path d="M4.5 19.5L15.8 8.2" stroke="#d9bb73" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M15.8 8.2L19 5" stroke="#fff4cc" stroke-width="2.1" stroke-linecap="round"/>
+                  <path d="M17.2 2l.6 1.8L19.6 4.4l-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6z" fill="#ffe99f"/>
+                  <circle cx="11.5" cy="5.5" r="0.85" fill="#d9e8ff"/>
+                  <circle cx="20.5" cy="9" r="0.75" fill="#ffe99f"/>
+                </svg>
+                <span class="text-[12.5px] font-medium text-[#f1eee6] leading-snug">Optimasi jadwal bimbingan (GA)</span>
+              </div>
+            </div>
+          </button>
+
+          <!-- Starter 4: Syarat Cuti, KRS & Cek Berkas -->
+          <button type="button" onclick="sendStarter('Bagaimana cara mengajukan cuti?')" class="starter-btn chamfer-shell text-left w-full">
+            <div class="chamfer-outer h-full">
+              <div class="chamfer-inner px-3.5 py-2.5 flex items-center gap-3 h-full">
+                <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 20V11l2-3 2 3v3h2V8l2-4 2 4v6h2v-4l2-2 2 2v10H5z" fill="#6b7796" stroke="#b9c4de" stroke-width="0.9"/>
+                  <rect x="11.2" y="10" width="1.6" height="2" fill="#ffe08a"/>
+                  <rect x="7" y="13" width="1.2" height="1.6" fill="#ffe08a"/>
+                  <rect x="15.8" y="12.5" width="1.2" height="1.6" fill="#ffe08a"/>
+                  <path d="M10.8 20v-3.2a1.2 1.2 0 012.4 0V20" fill="#2c354c"/>
+                </svg>
+                <span class="text-[12.5px] font-medium text-[#f1eee6] leading-snug">Syarat cuti, KRS &amp; cek berkas</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Container Pesan (Awalnya berisi ringkasan arsitektur SDT16016) -->
+        <div id="messages-area" class="flex flex-col gap-2.5">
+
+          <!-- Bubble User Pembuka -->
+          <div class="flex justify-end sample-item">
+            <div class="bg-[#f1ede3] text-[#1d1914] px-4 py-2 rounded-xl text-[12.5px] font-medium shadow-md max-w-[82%]">
+              Apa saja modul AI dan layanan yang tersedia di chatbot ini?
+            </div>
+          </div>
+
+          <!-- Kartu Utama Ornate (Ringkasan Rancangan SDT16016) -->
+          <div class="sample-item relative chamfer-shell">
+            <svg class="sparkle-star -top-2 -left-1.5" viewBox="0 0 24 24" fill="#fff0b0"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+            <svg class="sparkle-star -bottom-2 -right-1.5 w-3.5 h-3.5" viewBox="0 0 24 24" fill="#ffe38a"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+
+            <div class="ornate-outer">
+              <div class="ornate-mid">
+                <div class="ornate-inner px-4 py-3 space-y-2.5">
+                  <!-- Judul Kartu -->
+                  <div class="flex items-center justify-between gap-2 border-b border-[#d4af55]/25 pb-1.5">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 20L15.5 8.5" stroke="#c79a44" stroke-width="2.4" stroke-linecap="round"/>
+                        <path d="M15.5 8.5L19 5" stroke="#f8e39e" stroke-width="2.4" stroke-linecap="round"/>
+                      </svg>
+                      <h3 class="font-magic text-[13px] md:text-[14.5px] font-bold text-[#f3e4b8] tracking-wide truncate">
+                        ARSITEKTUR HIBRIDA (SDT16016 UPGRISBA)
+                      </h3>
+                    </div>
+                  </div>
+
+                  <!-- Isi 2 Kolom -->
+                  <div class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-2.5">
+                    <!-- Kolom Kiri: 6 Modul Wajib RPS + Tongkat Bercahaya -->
+                    <div class="card-subbox rounded-md px-3 py-2.5 relative overflow-hidden">
+                      <p class="text-[12px] font-semibold text-[#ece3ca] mb-1.5">6 Modul Wajib RPS</p>
+                      <ul class="text-[11.5px] text-[#ded9cb] space-y-1 pr-14 list-disc list-inside leading-snug marker:text-[#d4af55]">
+                        <li><strong class="text-[#f5e3b0]">Agen Berbasis Tujuan:</strong> baca pesan &amp; <code class="text-[#f2da8a] bg-black/30 px-1 rounded text-[10.5px]">data/*.json</code> real-time.</li>
+                        <li><strong class="text-[#f5e3b0]">Klasifikasi Intent:</strong> TensorFlow/PyTorch vs SVM (≥ 8 intent).</li>
+                        <li><strong class="text-[#f5e3b0]">Pencarian Heuristik:</strong> rute terpendek A* (pembanding BFS).</li>
+                        <li><strong class="text-[#f5e3b0]">Pakar-Fuzzy &amp; GA:</strong> cek syarat, prioritas antrean, &amp; bimbingan.</li>
+                      </ul>
+                      <img src="{{ url_for('static', filename='img/wand.png', v='3') }}" alt="Ikon" class="wand-graphic absolute right-2 top-1/2 -translate-y-1/2 w-14 h-14 object-contain pointer-events-none" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                      <svg class="hidden absolute right-2.5 bottom-1 w-14 h-16 pointer-events-none" viewBox="0 0 64 80" fill="none">
+                        <path d="M10 72L42 18" stroke="#c89242" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M40 22L48 9" stroke="#fff3c2" stroke-width="3.4" stroke-linecap="round"/>
+                        <circle cx="46" cy="11" r="10" fill="url(#wandGlow)"/>
+                        <path d="M46 0l1.8 7.5L56 10l-8.2 2.5L46 20l-1.8-7.5L36 10l8.2-2.5z" fill="#fff7cf"/>
+                        <defs>
+                          <radialGradient id="wandGlow" cx="0.5" cy="0.5" r="0.5">
+                            <stop stop-color="#ffe794" stop-opacity="0.95"/>
+                            <stop offset="1" stop-color="#ffe794" stop-opacity="0"/>
+                          </radialGradient>
+                        </defs>
+                      </svg>
+                    </div>
+
+                    <!-- Kolom Kanan: Layanan Siap Uji (Klik Langsung) -->
+                    <div class="card-subbox rounded-md px-3 py-2.5">
+                      <p class="text-[12px] font-semibold text-[#ece3ca] mb-1.5">Layanan Siap Uji</p>
+                      <div class="space-y-1 text-[11.5px] text-[#ded9cb] leading-snug">
+                        <button type="button" onclick="sendStarter('Jadwal kuliah hari ini apa saja?')" class="w-full text-left flex items-start gap-1.5 hover:text-[#f5e3b0] transition">
+                          <span class="text-[#72d67f] font-bold">✓</span><span>Jadwal kuliah &amp; status ruang</span>
+                        </button>
+                        <button type="button" onclick="sendStarter('Jam konsultasi dosen pembimbing kapan?')" class="w-full text-left flex items-start gap-1.5 hover:text-[#f5e3b0] transition">
+                          <span class="text-[#72d67f] font-bold">✓</span><span>Jam konsultasi dosen</span>
+                        </button>
+                        <button type="button" onclick="sendStarter('Status antrean dan prioritas layanan')" class="w-full text-left flex items-start gap-1.5 hover:text-[#f5e3b0] transition">
+                          <span class="text-[#72d67f] font-bold">✓</span><span>Prioritas antrean (Fuzzy)</span>
+                        </button>
+                        <button type="button" onclick="sendStarter('Ada pengumuman terbaru?')" class="w-full text-left flex items-start gap-1.5 hover:text-[#f5e3b0] transition">
+                          <span class="text-[#72d67f] font-bold">✓</span><span>Pengumuman &amp; tenggat</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Peringatan Demo -->
+                  <div class="warning-bar rounded px-2.5 py-1 flex items-center gap-2 text-[11px] text-[#f0dca2]">
+                    <svg class="w-3.5 h-3.5 text-[#ecc154] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 3L2 20h20L12 3zm0 5.5l.8 6.5h-1.6l.8-6.5zm0 8.5a1 1 0 110 2 1 1 0 010-2z"/>
+                    </svg>
+                    <span><strong class="font-semibold tracking-wide text-[#f6e3a8]">CATATAN DEMO:</strong> Data awal berlabel contoh demo dari <code class="text-[#fff2c2]">data/*.json</code>; konfirmasi akhir tetap di dosen/staf.</span>
+                  </div>
+
+                  <!-- Baris Tombol Aksi -->
+                  <div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]">
+                    <button type="button" onclick="sendStarter('Halo')" class="px-2.5 py-1 rounded bg-[#2d323f]/90 hover:bg-[#3a4152] border border-white/10 text-[#ebe6d8] flex items-center gap-1.5 transition">
+                      <svg class="w-3.5 h-3.5 text-[#dfb552]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                      <span>Coba Sapaan</span>
+                    </button>
+                    <button type="button" onclick="copyText(this, 'ALOHOMORA AI - SDT16016 UPGRISBA: Agen Berbasis Tujuan, A* vs BFS, Pakar-Fuzzy, Intent TF/PyTorch vs SVM, Algoritma Genetika, Data JSON Real-Time.')" class="px-2.5 py-1 rounded bg-[#2d323f]/90 hover:bg-[#3a4152] border border-white/10 text-[#ebe6d8] flex items-center gap-1.5 transition">
+                      <svg class="w-3.5 h-3.5 text-[#d9d0b4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+                      <span>Salin</span>
+                    </button>
+                    <button type="button" onclick="markFeedback(this, 'up')" class="px-2.5 py-1 rounded bg-[#2d323f]/90 hover:bg-[#3a4152] border border-white/10 text-[#ebe6d8] flex items-center gap-1.5 transition">
+                      <svg class="w-3.5 h-3.5 text-[#67ce77]" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V10H2v10zm20-9a2 2 0 00-2-2h-6.3l.95-4.57.03-.32a1.5 1.5 0 00-.44-1.06L13.17 2 7.59 7.59A2 2 0 007 9v9a2 2 0 002 2h9a2 2 0 001.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1z"/></svg>
+                      <span>Sesuai</span>
+                    </button>
+                    <button type="button" onclick="markFeedback(this, 'down')" class="px-2.5 py-1 rounded bg-[#2d323f]/90 hover:bg-[#3a4152] border border-white/10 text-[#ebe6d8] flex items-center gap-1.5 transition">
+                      <svg class="w-3.5 h-3.5 text-[#df6861]" viewBox="0 0 24 24" fill="currentColor"><path d="M22 4h-4v10h4V4zM2 13a2 2 0 002 2h6.3l-.95 4.57-.03.32c0 .41.17.79.44 1.06L10.83 22l5.58-5.59A2 2 0 0017 15V6a2 2 0 00-2-2H6a2 2 0 00-1.84 1.22L1.14 12.27c-.09.23-.14.47-.14.73v1z"/></svg>
+                      <span>Kurang Tepat</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating Input Bar -->
+    <div class="px-4 md:px-10 pt-1.5 pb-2.5 shrink-0 bg-gradient-to-t from-[#090e1a] via-[#0b1120]/90 to-transparent">
+      <div class="max-w-[780px] mx-auto">
+        <div class="relative chamfer-shell">
+          <svg class="sparkle-star -top-2 left-2 w-3 h-3" viewBox="0 0 24 24" fill="#fff0b0"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+          <svg class="sparkle-star -bottom-2 right-5 w-3.5 h-3.5" viewBox="0 0 24 24" fill="#ffe694"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+
+          <div class="ornate-outer">
+            <div class="ornate-mid !p-[3px]">
+              <form id="chat-form" onsubmit="handleSend(event)" class="flex items-center gap-2 rounded-full bg-[#131b2c]/95 border border-[#d4af55]/50 pl-3.5 pr-1.5 py-1 focus-within:border-[#f0d684] transition">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 20L15 9" stroke="#caa048" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M15 9L19 5" stroke="#fff3c4" stroke-width="2.1" stroke-linecap="round"/>
+                </svg>
+
+                <input
+                  id="user-input"
+                  type="text"
+                  placeholder="Tanyakan jadwal, ruangan, dosen, KRS, cuti, rute, antrean, atau ketik Halo..."
+                  class="flex-1 bg-transparent outline-none text-[12.5px] text-[#f4f0e4] placeholder:text-[#a8b2c4] py-1 min-w-0"
+                  autocomplete="off"
+                />
+
+                <button type="button" onclick="sendStarter('Halo')" title="Tampilkan menu sapaan & topik" class="p-1.5 text-[#c8aa61] hover:text-[#f5dfa0] transition shrink-0">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                    <rect x="6" y="4" width="12" height="16" rx="1.5" fill="#d9c69e" fill-opacity="0.88" stroke="#9e7f43" stroke-width="1"/>
+                    <path d="M9 9h6M9 12h6M9 15h4" stroke="#6f582b" stroke-width="1.1" stroke-linecap="round"/>
+                  </svg>
+                </button>
+
+                <button id="send-btn" type="submit" class="gold-pill-btn px-4 py-1.5 rounded-full text-[12px] font-semibold flex items-center gap-1.5 disabled:opacity-55 disabled:cursor-not-allowed transition shrink-0">
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 20L15 9" stroke="#2d2108" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M16 4l.6 1.8L18.4 6.4l-1.8.6-.6 1.8-.6-1.8-1.8-.6 1.8-.6z" fill="#2d2108"/>
+                  </svg>
+                  <span>Tanya / Kirim</span>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-center text-[10.5px] text-[#98a2b5] mt-1.5">
+          AI Hibrida Sains Data UPGRISBA (SDT16016) • Tanpa API LLM eksternal. Verifikasi akhir tetap pada dosen atau staf akademik.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const inputEl = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+    const messagesEl = document.getElementById('messages-area');
+    const chatContainer = document.getElementById('chat-container');
+    const toggleMetaEl = document.getElementById('toggle-meta');
+    const sidebarEl = document.getElementById('sidebar');
+    const backdropEl = document.getElementById('mobile-backdrop');
+    const modulesPopoverEl = document.getElementById('modules-popover');
+    const studentPopoverEl = document.getElementById('student-popover');
+
+    let sessionId = 'sess-' + Math.random().toString(36).slice(2, 10);
+    let isSending = false;
+
+    function toggleSidebar(open) {
+      sidebarEl.classList.toggle('-translate-x-full', !open);
+      backdropEl.classList.toggle('hidden', !open);
+    }
+
+    function toggleModulesPopover(e) {
+      e?.stopPropagation();
+      studentPopoverEl.classList.add('hidden');
+      modulesPopoverEl.classList.toggle('hidden');
+    }
+
+    function toggleStudentInfo(e) {
+      e?.stopPropagation();
+      modulesPopoverEl.classList.add('hidden');
+      studentPopoverEl.classList.toggle('hidden');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!modulesPopoverEl.contains(e.target) && !studentPopoverEl.contains(e.target)) {
+        modulesPopoverEl.classList.add('hidden');
+        studentPopoverEl.classList.add('hidden');
+      }
+    });
+
+    function toggleMetaQuick() {
+      toggleMetaEl.checked = !toggleMetaEl.checked;
+      applyMetaVisibility();
+    }
+
+    function applyMetaVisibility() {
+      const show = toggleMetaEl.checked;
+      document.querySelectorAll('.intent-badge').forEach((el) => {
+        el.classList.toggle('hidden', !show);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatInline(text) {
+      return text
+        .replace(/\*\*(.+?)\*\*/g, '<strong class="text-[#f5e3b0] font-semibold">$1</strong>')
+        .replace(/`([^`]+)`/g, '<code class="text-[#f2da8a] bg-black/35 px-1 py-0.5 rounded text-[11px]">$1</code>');
+    }
+
+    function formatReplyBlocks(rawText) {
+      const safe = escapeHtml(rawText || '');
+      const lines = safe.split('\n');
+      let html = '';
+      let listType = null;
+
+      const closeList = () => {
+        if (listType) {
+          html += `</${listType}>`;
+          listType = null;
+        }
+      };
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        const isBullet = /^[-•*]\s+/.test(trimmed);
+        const isNumbered = /^\d+\.\s+/.test(trimmed);
+
+        if (isBullet) {
+          if (listType !== 'ul') {
+            closeList();
+            html += '<ul class="list-disc list-inside space-y-1 my-1 marker:text-[#d4af55]">';
+            listType = 'ul';
+          }
+          html += `<li class="leading-snug">${formatInline(trimmed.replace(/^[-•*]\s+/, ''))}</li>`;
+        } else if (isNumbered) {
+          if (listType !== 'ol') {
+            closeList();
+            html += '<ol class="list-decimal list-inside space-y-1 my-1 marker:text-[#d4af55]">';
+            listType = 'ol';
+          }
+          html += `<li class="leading-snug">${formatInline(trimmed.replace(/^\d+\.\s+/, ''))}</li>`;
+        } else {
+          closeList();
+          if (trimmed === '') {
+            html += '<div class="h-1.5"></div>';
+          } else {
+            html += `<p class="leading-relaxed">${formatInline(line)}</p>`;
+          }
+        }
+      }
+      closeList();
+      return html;
+    }
+
+    function scrollBottom() {
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function sendStarter(text) {
+      toggleSidebar(false);
+      modulesPopoverEl.classList.add('hidden');
+      studentPopoverEl.classList.add('hidden');
+      inputEl.value = text;
+      handleSend(new Event('submit'));
+    }
+
+    function copyText(btn, text) {
+      navigator.clipboard?.writeText(text || '');
+      const span = btn.querySelector('span');
+      if (span) {
+        const prev = span.textContent;
+        span.textContent = 'Tersalin!';
+        setTimeout(() => { span.textContent = prev; }, 1200);
+      }
+    }
+
+    function markFeedback(btn, type) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.fb-active').forEach((el) => el.classList.remove('fb-active', 'ring-1', 'ring-emerald-400/60', 'ring-rose-400/60'));
+      btn.classList.add('fb-active', 'ring-1', type === 'up' ? 'ring-emerald-400/60' : 'ring-rose-400/60');
+    }
+
+    function appendUserBubble(text) {
+      const wrap = document.createElement('div');
+      wrap.className = 'flex justify-end';
+      const bubble = document.createElement('div');
+      bubble.className = 'bg-[#f1ede3] text-[#1d1914] px-4 py-2 rounded-xl text-[12.5px] font-medium shadow-md max-w-[82%] whitespace-pre-wrap';
+      bubble.textContent = text;
+      wrap.appendChild(bubble);
+      messagesEl.appendChild(wrap);
+    }
+
+    function appendLoadingCard() {
+      const id = 'loading-' + Date.now();
+      const wrap = document.createElement('div');
+      wrap.id = id;
+      wrap.className = 'chamfer-outer';
+      wrap.innerHTML = `
+        <div class="chamfer-inner px-4 py-3 text-[12px] text-[#f2da8a] flex items-center gap-2.5">
+          <span class="flex gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#f2da8a] animate-bounce"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#f2da8a] animate-bounce [animation-delay:0.15s]"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-[#f2da8a] animate-bounce [animation-delay:0.3s]"></span>
+          </span>
+          <span>Memproses intent &amp; membaca data JSON real-time...</span>
+        </div>`;
+      messagesEl.appendChild(wrap);
+      return id;
+    }
+
+    function buildOrnateReplyCard(data, queryText) {
+      const intentLabel = data.intent_label || data.intent || 'ALOHOMORA';
+      const model = data.model || 'flask';
+      const conf = typeof data.confidence === 'number' ? ` • ${Math.round(data.confidence * 100)}%` : '';
+      const suggestions = Array.isArray(data.suggestions) ? data.suggestions : [];
+
+      const card = document.createElement('div');
+      card.className = 'relative chamfer-shell';
+      card.innerHTML = `
+        <svg class="sparkle-star -top-2 -left-1.5" viewBox="0 0 24 24" fill="#fff0b0"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+        <svg class="sparkle-star -bottom-2 -right-1.5 w-3.5 h-3.5" viewBox="0 0 24 24" fill="#ffe38a"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+      `;
+
+      const outer = document.createElement('div');
+      outer.className = 'ornate-outer';
+      const mid = document.createElement('div');
+      mid.className = 'ornate-mid';
+      const inner = document.createElement('div');
+      inner.className = 'ornate-inner px-4 py-3 space-y-2.5';
+
+      // Header kartu
+      const header = document.createElement('div');
+      header.className = 'flex flex-wrap items-center justify-between gap-2 border-b border-[#d4af55]/25 pb-1.5';
+      header.innerHTML = `
+        <div class="flex items-center gap-2 min-w-0">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none">
+            <path d="M4 20L15.5 8.5" stroke="#c79a44" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M15.5 8.5L19 5" stroke="#f8e39e" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+          <h3 class="font-magic text-[13px] md:text-[14px] font-bold text-[#f3e4b8] tracking-wide truncate">${escapeHtml(intentLabel.toUpperCase())}</h3>
+        </div>
+        <span class="intent-badge text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 border border-[#d4af55]/35 text-[#f2da8a]${toggleMetaEl.checked ? '' : ' hidden'}">${escapeHtml(model + conf)}</span>
+      `;
+      inner.appendChild(header);
+
+      // Grid 2 kolom jika ada saran lanjutan
+      const grid = document.createElement('div');
+      grid.className = suggestions.length
+        ? 'grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-2.5'
+        : 'grid grid-cols-1';
+
+      const leftBox = document.createElement('div');
+      leftBox.className = 'card-subbox rounded-md px-3 py-2.5 text-[11.5px] text-[#e3dfd3] space-y-1';
+      leftBox.innerHTML = formatReplyBlocks(data.reply || 'Tidak ada balasan.');
+      grid.appendChild(leftBox);
+
+      if (suggestions.length) {
+        const rightBox = document.createElement('div');
+        rightBox.className = 'card-subbox rounded-md px-3 py-2.5 space-y-1.5';
+        const rTitle = document.createElement('p');
+        rTitle.className = 'text-[11.5px] font-semibold text-[#ece3ca]';
+        rTitle.textContent = 'Pertanyaan Lanjutan';
+        rightBox.appendChild(rTitle);
+
+        suggestions.forEach((s) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'w-full text-left text-[11px] text-[#ded9cb] hover:text-[#f5e3b0] flex items-start gap-1.5 transition';
+          btn.innerHTML = `<span class="text-[#72d67f] font-bold">✓</span><span>${escapeHtml(s)}</span>`;
+          btn.addEventListener('click', () => sendStarter(s));
+          rightBox.appendChild(btn);
+        });
+        grid.appendChild(rightBox);
+      }
+
+      inner.appendChild(grid);
+
+      // Baris peringatan
+      const warn = document.createElement('div');
+      warn.className = 'warning-bar rounded px-2.5 py-1 flex items-center gap-2 text-[10.5px] text-[#f0dca2]';
+      warn.innerHTML = `
+        <svg class="w-3.5 h-3.5 text-[#ecc154] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3L2 20h20L12 3zm0 5.5l.8 6.5h-1.6l.8-6.5zm0 8.5a1 1 0 110 2 1 1 0 010-2z"/>
+        </svg>
+        <span><strong class="font-semibold text-[#f6e3a8]">CATATAN:</strong> Jawaban dibaca dari data JSON real-time; konfirmasi akhir tetap di dosen/staf.</span>
+      `;
+      inner.appendChild(warn);
+
+      // Tombol aksi
+      const actions = document.createElement('div');
+      actions.className = 'flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px]';
+
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'px-2.5 py-1 rounded bg-[#2d323f]/90 hover:bg-[#3a4152] border border-white/10 text-[#ebe6d8] flex items-center gap-1.5 transition';
+      retryBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-[#dfb552]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 103-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>Ulangi</span>';
+      retryBtn.addEventListener('click', () => sendStarter(queryText));
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'px-2.5 py-1 rounded bg-[#2d323f]/90 hover:bg-[#3a4152] border border-white/10 text-[#ebe6d8] flex items-center gap-1.5 transition';
+      copyBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-[#d9d0b4]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg><span>Salin</span>';
+      copyBtn.addEventListener('click', () => copyText(copyBtn, data.reply || ''));
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'px-2.5 py-1 rounded bg-[#2d323f]/90 hover:bg-[#3a4152] border border-white/10 text-[#ebe6d8] flex items-center gap-1.5 transition';
+      upBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-[#67ce77]" viewBox="0 0 24 24" fill="currentColor"><path d="M2 20h4V10H2v10zm20-9a2 2 0 00-2-2h-6.3l.95-4.57.03-.32a1.5 1.5 0 00-.44-1.06L13.17 2 7.59 7.59A2 2 0 007 9v9a2 2 0 002 2h9a2 2 0 001.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-1z"/></svg><span>Sesuai</span>';
+      upBtn.addEventListener('click', () => markFeedback(upBtn, 'up'));
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'px-2.5 py-1 rounded bg-[#2d323f]/90 hover:bg-[#3a4152] border border-white/10 text-[#ebe6d8] flex items-center gap-1.5 transition';
+      downBtn.innerHTML = '<svg class="w-3.5 h-3.5 text-[#df6861]" viewBox="0 0 24 24" fill="currentColor"><path d="M22 4h-4v10h4V4zM2 13a2 2 0 002 2h6.3l-.95 4.57-.03.32c0 .41.17.79.44 1.06L10.83 22l5.58-5.59A2 2 0 0017 15V6a2 2 0 00-2-2H6a2 2 0 00-1.84 1.22L1.14 12.27c-.09.23-.14.47-.14.73v1z"/></svg><span>Kurang Tepat</span>';
+      downBtn.addEventListener('click', () => markFeedback(downBtn, 'down'));
+
+      actions.append(retryBtn, copyBtn, upBtn, downBtn);
+      inner.appendChild(actions);
+
+      mid.appendChild(inner);
+      outer.appendChild(mid);
+      card.appendChild(outer);
+      return card;
+    }
+
+    async function handleSend(e) {
+      e.preventDefault();
+      if (isSending) return;
+      const text = inputEl.value.trim();
+      if (!text) return;
+
+      isSending = true;
+      sendBtn.disabled = true;
+      const queryText = text;
+
+      appendUserBubble(queryText);
+      inputEl.value = '';
+      scrollBottom();
+
+      const loadingId = appendLoadingCard();
+      scrollBottom();
+
+      try {
+        const res = await fetch('/chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: queryText, session_id: sessionId })
+        });
+        const data = await res.json();
+        document.getElementById(loadingId)?.remove();
+        messagesEl.appendChild(buildOrnateReplyCard(data, queryText));
+      } catch (err) {
+        document.getElementById(loadingId)?.remove();
+        const errWrap = document.createElement('div');
+        errWrap.className = 'rounded-lg border border-rose-500/40 bg-rose-950/35 px-4 py-3 text-xs text-rose-200';
+        errWrap.textContent = 'Gagal terhubung ke backend Flask (/chat). Pastikan server sedang berjalan.';
+        messagesEl.appendChild(errWrap);
+      } finally {
+        isSending = false;
+        sendBtn.disabled = false;
+        scrollBottom();
+        inputEl.focus();
+      }
+    }
+
+    async function resetChat() {
+      toggleSidebar(false);
+      messagesEl.innerHTML = '';
+      try {
+        await fetch('/reset', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: sessionId })
+        });
+      } catch (_) {}
+      sessionId = 'sess-' + Math.random().toString(36).slice(2, 10);
+      chatContainer.scrollTop = 0;
+      inputEl.focus();
+    }
+  </script>
+</body>
+</html>

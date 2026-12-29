@@ -1,0 +1,276 @@
+{
+  "_meta": {
+    "sumber": "Virtual Tour Universitas PGRI Sumatera Barat (https://tour.upgrisba.ac.id/)",
+    "prodi": "S1 Sains Data — UPGRISBA",
+    "diperbarui": "2026-12-29",
+    "logo_lokal": "/static/img/tour/logo.png",
+    "denah_lokal": "/static/img/tour/UPCC.jpeg",
+    "catatan": "Berisi 24 lokasi/unit dari 33 scene aktif (scene dummy 'Contoh' dilewati). Gedung A dan Gedung C belum memiliki data di virtual tour. Kolom lantai bernilai null berarti scene tidak memiliki tautan navigasi ke koridor lantai tertentu. Ruang Prodi Sains Data dan kode ruang kelas belum tersedia di sumber ini."
+  },
+  "items": [
+    {
+      "id": "lobby-upgrisba",
+      "nama": "Lobby UPGRISBA",
+      "gedung": "Gedung B",
+      "lantai": null,
+      "kategori": "layanan",
+      "akses": "Terhubung langsung ke area Prodi Informatika (Gedung D) dan Lobby UPGRISBA II.",
+      "gambar_lokal": "/static/img/tour/04_Lobby_UPGRISBA_1705918373.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1705918373.jpg",
+      "catatan": null
+    },
+    {
+      "id": "kantor-baak",
+      "nama": "Kantor BAAK",
+      "gedung": "Gedung B",
+      "lantai": null,
+      "kategori": "administrasi",
+      "akses": "Berada di area Lobby UPGRISBA (hotspot info).",
+      "gambar_lokal": "/static/img/tour/04_Lobby_UPGRISBA_1705918373.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1705918373.jpg",
+      "catatan": null
+    },
+    {
+      "id": "kantor-bauk",
+      "nama": "Kantor BAUK",
+      "gedung": "Gedung B",
+      "lantai": null,
+      "kategori": "administrasi",
+      "akses": "Berada di area Lobby UPGRISBA (hotspot info).",
+      "gambar_lokal": "/static/img/tour/04_Lobby_UPGRISBA_1705918373.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1705918373.jpg",
+      "catatan": null
+    },
+    {
+      "id": "mushola",
+      "nama": "Mushola UPGRISBA",
+      "gedung": "Gedung B",
+      "lantai": null,
+      "kategori": "ibadah",
+      "akses": "Masuk melalui Lobby UPGRISBA lalu lurus ke Lobby UPGRISBA II.",
+      "gambar_lokal": "/static/img/tour/05_Mushola_UPGRISBA_1705918443.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1705918443.jpg",
+      "catatan": null
+    },
+    {
+      "id": "lapangan-basket",
+      "nama": "Lapangan Basket",
+      "gedung": "Area Luar",
+      "lantai": null,
+      "kategori": "fasilitas",
+      "akses": "Di sebelah kanan titik masuk Prodi Informatika.",
+      "gambar_lokal": "/static/img/tour/06_Lapangan_Basket_1706610353.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1706610353.jpg",
+      "catatan": null
+    },
+    {
+      "id": "prodi-informatika",
+      "nama": "Prodi Informatika",
+      "gedung": "Gedung D",
+      "lantai": 1,
+      "kategori": "prodi",
+      "akses": "Titik penghubung antara Lantai 1 Gedung D, Lobby UPGRISBA (Gedung B), dan Lapangan Basket.",
+      "gambar_lokal": "/static/img/tour/01_Prodi_Informatika_1705946205.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1705946205.jpg",
+      "catatan": "Scene awal (firstScene) Virtual Tour UPGRISBA."
+    },
+    {
+      "id": "anjungan-informasi",
+      "nama": "Anjungan Informasi",
+      "gedung": "Gedung D",
+      "lantai": 1,
+      "kategori": "layanan",
+      "akses": "Area tengah Lantai 1 Gedung D, dekat akses menuju sayap kiri.",
+      "gambar_lokal": "/static/img/tour/02_Lantai_1_Gedung_D_1705914914.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1705914914.jpg",
+      "catatan": null
+    },
+    {
+      "id": "kantor-lpjm",
+      "nama": "Kantor Lembaga Penjaminan Mutu (LPjM)",
+      "gedung": "Gedung D",
+      "lantai": 1,
+      "kategori": "unit",
+      "akses": "Dari tengah Lantai 1 Gedung D ke sayap kiri (Lantai 1 Gedung D - Kiri II).",
+      "gambar_lokal": "/static/img/tour/11_Lantai_1_Gedung_D_-_Kiri_II_1708338512.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708338512.jpg",
+      "catatan": null
+    },
+    {
+      "id": "lab-fisika-dasar",
+      "nama": "Laboratorium Fisika Dasar",
+      "gedung": "Gedung D",
+      "lantai": 1,
+      "kategori": "laboratorium",
+      "akses": "Dari tengah Lantai 1 Gedung D ke sayap kiri (Lantai 1 Gedung D - Kiri II).",
+      "gambar_lokal": "/static/img/tour/11_Lantai_1_Gedung_D_-_Kiri_II_1708338512.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708338512.jpg",
+      "catatan": null
+    },
+    {
+      "id": "ruang-pascasarjana",
+      "nama": "Ruang Pascasarjana",
+      "gedung": "Gedung D",
+      "lantai": 1,
+      "kategori": "unit",
+      "akses": "Dari tengah Lantai 1 Gedung D ke sayap kanan (Kanan -> Kanan II -> Depan Ruang Pascasarjana). Di tur virtual juga muncul hotspot info 'Ruang Pascasarjana' di Lantai 2 sayap kiri II.",
+      "gambar_lokal": "/static/img/tour/22_Ruang_Pascasarjana_1708515878.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708515878.jpg",
+      "catatan": "Perlu verifikasi manual karena tercatat di dua titik berbeda (Lantai 1 kanan dan Lantai 2 kiri) pada Virtual Tour."
+    },
+    {
+      "id": "prodi-pend-biologi",
+      "nama": "Program Studi Pendidikan Biologi",
+      "gedung": "Gedung D",
+      "lantai": 2,
+      "kategori": "prodi",
+      "akses": "Area tengah Lantai 2 Gedung D (hotspot info dekat koridor sayap kiri).",
+      "gambar_lokal": "/static/img/tour/03_Lantai_2_Gedung_D_1705914985.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1705914985.jpg",
+      "catatan": null
+    },
+    {
+      "id": "ruang-dekan-saintek",
+      "nama": "Ruang Dekan Fakultas Saintek",
+      "gedung": "Gedung D",
+      "lantai": 2,
+      "kategori": "pimpinan",
+      "akses": "Dari tengah Lantai 2 Gedung D ke sayap kiri (Lantai 2 Gedung D - Kiri II).",
+      "gambar_lokal": "/static/img/tour/12_Lantai_2_Gedung_D_-_Kiri_II_1708338589.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708338589.jpg",
+      "catatan": null
+    },
+    {
+      "id": "prodi-s2-vokasi-lingkungan",
+      "nama": "Program Studi Pend. Guru Vokasi (S2) dan Studi Lingkungan (S2)",
+      "gedung": "Gedung D",
+      "lantai": 2,
+      "kategori": "prodi",
+      "akses": "Dari tengah Lantai 2 Gedung D ke sayap kiri (Lantai 2 Gedung D - Kiri II).",
+      "gambar_lokal": "/static/img/tour/12_Lantai_2_Gedung_D_-_Kiri_II_1708338589.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708338589.jpg",
+      "catatan": null
+    },
+    {
+      "id": "ruang-wakil-rektor",
+      "nama": "Ruang Wakil Rektor",
+      "gedung": "Gedung D",
+      "lantai": 2,
+      "kategori": "pimpinan",
+      "akses": "Dari tengah Lantai 2 Gedung D ke sayap kanan (area Kantor Pimpinan Universitas).",
+      "gambar_lokal": "/static/img/tour/18_Ruang_Wakil_Rektor_1708512960.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708512960.jpg",
+      "catatan": null
+    },
+    {
+      "id": "ruang-rektor",
+      "nama": "Ruang Rektor",
+      "gedung": "Gedung D",
+      "lantai": 2,
+      "kategori": "pimpinan",
+      "akses": "Dari tengah Lantai 2 Gedung D ke sayap kanan terus sampai Lantai 2 Gedung D - Kanan II.",
+      "gambar_lokal": "/static/img/tour/21_Ruang_Rektor_1708515702.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708515702.jpg",
+      "catatan": null
+    },
+    {
+      "id": "prodi-matematika",
+      "nama": "Prodi Matematika",
+      "gedung": "Gedung D",
+      "lantai": 3,
+      "kategori": "prodi",
+      "akses": "Area tengah Lantai 3 Gedung D, dekat akses ke sayap kiri.",
+      "gambar_lokal": "/static/img/tour/24_Prodi_Matematika_1708515981.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708515981.jpg",
+      "catatan": "Pada label hotspot tertulis 'Prodi Pendidikan Matematika'."
+    },
+    {
+      "id": "wc-umum-d4",
+      "nama": "WC Umum",
+      "gedung": "Gedung D",
+      "lantai": 4,
+      "kategori": "fasilitas",
+      "akses": "Naik dari Lantai 3 Gedung D ke Lantai 4 Gedung D.",
+      "gambar_lokal": "/static/img/tour/34_Lantai_4_Gedung_D_1709277105.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1709277105.jpg",
+      "catatan": null
+    },
+    {
+      "id": "perpustakaan-saintek",
+      "nama": "Perpustakaan Sains dan Teknologi",
+      "gedung": "Gedung D",
+      "lantai": null,
+      "kategori": "fasilitas",
+      "akses": null,
+      "gambar_lokal": "/static/img/tour/10_Perpustakaan_Sains_dan_Teknologi_1708337922.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708337922.jpg",
+      "catatan": "Tercantum di Gedung D tetapi tidak memiliki tautan lantai di tur virtual."
+    },
+    {
+      "id": "prodi-teknologi-informasi",
+      "nama": "Prodi Teknologi Informasi",
+      "gedung": "Gedung D",
+      "lantai": null,
+      "kategori": "prodi",
+      "akses": null,
+      "gambar_lokal": "/static/img/tour/17_Prodi_Teknologi_Infomasi_1708338956.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708338956.jpg",
+      "catatan": "Tercantum di Gedung D tetapi tidak memiliki tautan lantai di tur virtual."
+    },
+    {
+      "id": "ruang-warek-1-2",
+      "nama": "Ruang Wakil Rektor 1 dan 2",
+      "gedung": "Gedung D",
+      "lantai": null,
+      "kategori": "pimpinan",
+      "akses": null,
+      "gambar_lokal": "/static/img/tour/19_Ruang_Wakil_Rektor_1_dan_2_1708514987.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708514987.jpg",
+      "catatan": "Tercantum di Gedung D tetapi tidak memiliki tautan lantai di tur virtual."
+    },
+    {
+      "id": "ruang-saintek",
+      "nama": "Ruang Saintek",
+      "gedung": "Gedung D",
+      "lantai": null,
+      "kategori": "unit",
+      "akses": null,
+      "gambar_lokal": "/static/img/tour/20_Ruang_Saintek_1708515645.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708515645.jpg",
+      "catatan": "Tercantum di Gedung D tetapi tidak memiliki tautan lantai di tur virtual."
+    },
+    {
+      "id": "ruang-bph",
+      "nama": "Ruang BPH",
+      "gedung": "Gedung D",
+      "lantai": null,
+      "kategori": "pimpinan",
+      "akses": null,
+      "gambar_lokal": "/static/img/tour/23_Ruang_BPH_1708515943.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1708515943.jpg",
+      "catatan": "Tercantum di Gedung D tetapi tidak memiliki tautan lantai di tur virtual."
+    },
+    {
+      "id": "prodi-pend-informatika",
+      "nama": "Prodi Pendidikan Informatika",
+      "gedung": "Gedung D",
+      "lantai": null,
+      "kategori": "prodi",
+      "akses": null,
+      "gambar_lokal": "/static/img/tour/31_Prodi_Pendidikan_Informatika_1709213819.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1709213819.jpg",
+      "catatan": "Tercantum di Gedung D tetapi tidak memiliki tautan lantai di tur virtual."
+    },
+    {
+      "id": "prodi-pend-fisika",
+      "nama": "Prodi Pendidikan Fisika",
+      "gedung": "Gedung D",
+      "lantai": null,
+      "kategori": "prodi",
+      "akses": null,
+      "gambar_lokal": "/static/img/tour/32_Prodi_Pendidikan_Fisika_1709213857.jpg",
+      "panorama_url": "https://tour.upgrisba.ac.id/image/upload/1709213857.jpg",
+      "catatan": "Tercantum di Gedung D tetapi tidak memiliki tautan lantai di tur virtual."
+    }
+  ]
+}

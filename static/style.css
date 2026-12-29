@@ -1,0 +1,81 @@
+/* Tema ALOHOMORA AI — Akademik Sains Data UPGRISBA */
+:root {
+  --gold: #d8b24c;
+  --gold-bright: #f2d479;
+  --panel: rgba(18, 27, 45, 0.84);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  color: #f1f5f9;
+  background:
+    radial-gradient(circle at 58% 18%, rgba(74, 108, 168, 0.36), transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(216, 178, 76, 0.08), transparent 40%),
+    linear-gradient(180deg, #0c1424 0%, #09101d 55%, #060a12 100%);
+}
+
+.font-magic {
+  font-family: 'Cinzel', serif;
+}
+
+.magic-frame {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid rgba(216, 178, 76, 0.58);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58), 0 0 24px rgba(216, 178, 76, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.magic-frame::before,
+.magic-frame::after {
+  content: "✦";
+  position: absolute;
+  font-size: 11px;
+  color: var(--gold-bright);
+  text-shadow: 0 0 8px rgba(242, 212, 121, 0.9);
+  pointer-events: none;
+}
+
+.magic-frame::before { top: -7px; left: -5px; }
+.magic-frame::after { bottom: -7px; right: -5px; }
+
+.starter-btn {
+  background: linear-gradient(180deg, rgba(31, 43, 68, 0.82) 0%, rgba(16, 24, 40, 0.92) 100%);
+  border: 1px solid rgba(216, 178, 76, 0.5);
+}
+
+.starter-btn:hover {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 18px rgba(216, 178, 76, 0.24);
+}
+
+.gold-pill-btn {
+  background: linear-gradient(180deg, #e7c768 0%, #c49b33 100%);
+  color: #0b111d;
+  border: 1px solid rgba(255, 236, 179, 0.7);
+}
+
+.asset-blend {
+  mix-blend-mode: lighten;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(216, 178, 76, 0.35); border-radius: 10px; }
+/* Membaurkan kotak gelap crest.png agar menyatu dengan radial glow */
+#welcome-panel img {
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(circle, #000 56%, transparent 76%);
+  mask-image: radial-gradient(circle, #000 56%, transparent 76%);
+}
+
+/* Tombol Kirim: jangan pakai mix-blend-lighten di atas latar emas */
+.gold-pill-btn img {
+  mix-blend-mode: normal;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35));
+}

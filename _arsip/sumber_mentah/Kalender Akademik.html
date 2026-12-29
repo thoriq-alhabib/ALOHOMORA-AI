@@ -1,0 +1,1544 @@
+!DOCTYPE html>
+<!-- saved from url=(0053)https://upgrisba.siakadcloud.com/siakad/view_kalender -->
+<html lang="en" data-sticky-notes-pro=""><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <meta name="description" content="Sistem Informasi Akademik solusi terbaik Universitas. Langsung Bisa Digunakan, Tidak Ribet dan Pelaporan Beres.">
+    <meta name="keywords" content="">
+    <meta name="author" content="siAkad Cloud">
+    <link rel="icon" type="img/png" href="./Kalender Akademik_files/1720.jpg" sizes="16x16">
+    <title>Kalender Akademik</title>
+
+    <link rel="stylesheet" href="./Kalender Akademik_files/bootstrap.min.css">
+    <link rel="stylesheet" href="./Kalender Akademik_files/css2">
+    <link rel="stylesheet" href="./Kalender Akademik_files/css2(1)">
+    <link rel="stylesheet" href="./Kalender Akademik_files/select2.min.css">
+    <link rel="stylesheet" href="./Kalender Akademik_files/datepicker.css">
+    <link rel="stylesheet" href="./Kalender Akademik_files/introjs.css">
+    <link rel="stylesheet" href="./Kalender Akademik_files/main.css">
+    <link rel="stylesheet" href="./Kalender Akademik_files/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="./Kalender Akademik_files/main(1).css">
+    <link rel="stylesheet" href="./Kalender Akademik_files/main_add.css">
+    <link rel="stylesheet" href="./Kalender Akademik_files/app.css">
+
+    <script src="./Kalender Akademik_files/jquery.min.js.download"></script>
+    <script src="./Kalender Akademik_files/select2.min.js.download"></script>
+    <script src="./Kalender Akademik_files/bootstrap.bundle.min.js.download"></script>
+    <script src="./Kalender Akademik_files/datepicker.min.js.download"></script>
+    <script src="./Kalender Akademik_files/datepicker.id.js.download"></script>
+    <script src="./Kalender Akademik_files/intro.js.download"></script>
+    <script src="./Kalender Akademik_files/main.min.js.download"></script>
+    <script src="./Kalender Akademik_files/jquery.dataTables.min.js.download"></script>
+    <script src="./Kalender Akademik_files/dataTables.bootstrap5.min.js.download"></script>
+
+    <style type="text/css">
+    .modal-header .close {
+        margin-top: -2px;
+    }
+
+    .alert-dismissable {
+        padding-right: 35px;
+    }
+
+    .alert-dismissable .close {
+        position: relative;
+        right: -21px;
+        color: inherit;
+    }
+
+    .close {
+        float: right;
+        font-size: 21px;
+        font-weight: bold;
+        line-height: 1;
+        color: #000;
+        text-shadow: 0 1px 0 #fff;
+        opacity: 0.2;
+        filter: alpha(opacity=20);
+    }
+
+    .close:hover,
+    .close:focus {
+        color: #000;
+        text-decoration: none;
+        cursor: pointer;
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    button.close {
+        padding: 0;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        -webkit-appearance: none;
+    }
+
+    .daftar-sekarang-link {
+        width: 1160px;
+        height: 20px;
+
+
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 20px;
+
+        font-feature-settings: 'liga' off;
+        text-decoration: none;
+        color: #0E9384;
+
+        flex: none;
+        order: 1;
+        align-self: stretch;
+        flex-grow: 0;
+    }
+
+    .label-title-custom{
+        /* Status Eligible Yudisium */
+
+        /* width: 1174px;
+        height: 28px; */
+
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        /* identical to box height, or 175% */
+
+        color: #333333;
+
+
+        /* Inside auto layout */
+        flex: none;
+        order: 0;
+        align-self: stretch;
+        flex-grow: 0;
+        padding-bottom: 10px;
+    }
+
+    .label-subtitle-custom {
+        /* Silakan periksa kembali data diri anda sebelum melakukan pengajuan yudisium, karena data akan digunakan untuk dokumen IJAZAH */
+
+        /* width: 1051px;
+        height: 26px; */
+
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        /* identical to box height, or 186% */
+
+        color: #828282;
+
+
+        /* Inside auto layout */
+        flex: none;
+        order: 1;
+        align-self: stretch;
+        flex-grow: 0;
+        padding-bottom: 10px;
+    }
+
+    .description-item-table {
+        font-size: 12px;
+        color: #757575;
+    }
+
+    /** START Element Drag Drop Upload Area */
+    .upload-area {
+        width: 100%;
+        height: 250px;
+        border: 2px dashed #ddd;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        margin: 10px 0px;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .upload-area.dragover, 
+    .upload-area:hover {
+        border-color: #3498db;
+    }
+
+    .upload-area.no-hover:hover{
+        border-color: #ddd;
+        cursor: default;
+    }
+
+    .upload-area .upload-icon {
+        font-size: 40px;
+        color: #777;
+    }
+
+    .upload-area .upload-text {
+        font-size: 14px;
+        font-weight: bold;
+        margin-top: 10px;
+        color: #333;
+    }
+
+    .upload-area .upload-hint {
+        font-size: 12px;
+        color: #777;
+    }
+
+    .upload-area .file-input {
+        display: none;
+    }
+
+    .upload-area .caption {
+        width:100%;
+        height:100%; 
+        align-items:center; 
+        display:flex; 
+        flex-direction:column; 
+        justify-content:center; 
+    }
+
+    .upload-area .container-preview {
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    .upload-area img {
+        max-height: 100% !important;
+    }
+
+    .upload-area .pdf-preview-wrapper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    .upload-area .pdf-preview-canvas {
+        display: none;
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .upload-area .pdf-preview-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .upload-area .pdf-preview-placeholder .fa-file-pdf-o {
+        font-size: 48px;
+        color: #d9534f;
+    }
+
+    .upload-area .pdf-preview-placeholder .pdf-preview-name {
+        margin-top: 8px;
+        max-width: 90%;
+        font-size: 12px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .upload-area .btn-ops {
+        display: none;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+    /** END Element Drag Drop Upload Area */
+    
+    .revision-reason label{
+        color: inherit
+    }
+
+    label.custom-file-upload {
+        display: inline-block;
+        background-color: #efefef;
+        padding: 4px 6px;
+        cursor: pointer;
+        border-radius: 2px;
+        border: 1px solid #767676;
+        color: black;
+        font-size: 12px;
+        font-weight: initial;
+    }
+
+    label.custom-file-upload:hover {
+        background-color: #e1e1e1;
+    }
+
+    span.desc-file-empty {
+        font-style: italic;
+    }
+
+    .upload-file-wrapper {
+        display: flex;
+    }
+
+    .upload-file-wrapper .upload-file-info{
+        display:flex; 
+        flex-direction:column; 
+        gap:4px
+    }
+
+    .upload-file-wrapper .upload-file-btn {
+        display:flex; 
+        gap:4px; 
+        align-items:center; 
+        margin-left:auto
+    }
+
+    .container-no-upload {
+        margin:10px 0px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 20px;
+        text-align: center;
+        font-style: italic;
+        color: #777;
+        height: 250px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    span.rolename {
+        color: #004680;
+    }
+
+    .company-pattern-custom,
+    .role_box:hover {
+        background-color: #004680 !important;
+    }
+
+    .company-pattern-color-siakad,
+    .horizontal-menu-siakad.nav.nav-pills>li.active>a,
+    .horizontal-menu-siakad.nav.nav-pills>li>a:hover,
+    .horizontal-menu-siakad.nav.nav-pills>li>a:focus,
+    .horizontal-menu-siakad.dropdown-menu>li>a:hover,
+    .horizontal-menu-siakad.dropdown-menu>li>a:focus,
+    .horizontal-menu-siakad.dropdown-menu>li>a:active,
+    .horizontal-menu-siakad.nav.nav-pills>li.open>a,
+    .horizontal-menu .dropdown.open>a,
+    .horizontal-menu .dropdown-menu>li>a:active,
+    .horizontal-menu .dropdown-menu>li>a:focus,
+    .horizontal-menu .dropdown-menu>li>a:hover,
+    .horizontal-menu .nav.nav-pills>li.active>a,
+    .horizontal-menu .nav.nav-pills>li>a:focus,
+    .horizontal-menu .nav.nav-pills>li>a:hover {
+        background-color: #004680 !important;
+        color: #FFF !important;
+    }
+
+    .company-pattern-color-siakad-bg {
+        background: #004680 !important;
+    }
+
+    @media screen and (max-width: 767.98px) {
+        .header a.logo {
+            background-color: #0067bd !important;
+        }
+    }
+
+    .nav-tabs-custom>.nav-tabs>li.active>a,
+    .nav-tabs-custom>.nav-tabs>li.active:hover>a,
+    .navbar-nav>.user-menu>.dropdown-menu>li.user-header {
+        background-color: #004680;
+    }
+
+    .nav-tabs-custom>.nav-tabs>li:not(.active)>a:hover,
+    .nav-tabs-custom>.nav-tabs>li:not(.active)>a:focus,
+    .nav-tabs-custom>.nav-tabs>li:not(.active)>a:active {
+        background-color: #0067bd;
+    }
+
+
+    </style>
+    <style>
+      .fc-event-time {
+        display: none !important;
+      }
+    </style>
+  </head>
+
+  <body data-new-gr-c-s-check-loaded="14.1356.0" data-gr-ext-installed="">
+    <!-- header -->
+    <!-- header dan menu -->
+<header class="header" id="header-bootstrap5">
+	<div class="bg company-pattern-color-siakad">
+		<nav class="navbar" id="header">
+			<div class="container-xxl">
+				<div class="left">
+					<div class="button-helper">
+						<button class="header-menu-mobile" data-bs-toggle="modal" data-bs-target="#sidebar-menu">
+							<img src="./Kalender Akademik_files/menu_mobile.svg" alt="">
+						</button>
+					</div>
+					<div class="img-helper">
+						<img src="./Kalender Akademik_files/1720.jpg" alt="">
+					</div>
+					<div id="title">
+						<h4>SIM Akademik</h4>
+						<h1>Universitas PGRI Sumatera Barat</h1>
+					</div>
+				</div>
+				<div id="header-mainmenu">
+										<div class="dropdown dim" id="notif">
+						<button class="dropdown-toggle" id="toggle-notif" role="button" data-bs-auto-close="outside" data-bs-toggle="dropdown" aria-expanded="false">
+							<img src="./Kalender Akademik_files/notification.svg" alt="">
+							<span class="d-none" id="notif-count" style="border-color: #004680">
+								<h5></h5>
+							</span>
+						</button>
+						<div class="dropdown-menu dropdown-menu-end dim" id="menu-notif">
+							<div id="notif-dialog">
+								<div id="notif-content">
+									<button type="button" class="btn closebtn" data-bs-dismiss="modal">
+										<img src="./Kalender Akademik_files/close.svg" alt="">
+									</button>
+									<div class="notif empty">
+										<div class="header">
+											<h4>Notifikasi</h4>
+											<a href="javascript:clearAllNotifikasi()">Tandai sudah dibaca</a>
+										</div>
+										<div class="notif-list">
+											<a onclick="clearNotifikasi(this)" class="notif-item d-none" target="_blank">
+												<div class="notif-wrapper">
+													<div class="photo"></div>
+													<div class="content">
+														<p id="timestamp"></p>
+													</div>
+												</div>
+												<div class="clear-item">Lihat</div>
+											</a>
+										</div>
+										<div class="item-empty">
+											<img src="./Kalender Akademik_files/empty_states_notification.svg" alt="">
+											<h3>Hooray! You're up to date</h3>
+											<h4>Kami akan segera memberi tahu Anda apabila ada informasi baru</h4>
+										</div>
+										<div class="footer">
+											<a href="https://upgrisba.siakadcloud.com/siakad/list_notifikasi" onclick="localStorage.removeItem('notification-upgrisba-siakad-104300');">Lihat semua notifikasi</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="dropdown dim" id="menu">
+						<button class="dropdown-toggle" id="toggle-menu" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+							<img src="./Kalender Akademik_files/menu.svg" alt="">
+						</button>
+													<div class="dropdown-menu dropdown-menu-end dim" id="menu-menu">
+								<div id="menu-dialog">
+									<div id="menu-content">
+										<button type="button" class="btn closebtn" data-bs-dismiss="modal">
+											<img src="./Kalender Akademik_files/close.svg" alt="">
+										</button>
+										<div class="scroll-wrapper">
+																							<div class="menu-group">
+													<h4>Modul SEVIMA Platform</h4>
+													<div class="row">
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="https://upgrisba.siakadcloud.com/spmbfront" target="_blank">
+																	<img src="./Kalender Akademik_files/seleksi_maba.svg" alt="">
+																	<h5>Seleksi Maba</h5>
+																</a>
+															</div>
+															
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="https://upgrisba.siakadcloud.com/siakad/set_logincbt" target="_blank">
+																	<img src="./Kalender Akademik_files/cbt.svg" alt="">
+																	<h5>CBT</h5>
+																</a>
+															</div>
+															
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="https://upgrisba.siakadcloud.com/mbkm/home" target="_blank">
+																	<img src="./Kalender Akademik_files/kampus_berdampak.svg" alt="">
+																	<h5>Kampus Berdampak</h5>
+																</a>
+															</div>
+															
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="https://upgrisba.siakadcloud.com/siakad/loginedlink" target="_blank">
+																	<img src="./Kalender Akademik_files/edlink.svg" alt="">
+																	<h5>Edlink</h5>
+																</a>
+															</div>
+															
+																											</div>
+												</div>
+																							<div class="menu-group">
+													<h4>E-Learning</h4>
+													<div class="row">
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="https://upgrisba.siakadcloud.com/siakad/list_forum">
+																	<img src="./Kalender Akademik_files/forum_kelas.svg" alt="">
+																	<h5>Forum Kelas</h5>
+																</a>
+															</div>
+															
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="https://upgrisba.siakadcloud.com/siakad/list_angket">
+																	<img src="./Kalender Akademik_files/kuesioner.svg" alt="">
+																	<h5>Kuesioner</h5>
+																</a>
+															</div>
+															
+																											</div>
+												</div>
+																					</div>
+									</div>
+								</div>
+							</div>
+											</div>
+					<div class="dropdown dim" id="profile">
+						<button class="dropdown-toggle" id="toggle-profile" role="button" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+							<div class="profile-img no-photo">
+								<div class="helper" style="background-color:#3f570d">
+	<h4 class="initial">MT</h4></div>
+							</div>
+							<span class="dropdown-arrow"></span>
+						</button>
+						<div class="dropdown-menu dropdown-menu-end dim" id="menu-profile">
+							<div id="profile-dialog">
+								<div id="profile-content">
+									<button type="button" class="btn closebtn" data-bs-dismiss="modal">
+										<img src="./Kalender Akademik_files/close.svg" alt="">
+									</button>
+									<div class="scroll-wrapper">
+										<div class="header">
+											<div class="profile">
+												<div class="profile-img no-photo">
+													<div class="helper" style="background-color:#3f570d">
+	<h3 class="initial">MT</h3></div>
+												</div>
+												<div>
+													<h4>M. Thoriq Al Habib</h4>
+													<a href="https://upgrisba.siakadcloud.com/gate/profil" target="_blank">
+														Lihat Profil														<img src="./Kalender Akademik_files/arrow_forward.svg" alt="">
+													</a>
+												</div>
+											</div>
+											<a class="btn modulbtn" data-bs-toggle="modal" data-bs-target="#menu-menu" data-bs-dismiss="modal">
+												<img src="./Kalender Akademik_files/mobile_menu.svg" alt="">
+											</a>
+										</div>
+																					<ul class="menu-group">
+																									<li class="menu-item" id="mobile-notif">
+														<a data-bs-toggle="modal" data-bs-target="#menu-notif" data-bs-dismiss="modal">
+															Notifikasi															<span class="counter d-none">
+																<p></p>
+															</span>
+														</a>
+													</li>
+																																					<li class="menu-item">
+														<a href="https://upgrisba.siakadcloud.com/siakad/data_mahasiswa">
+															Data Mahasiswa																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="https://upgrisba.siakadcloud.com/siakad/list_semester">
+															Status Semester																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="https://upgrisba.siakadcloud.com/siakad/view_kemajuan">
+															Kemajuan Belajar																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="https://upgrisba.siakadcloud.com/siakad/list_berhentistudi">
+															Berhenti Studi																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="https://upgrisba.siakadcloud.com/siakad/list_aktivitasmhs">
+															Aktivitas &amp; Prestasi																													</a>
+													</li>
+																							</ul>
+																					<ul class="menu-group">
+																																					<li class="menu-item">
+														<a href="https://upgrisba.siakadcloud.com/siakad/list_tagihanmhs">
+															Tagihan Mahasiswa																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="https://upgrisba.siakadcloud.com/siakad/list_riwayatkeu">
+															Riwayat Pembayaran																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="https://upgrisba.siakadcloud.com/siakad/list_pengajuansurat">
+															Pengajuan Surat																													</a>
+													</li>
+																							</ul>
+																				<div class="footer">
+											<div class="menu-footer">
+												<a id="pilih-bahasa" href="javascript:showModalBahasa()">
+													<div>
+														<img src="./Kalender Akademik_files/bahasa_aplikasi.svg" alt="">
+														Bahasa Aplikasi													</div>
+													<div id="lang">
+														ID														<img src="./Kalender Akademik_files/bendera_id.svg" alt="">
+													</div>
+												</a>
+											</div>
+											<div class="menu-footer">
+												<a href="https://upgrisba.siakadcloud.com/siakad/list_changelog" title="Lihat Release Notes">
+													<div>
+														<img src="./Kalender Akademik_files/calender.svg" alt="" style="filter: brightness(0) saturate(100%) invert(50%);"> Release Notes													</div>
+												</a>
+											</div>
+											<div class="menu-footer">
+												<a href="https://upgrisba.siakadcloud.com/siakad/list_bantuan" target="_blank">
+													<div>
+														<img src="./Kalender Akademik_files/bantuan.svg" alt="">
+														Bantuan													</div>
+												</a>
+											</div>
+																						<div class="menu-footer">
+												<a href="https://upgrisba.siakadcloud.com/siakad/logout" id="logout">
+													<div>
+														<img src="./Kalender Akademik_files/keluar.svg" alt="">
+														Keluar													</div>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</nav>
+		<nav class="navbar navbar-expand-xl" id="menu">
+			<div class="container-xxl">
+				<div class="collapse navbar-collapse">
+					<ul class="navbar-nav">
+														<li class="nav-item">
+									<a class="nav-link" href="https://upgrisba.siakadcloud.com/siakad/home">Beranda</a>
+								</li>
+														<li class="nav-item dropdown">
+									<a class="nav-link dropdown-toggle active" aria-current="page" href="https://upgrisba.siakadcloud.com/siakad/view_kalender#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+										Jadwal<span class="dropdown-arrow"></span>
+									</a>
+									<div class="dropdown-menu company-pattern-color-siakad" onmouseleave="noThirdLevel(this)">
+										<div class="wrapper">
+											<h5 class="sub-menu">JADWAL</h5>
+											<ul class="item-wrapper">
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_berita" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/pengumuman.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Pengumuman</h4>
+																<h5>Informasi kegiatan kampus</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/view_kalender" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/kalender_akademik.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Kalender Akademik</h4>
+																<h5>Periksa kegiatan perkuliahan</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_jadwalkuliah" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/jadwal_minggu_ini.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Jadwal Minggu Ini</h4>
+																<h5>Aktivitas seminggu ke depan</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_jadwalkuliahsmt" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/jadwal_semester.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Jadwal Semester</h4>
+																<h5>Kegiatan Anda satu semester</h5>
+															</div>
+														</a>
+																											</li>
+																							</ul>
+											<div class="third-level-container"></div>
+										</div>
+									</div>
+								</li>
+															<li class="nav-item dropdown">
+									<a class="nav-link dropdown-toggle" href="https://upgrisba.siakadcloud.com/siakad/view_kalender#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+										Akademik<span class="dropdown-arrow"></span>
+									</a>
+									<div class="dropdown-menu company-pattern-color-siakad" onmouseleave="noThirdLevel(this)">
+										<div class="wrapper">
+											<h5 class="sub-menu">AKADEMIK</h5>
+											<ul class="item-wrapper">
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/set_krsmhs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/pengisian_krs.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Pengisian Kartu Rencana Studi</h4>
+																<h5>Tentukan rencana kuliah</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/set_krs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/kartu_rencana_studi.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Riwayat KRS</h4>
+																<h5>Rekap rencana kuliah Anda</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_mengulang" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/mengulang.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Mengulang</h4>
+																<h5>Histori perbaikan mata kuliah</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_nilaimhs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/nilai_mahasiswa.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Nilai Mahasiswa</h4>
+																<h5>Kualitas perkuliahan Anda</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_aktivitasmhs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/aktivitas_prestasi.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Aktivitas &amp; Prestasi</h4>
+																<h5>Kegiatan Mahasiswa Wali</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_pengajuansurat" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/pengajuan_surat.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Pengajuan Surat</h4>
+																<h5>Ajukan Surat Anda</h5>
+															</div>
+														</a>
+																											</li>
+																							</ul>
+											<div class="third-level-container"></div>
+										</div>
+									</div>
+								</li>
+															<li class="nav-item dropdown">
+									<a class="nav-link dropdown-toggle" href="https://upgrisba.siakadcloud.com/siakad/view_kalender#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+										Tingkat Akhir<span class="dropdown-arrow"></span>
+									</a>
+									<div class="dropdown-menu company-pattern-color-siakad" onmouseleave="noThirdLevel(this)">
+										<div class="wrapper">
+											<h5 class="sub-menu">TINGKAT AKHIR</h5>
+											<ul class="item-wrapper">
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_konsultasi" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/konsultasi.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Konsultasi</h4>
+																<h5>Temukan solusi masalah Anda</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_kkn" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/kegiatan_pendukung.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Kegiatan Pendukung</h4>
+																<h5>Salurkan bakat Anda di sini</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_pengajuanta" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/daftar_proposal.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Daftar Proposal</h4>
+																<h5>Buat karya Anda sekarang juga</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_ta" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/daftar_skripsi.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Daftar Tugas Akhir</h4>
+																<h5>Selesaikan karya Anda saat ini</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/view_eligibleyudisium" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/pengajuan_yudisium.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Pengajuan Yudisium</h4>
+																<h5>Ajukan Diri untuk Yudisium</h5>
+															</div>
+														</a>
+																											</li>
+																							</ul>
+											<div class="third-level-container"></div>
+										</div>
+									</div>
+								</li>
+															<li class="nav-item dropdown">
+									<a class="nav-link dropdown-toggle" href="https://upgrisba.siakadcloud.com/siakad/view_kalender#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+										Hasil Studi<span class="dropdown-arrow"></span>
+									</a>
+									<div class="dropdown-menu company-pattern-color-siakad" onmouseleave="noThirdLevel(this)">
+										<div class="wrapper">
+											<h5 class="sub-menu">HASIL STUDI</h5>
+											<ul class="item-wrapper">
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_khs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/kartu_hasil_studi.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Kartu Hasil Studi</h4>
+																<h5>Laporan periode Anda</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="https://upgrisba.siakadcloud.com/siakad/list_transkrip" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="./Kalender Akademik_files/transkrip.svg" alt="">
+															</div>
+															<div class="text-menu">
+																<h4>Transkrip</h4>
+																<h5>Hasil perkuliahan Anda</h5>
+															</div>
+														</a>
+																											</li>
+																							</ul>
+											<div class="third-level-container"></div>
+										</div>
+									</div>
+								</li>
+												</ul>
+				</div>
+			</div>
+		</nav>
+	</div>
+</header>
+
+<!-- sidebar -->
+<div id="sidebar-menu" class="sidebar modal fade" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<button type="button" class="btn closebtn" data-bs-dismiss="modal">
+				<img src="./Kalender Akademik_files/close.svg" alt="">
+			</button>
+			<div class="kampus">
+				<div class="img-helper">
+					<img src="./Kalender Akademik_files/1720.jpg" alt="">
+				</div>
+				<div id="title">
+					<h4>SIM Akademik</h4>
+					<h1>Universitas PGRI Sumatera Barat</h1>
+				</div>
+			</div>
+			<div class="accordion accordion-flush" id="accordion-sidebar">
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-beranda">
+															<a class="accordion-button collapsed" type="button" id="beranda" href="https://upgrisba.siakadcloud.com/siakad/home">
+									<p>Beranda</p>
+								</a>
+													</h2>
+											</div>
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-jadwal">
+															<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-jadwal" aria-expanded="false" aria-controls="collapse-jadwal">
+									<p>Jadwal</p>
+								</button>
+													</h2>
+													<div id="collapse-jadwal" class="accordion-collapse collapse" aria-labelledby="heading-jadwal" data-bs-parent="#accordion-sidebar">
+								<div class="accordion-body">
+																			<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_berita">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/pengumuman(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Pengumuman</h4>
+												<h5>Informasi kegiatan kampus</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/view_kalender">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/kalender_akademik(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Kalender Akademik</h4>
+												<h5>Periksa kegiatan perkuliahan</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_jadwalkuliah">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/jadwal_minggu_ini(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Jadwal Minggu Ini</h4>
+												<h5>Aktivitas seminggu ke depan</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_jadwalkuliahsmt">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/jadwal_semester(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Jadwal Semester</h4>
+												<h5>Kegiatan Anda satu semester</h5>
+											</div>
+																					</a>
+																											</div>
+							</div>
+											</div>
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-akademik">
+															<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-akademik" aria-expanded="false" aria-controls="collapse-akademik">
+									<p>Akademik</p>
+								</button>
+													</h2>
+													<div id="collapse-akademik" class="accordion-collapse collapse" aria-labelledby="heading-akademik" data-bs-parent="#accordion-sidebar">
+								<div class="accordion-body">
+																			<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/set_krsmhs">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/pengisian_krs(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Pengisian Kartu Rencana Studi</h4>
+												<h5>Tentukan rencana kuliah</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/set_krs">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/kartu_rencana_studi(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Riwayat KRS</h4>
+												<h5>Rekap rencana kuliah Anda</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_mengulang">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/mengulang(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Mengulang</h4>
+												<h5>Histori perbaikan mata kuliah</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_nilaimhs">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/nilai_mahasiswa(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Nilai Mahasiswa</h4>
+												<h5>Kualitas perkuliahan Anda</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_aktivitasmhs">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/aktivitas_prestasi(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Aktivitas &amp; Prestasi</h4>
+												<h5>Kegiatan Mahasiswa Wali</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_pengajuansurat">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/pengajuan_surat(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Pengajuan Surat</h4>
+												<h5>Ajukan Surat Anda</h5>
+											</div>
+																					</a>
+																											</div>
+							</div>
+											</div>
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-tingkat_akhir">
+															<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-tingkat_akhir" aria-expanded="false" aria-controls="collapse-tingkat_akhir">
+									<p>Tingkat Akhir</p>
+								</button>
+													</h2>
+													<div id="collapse-tingkat_akhir" class="accordion-collapse collapse" aria-labelledby="heading-tingkat_akhir" data-bs-parent="#accordion-sidebar">
+								<div class="accordion-body">
+																			<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_konsultasi">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/konsultasi(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Konsultasi</h4>
+												<h5>Temukan solusi masalah Anda</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_kkn">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/kegiatan_pendukung(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Kegiatan Pendukung</h4>
+												<h5>Salurkan bakat Anda di sini</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_pengajuanta">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/daftar_proposal(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Daftar Proposal</h4>
+												<h5>Buat karya Anda sekarang juga</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_ta">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/daftar_skripsi(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Daftar Tugas Akhir</h4>
+												<h5>Selesaikan karya Anda saat ini</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/view_eligibleyudisium">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/pengajuan_yudisium(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Pengajuan Yudisium</h4>
+												<h5>Ajukan Diri untuk Yudisium</h5>
+											</div>
+																					</a>
+																											</div>
+							</div>
+											</div>
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-hasil_studi">
+															<button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-hasil_studi" aria-expanded="false" aria-controls="collapse-hasil_studi">
+									<p>Hasil Studi</p>
+								</button>
+													</h2>
+													<div id="collapse-hasil_studi" class="accordion-collapse collapse" aria-labelledby="heading-hasil_studi" data-bs-parent="#accordion-sidebar">
+								<div class="accordion-body">
+																			<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_khs">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/kartu_hasil_studi(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Kartu Hasil Studi</h4>
+												<h5>Laporan periode Anda</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="https://upgrisba.siakadcloud.com/siakad/list_transkrip">
+											<div class="icon-menu">
+												<img src="./Kalender Akademik_files/transkrip(1).svg" alt="">
+											</div>
+											<div class="text-menu">
+												<h4>Transkrip</h4>
+												<h5>Hasil perkuliahan Anda</h5>
+											</div>
+																					</a>
+																											</div>
+							</div>
+											</div>
+							</div>
+		</div>
+	</div>
+</div>
+
+<!-- top-alert -->
+<!-- 
+ * alert dari flash data jika ada aksi
+ * $p_toppostmsg dan $p_topposterr karena digunakan untuk dashboard saja saat ini supaya dihalaman lain tidak ikut muncul
+ * misal nanti alert ini dipakai global, hapus saja kata top-nya
+-->
+
+<!-- modal pilihan bahasa -->
+<div class="modal fade" id="modalBahasa" tabindex="-1" aria-labelledby="modalBahasa" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Pilih Bahasa</h4>
+			</div>
+			<div class="modal-body">
+				<a class="pilihan-bahasa" href="https://upgrisba.siakadcloud.com/siakad/view_kalender?lang=id">
+					<img src="./Kalender Akademik_files/id.svg" alt="">
+					<div class="bahasa">
+						<p>Bahasa Indonesia</p>
+						<h5>Indonesia</h5>
+					</div>
+				</a>
+				<hr>
+				<a class="pilihan-bahasa" href="https://upgrisba.siakadcloud.com/siakad/view_kalender?lang=en">
+					<img src="./Kalender Akademik_files/en.svg" alt="">
+					<div class="bahasa">
+						<p>English</p>
+						<h5>United Kingdom</h5>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+	var bs3 = false;
+	var role = "mhs";
+	var not_hidden = "d-none";
+	var not_ajax = "/siakad/ajax";
+	var keyNotif = 'notification-upgrisba-siakad-104300';
+</script>
+<script src="./Kalender Akademik_files/background-dim.js.download"></script>
+<script src="./Kalender Akademik_files/header.js.download"></script>
+    <!-- breadcrumbs -->
+    
+<div class="container-xxl page-title">
+	<div class="d-flex">
+		<div class="d-flex flex-column">
+			<nav style="--bs-breadcrumb-divider: '&gt;'" aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item"><a href="https://upgrisba.siakadcloud.com/siakad/home"><span class="material-icons-round">home</span></a></li> <!-- default link beranda -->
+
+												<li class="breadcrumb-item">Jadwal</li>
+													<li class="breadcrumb-item active">Kalender Akademik</li>
+										</ol>
+			</nav>
+			<div class="title-group">
+				<h1 class="title">Kalender Akademik</h1> <!-- page title-->
+				<h4 class="subtitle"></h4> <!-- page subtitle (optional) -->
+			</div>
+		</div>
+	</div>
+</div>
+    <!-- main -->
+    <main>
+      <div class="container-xxl kalender-akademik">
+        <div class="row layout-with-aside">
+          <div class="col-lg-4 order-2 order-lg-1">
+            <div class="card">
+              <section id="section-periode">
+                <h4 class="section-title">Periode Akademik</h4>
+                <div class="group">
+                  <select id="select-periode" name="select-periode" class="select-2-siakad select2-hidden-accessible" onchange="getKegiatanAkademik()" data-type="periode_akademik" tabindex="-1" aria-hidden="true" data-select2-id="select2-data-select-periode"><option value="20262">2026 Genap</option>
+<option value="20261" selected="" data-select2-id="select2-data-113-znx1">2026 Ganjil</option>
+<option value="20253">2025 Pendek</option>
+<option value="20252">2025 Genap</option>
+<option value="20251">Ganjil 2025/2026</option>
+<option value="20243">2024 Pendek</option>
+<option value="20242">2024/2025 Genap</option>
+<option value="20241">2024 Ganjil</option>
+<option value="20233">2023 Pendek</option>
+<option value="20232">2023 Genap</option>
+<option value="20231">2023 Ganjil</option>
+<option value="20223">2022 Pendek</option>
+<option value="20222">2022 Genap</option>
+<option value="20221">2022 Ganjil</option>
+<option value="20213">2021 Pendek</option>
+<option value="20212">2021 Genap</option>
+<option value="20211">2021 Ganjil</option>
+<option value="20203">2020 Pendek</option>
+<option value="20202">2020 Genap</option>
+<option value="20201">2020 Ganjil</option>
+<option value="20193">2019 Pendek</option>
+<option value="20192">2019 Genap</option>
+<option value="20191">2019 Ganjil</option>
+<option value="20183">2018 Pendek</option>
+<option value="20182">2018 Genap</option>
+<option value="20181">2018/2019 Gasal</option>
+<option value="20173">2017 Pendek</option>
+<option value="20172">2017 Genap</option>
+<option value="20171">2017 Ganjil</option>
+<option value="20163">2016 Pendek</option>
+<option value="20162">2016 Genap</option>
+<option value="20161">2016 Ganjil</option>
+<option value="20153">2015 Pendek</option>
+<option value="20152">2015 Genap</option>
+<option value="20151">2015 Ganjil</option>
+<option value="20143">2014 Pendek</option>
+<option value="20142">2014 Genap</option>
+<option value="20141">2014 Ganjil</option>
+<option value="20133">2013 Pendek</option>
+<option value="20132">2013 Genap</option>
+<option value="20131">2013 Ganjil</option>
+<option value="20123">2012 Pendek</option>
+<option value="20122">2012 Genap</option>
+<option value="20121">2012 Ganjil</option>
+<option value="20113">2011 Pendek</option>
+<option value="20112">2011 Genap</option>
+<option value="20111">2011 Ganjil</option>
+<option value="20103">2010 Pendek</option>
+<option value="20102">2010 Genap</option>
+<option value="20101">2010 Ganjil</option>
+<option value="20093">2009 Pendek</option>
+<option value="20092">2009 Genap</option>
+<option value="20091">2009 Ganjil</option>
+<option value="20083">2008 Pendek</option>
+<option value="20082">2008 Genap</option>
+<option value="20081">2008 Ganjil</option>
+<option value="20073">2007 Pendek</option>
+<option value="20072">2007 Genap</option>
+<option value="20071">2007 Ganjil</option>
+<option value="20063">2006 Pendek</option>
+<option value="20062">2006 Genap</option>
+<option value="20061">2006 Ganjil</option>
+<option value="20053">2005 Pendek</option>
+<option value="20052">2005 Genap</option>
+<option value="20051">2005 Ganjil</option>
+<option value="20043">2004 Pendek</option>
+<option value="20042">2004 Genap</option>
+<option value="20041">2004 Ganjil</option>
+<option value="20033">2003 Pendek</option>
+<option value="20032">2003 Genap</option>
+<option value="20031">2003 Ganjil</option>
+<option value="20023">2002 Pendek</option>
+<option value="20022">2002 Genap</option>
+<option value="20021">2002 Ganjil</option>
+<option value="20013">2001 Pendek</option>
+<option value="20012">2001 Genap</option>
+<option value="20011">2001 Ganjil</option>
+<option value="20003">2000 Pendek</option>
+<option value="20002">2000 Genap</option>
+<option value="20001">2000 Ganjil</option>
+<option value="19993">1999 Pendek</option>
+<option value="19992">1999 Genap</option>
+<option value="19991">1999 Ganjil</option>
+<option value="19983">1998 Pendek</option>
+<option value="19982">1998 Genap</option>
+<option value="19981">1998 Ganjil</option>
+<option value="19973">1997 Pendek</option>
+<option value="19972">1997 Genap</option>
+<option value="19971">1997 Ganjil</option>
+<option value="19963">1996 Pendek</option>
+<option value="19962">1996 Genap</option>
+<option value="19961">1996 Ganjil</option>
+<option value="19953">1995 Pendek</option>
+<option value="19952">1995 Genap</option>
+<option value="19951">1995 Ganjil</option>
+<option value="19943">1994 Pendek</option>
+<option value="19942">1994 Genap</option>
+<option value="19941">1994 Ganjil</option>
+<option value="19933">1993 Pendek</option>
+<option value="19932">1993 Genap</option>
+<option value="19931">1993 Ganjil</option>
+<option value="19923">1992 Pendek</option>
+<option value="19922">1992 Genap</option>
+<option value="19921">1992 Ganjil</option>
+<option value="19913">1991 Pendek</option>
+<option value="19912">1991 Genap</option>
+<option value="19911">1991 Ganjil</option>
+<option value="19903">1990 Pendek</option>
+<option value="19902">1990 Genap</option>
+<option value="19901">1990 Ganjil</option></select><span class="select2 select2-container select2-container--classic" dir="ltr" data-select2-id="select2-data-112-rvkm" style="width: 400px;"><span class="selection"><span class="select2-selection select2-selection--single" role="combobox" aria-haspopup="true" aria-expanded="false" tabindex="0" aria-disabled="false" aria-labelledby="select2-select-periode-container" aria-controls="select2-select-periode-container"><span class="select2-selection__rendered" id="select2-select-periode-container" role="textbox" aria-readonly="true" title="2026 Ganjil">2026 Ganjil</span><span class="select2-selection__arrow" role="presentation"><b role="presentation"></b></span></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>                </div>
+              </section>
+              <section id="section-filter-event">
+                <h4 class="section-title">Kegiatan Akademik</h4>
+                <div class="row checkboxes"><div class="col-12 col-sm-6 col-lg-12 checkbox"><label><p class="empty-event">Tidak ada kegiatan</p></label></div></div>
+                <!-- <form id="form_calendar" method="post">
+                  <input type="hidden" name="search" value=""/>
+                  <input type="hidden" name="searchkategori" value="" />
+                </form> -->
+                <a id="others" data-bs-toggle="modal" data-bs-target="#modal-kalender-filter" class="hidden">
+                  <p>Daftar Kegiatan Lainnya</p>
+                  <div class="material-icons-round">east</div>
+                </a>
+                <!-- modal filter kalender -->
+                <div class="modal fade modal-new-siakad" id="modal-kalender-filter" tabindex="-1" aria-hidden="true">
+                  <div class="modal-dialog">
+                    <div class="modal-content">
+                      <!-- modal header -->
+                      <div class="header">
+                        <div class="card-title">
+                          <h3>Kegiatan Akademik</h3>
+                        </div>
+                        <button type="button" class="btn closebtn" data-bs-dismiss="modal">
+                          <img src="./Kalender Akademik_files/modal_close_2.svg" alt="">
+                        </button>
+                      </div>
+                      <div class="body main">
+                        <div class="row checkboxes">
+                        <div class="col-12 col-sm-6 col-lg-12 checkbox"><label><p class="empty-event">Tidak ada kegiatan</p></label></div></div>
+                      </div>
+                      <!-- modal footer -->
+                      <div class="footer">
+                        <a id="clear-kal-filter" class="d-none"><p>Kosongkan Filter</p></a>
+                        <a class="" id="reset-kal-filter"><p>Pilih Semua</p></a>
+                        <a id="apply-kal-filter" class="button primary ripple-button" type="button" data-bs-dismiss="modal">
+                          <h5>Terapkan Filter <span id="number">(0)</span></h5>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section id="section-event-info">
+                <h4 class="section-title">Informasi Lainnya</h4>
+                <div class="row legends">
+                  <div class="col-12 col-sm-6 col-lg-12 legend">
+                    <div class="box" style="background: #fff"></div>
+                    <p>Hari Kuliah</p>
+                  </div>
+                  <div class="col-12 col-sm-6 col-lg-12 legend">
+                    <div class="box" style="background: #fbe5e5; border-color: #fbe5e5"></div>
+                    <p>Hari Libur</p>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
+          <div class="col-lg-8 order-1 orderl-lg-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="mode-buttons">
+                  <a class="button primary outline ripple-button" type="button" onclick="listView(this)">
+                    <span class="material-icons-round"> view_day </span> 
+                  </a>
+                  <a class="button primary outline ripple-button active" type="button" onclick="calendarView(this)">
+                    <span class="material-icons-round"> grid_view </span>
+                  </a>
+                </div>
+              </div>
+              <div class="calendar-view">
+                <div id="calendar" class="fc fc-media-screen fc-direction-ltr fc-theme-standard"><div class="fc-header-toolbar fc-toolbar fc-toolbar-ltr"><div class="fc-toolbar-chunk"><div class=""><button class="fc-prev-button fc-button fc-button-primary" type="button" aria-label="prev"><span class="fc-icon fc-icon-chevron-left"></span></button><h2 class="fc-toolbar-title">Desember 2026</h2><button class="fc-next-button fc-button fc-button-primary" type="button" aria-label="next"><span class="fc-icon fc-icon-chevron-right"></span></button></div></div><div class="fc-toolbar-chunk"></div><div class="fc-toolbar-chunk"></div></div><div class="fc-view-harness fc-view-harness-active" style="height: 743px;"><div class="fc-daygrid fc-dayGridMonth-view fc-view"><table class="fc-scrollgrid  fc-scrollgrid-liquid"><thead><tr class="fc-scrollgrid-section fc-scrollgrid-section-header "><td><div class="fc-scroller-harness"><div class="fc-scroller" style="overflow: hidden;"><table class="fc-col-header " style="width: 741px;"><colgroup></colgroup><tbody><tr><th class="fc-col-header-cell fc-day fc-day-sun"><div class="fc-scrollgrid-sync-inner"><a class="fc-col-header-cell-cushion ">Min</a></div></th><th class="fc-col-header-cell fc-day fc-day-mon"><div class="fc-scrollgrid-sync-inner"><a class="fc-col-header-cell-cushion ">Sen</a></div></th><th class="fc-col-header-cell fc-day fc-day-tue"><div class="fc-scrollgrid-sync-inner"><a class="fc-col-header-cell-cushion ">Sel</a></div></th><th class="fc-col-header-cell fc-day fc-day-wed"><div class="fc-scrollgrid-sync-inner"><a class="fc-col-header-cell-cushion ">Rab</a></div></th><th class="fc-col-header-cell fc-day fc-day-thu"><div class="fc-scrollgrid-sync-inner"><a class="fc-col-header-cell-cushion ">Kam</a></div></th><th class="fc-col-header-cell fc-day fc-day-fri"><div class="fc-scrollgrid-sync-inner"><a class="fc-col-header-cell-cushion ">Jum</a></div></th><th class="fc-col-header-cell fc-day fc-day-sat"><div class="fc-scrollgrid-sync-inner"><a class="fc-col-header-cell-cushion ">Sab</a></div></th></tr></tbody></table></div></div></td></tr></thead><tbody><tr class="fc-scrollgrid-section fc-scrollgrid-section-body  fc-scrollgrid-section-liquid"><td><div class="fc-scroller-harness fc-scroller-harness-liquid"><div class="fc-scroller fc-scroller-liquid-absolute" style="overflow: hidden auto;"><div class="fc-daygrid-body fc-daygrid-body-unbalanced " style="width: 741px;"><table class="fc-scrollgrid-sync-table" style="width: 741px; height: 665px;"><colgroup></colgroup><tbody><tr><td class="fc-daygrid-day fc-day fc-day-sun fc-day-past fc-day-other" data-date="2026-11-29"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">29</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-mon fc-day-past fc-day-other" data-date="2026-11-30"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">30</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-tue fc-day-past" data-date="2026-12-01"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">1</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-wed fc-day-past" data-date="2026-12-02"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">2</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-thu fc-day-past" data-date="2026-12-03"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">3</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-fri fc-day-past" data-date="2026-12-04"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">4</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-sat fc-day-past" data-date="2026-12-05"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">5</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr><td class="fc-daygrid-day fc-day fc-day-sun fc-day-past" data-date="2026-12-06"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">6</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-mon fc-day-past" data-date="2026-12-07"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">7</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-tue fc-day-past" data-date="2026-12-08"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">8</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-wed fc-day-past" data-date="2026-12-09"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">9</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-thu fc-day-past" data-date="2026-12-10"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">10</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-fri fc-day-past" data-date="2026-12-11"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">11</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-sat fc-day-past" data-date="2026-12-12"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">12</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr><td class="fc-daygrid-day fc-day fc-day-sun fc-day-past" data-date="2026-12-13"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">13</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-mon fc-day-past" data-date="2026-12-14"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">14</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-tue fc-day-past" data-date="2026-12-15"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">15</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-wed fc-day-past" data-date="2026-12-16"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">16</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-thu fc-day-past" data-date="2026-12-17"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">17</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-fri fc-day-past" data-date="2026-12-18"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">18</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-sat fc-day-past" data-date="2026-12-19"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">19</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr><td class="fc-daygrid-day fc-day fc-day-sun fc-day-past" data-date="2026-12-20"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">20</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-mon fc-day-past" data-date="2026-12-21"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">21</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-tue fc-day-past" data-date="2026-12-22"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">22</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-wed fc-day-past" data-date="2026-12-23"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">23</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-thu fc-day-past" data-date="2026-12-24"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">24</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-fri fc-day-past" data-date="2026-12-25"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">25</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-sat fc-day-past" data-date="2026-12-26"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">26</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr><td class="fc-daygrid-day fc-day fc-day-sun fc-day-past" data-date="2026-12-27"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">27</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-mon fc-day-past" data-date="2026-12-28"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">28</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-tue fc-day-today " data-date="2026-12-29"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">29</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-wed fc-day-future" data-date="2026-12-30"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">30</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-thu fc-day-future" data-date="2026-12-31"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">31</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-fri fc-day-future fc-day-other" data-date="2027-01-01"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">1</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-sat fc-day-future fc-day-other" data-date="2027-01-02"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">2</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr><tr><td class="fc-daygrid-day fc-day fc-day-sun fc-day-future fc-day-other" data-date="2027-01-03"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">3</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-mon fc-day-future fc-day-other" data-date="2027-01-04"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">4</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-tue fc-day-future fc-day-other" data-date="2027-01-05"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">5</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-wed fc-day-future fc-day-other" data-date="2027-01-06"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">6</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-thu fc-day-future fc-day-other" data-date="2027-01-07"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">7</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-fri fc-day-future fc-day-other" data-date="2027-01-08"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">8</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td><td class="fc-daygrid-day fc-day fc-day-sat fc-day-future fc-day-other" data-date="2027-01-09"><div class="fc-daygrid-day-frame fc-scrollgrid-sync-inner"><div class="fc-daygrid-day-top"><a class="fc-daygrid-day-number">9</a></div><div class="fc-daygrid-day-events"><div class="fc-daygrid-day-bottom" style="margin-top: 0px;"></div></div><div class="fc-daygrid-day-bg"></div></div></td></tr></tbody></table></div></div></div></td></tr></tbody></table></div></div></div>
+              </div>
+              <div class="list-view" style="display: none">
+                <div class="list-view-header">
+                <h2>Daftar Kegiatan</h2>
+                </div>
+                <div class="search-bar">
+                  <input class="form-control" type="search" id="search-input-kegiatan" placeholder="Cari Kegiatan yang Anda Butuhkan">
+                  <button type="submit">
+                    <img src="./Kalender Akademik_files/search-icon.svg" alt="">
+                  </button>
+                </div>
+                <div id="kalender-akademik-table_wrapper" class="dataTables_wrapper dt-bootstrap5 no-footer"><div class="row"><div class="col-sm-12 col-md-6"></div><div class="col-sm-12 col-md-6"><div id="kalender-akademik-table_filter" class="dataTables_filter"><label>Search:<input type="search" class="form-control form-control-sm" placeholder="" aria-controls="kalender-akademik-table"></label></div></div></div><div class="row"><div class="col-sm-12"><div class="dataTables_scroll"><div class="dataTables_scrollHead" style="overflow: hidden; position: relative; border: 0px; width: 100%;"><div class="dataTables_scrollHeadInner" style="box-sizing: content-box; width: 100px; padding-right: 0px;"><table class="table table-striped dataTable no-footer" style="width: 100px; margin-left: 0px;"><thead>
+                    <tr><th class="sorting_disabled" rowspan="1" colspan="1" style="width: 25%;">Waktu Kegiatan</th><th class="sorting_disabled" rowspan="1" colspan="1" style="width: 0px;">Nama Kegiatan</th><th class="sorting_disabled" rowspan="1" colspan="1" style="width: 0px;">Keterangan</th><th class="d-none sorting_disabled" rowspan="1" colspan="1" style="width: 45%;"></th></tr>
+                  </thead></table></div></div><div class="dataTables_scrollBody" style="position: relative; overflow: auto; width: 100%;"><table id="kalender-akademik-table" class="table table-striped dataTable no-footer" style="width: 100%;" aria-describedby="kalender-akademik-table_info"><thead>
+                    <tr style="height: 0px;"><th class="sorting_disabled" rowspan="1" colspan="1" style="width: 25%; padding-top: 0px; padding-bottom: 0px; border-top-width: 0px; border-bottom-width: 0px; height: 0px;"><div class="dataTables_sizing" style="height: 0px; overflow: hidden;">Waktu Kegiatan</div></th><th class="sorting_disabled" rowspan="1" colspan="1" style="width: 0px; padding-top: 0px; padding-bottom: 0px; border-top-width: 0px; border-bottom-width: 0px; height: 0px;"><div class="dataTables_sizing" style="height: 0px; overflow: hidden;">Nama Kegiatan</div></th><th class="sorting_disabled" rowspan="1" colspan="1" style="width: 0px; padding-top: 0px; padding-bottom: 0px; border-top-width: 0px; border-bottom-width: 0px; height: 0px;"><div class="dataTables_sizing" style="height: 0px; overflow: hidden;">Keterangan</div></th><th class="d-none sorting_disabled" rowspan="1" colspan="1" style="width: 45%; padding-top: 0px; padding-bottom: 0px; border-top-width: 0px; border-bottom-width: 0px; height: 0px;"><div class="dataTables_sizing" style="height: 0px; overflow: hidden;"></div></th></tr>
+                  </thead>
+                  
+                  <tbody>
+                  <tr class="odd"><td valign="top" colspan="3" class="dataTables_empty">Tidak ada kegiatan</td></tr></tbody>
+                </table></div></div></div></div><div class="row"><div class="col-sm-12 col-md-5"><div class="dataTables_info" id="kalender-akademik-table_info" role="status" aria-live="polite"></div></div><div class="col-sm-12 col-md-7"><div class="dataTables_paginate paging_simple_numbers" id="kalender-akademik-table_paginate"><ul class="pagination"><li class="paginate_button page-item previous disabled" id="kalender-akademik-table_previous"><a href="https://upgrisba.siakadcloud.com/siakad/view_kalender#" aria-controls="kalender-akademik-table" data-dt-idx="0" tabindex="0" class="page-link"><span class="material-icons-round">navigate_before</span></a></li><li class="paginate_button page-item next disabled" id="kalender-akademik-table_next"><a href="https://upgrisba.siakadcloud.com/siakad/view_kalender#" aria-controls="kalender-akademik-table" data-dt-idx="1" tabindex="0" class="page-link"><span class="material-icons-round">navigate_next</span></a></li></ul></div></div></div></div>
+              </div>
+              <!-- <button class="testbut" id="testbut">Skip to 2018</button> -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-auto company-pattern-color-siakad-bg">
+	<div class="container-xxl">
+		<p>
+			© 2026 <b>SEVIMA</b> All Right Reserved, Powered by <b>SEVIMA Platform</b>
+		</p>
+	</div>
+</footer>    
+    <!-- page kalender-akademik -->
+    <script src="./Kalender Akademik_files/kalender-akademik.js.download"></script>
+    <script type="text/javascript">
+        var ajaxUrl = "\/siakad\/ajax";
+        function getKegiatanAkademik() {
+            const namaBulan = [ "Januari", "Februari", "Maret", "April", "Mei", "Juni","Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            var divCheckbox = $('#section-filter-event > .row.checkboxes .checkbox');
+            var divModalCheckbox = $('.modal .row.checkboxes .checkbox');
+            var pLabel = $("p.empty-event");
+
+            $.ajax({
+                method: "POST",
+                url: "/siakad/ajax/getKegiatanAkademik/" + $("#select-periode").val(),
+                dataType: 'json',
+                success: function (response) {
+                    // hapus filter yg ada disidebar dan modal dulu baru klo berhasil munculin yg baru
+                    for (let i = 0; i < divCheckbox.length; i++) {
+                      divCheckbox[i].remove();
+                    }
+                    for (let i = 0; i < divModalCheckbox.length; i++) {
+                      divModalCheckbox[i].remove();
+                    }
+
+                    if (response.length == '0') { // kalo responnya kosong, hapus filter dan row table
+                        $('.row.checkboxes').append('<div class="col-12 col-sm-6 col-lg-12 checkbox"><label><p class="empty-event">Tidak ada kegiatan</p></label></div>');
+                        otable.clear().draw();
+                    } else {
+                        // hapus row table dulu baru ganti yg baru
+                        otable.clear().draw();
+                        for (let i = 0; i < response.length; i++) {
+                            const resp = response[i];
+
+                            // utk filter
+                            if (resp.flaglibur) {
+                              $('#section-filter-event > .row.checkboxes').append('<div class="col-12 col-sm-6 col-lg-12 checkbox d-none"><input class="form-check-input cs" id="kegiatan_'+resp.idjeniskegiatan+'" type="checkbox" value="'+resp.idkalender+'" data-start-date="'+ resp.tglawal +'" checked/><label> <p>'+resp.namajeniskegiatan+'</p></label></div>');
+
+                              // $('.modal .row.checkboxes').append('<div class="col-12 col-sm-6 checkbox" style="display: none !important"><input class="form-check-input modal-cs" id="kegiatan_'+resp.idjeniskegiatan+'" type="checkbox" value="'+resp.idkalender+'" data-start-date="'+ resp.tglawal +'" style="background-color: '+ resp.bgcolor +'; border-color: '+ resp.bgcolor +';"/><label> <p>'+resp.namajeniskegiatan+'</p></label></div>');
+                            } else {
+                              $('#section-filter-event > .row.checkboxes').append('<div class="col-12 col-sm-6 col-lg-12 checkbox visible"><input class="form-check-input cs" id="kegiatan_'+resp.idjeniskegiatan+'" type="checkbox" value="'+resp.idkalender+'" data-start-date="'+ resp.tglawal +'" data-color="'+ resp.bgcolor +'" style="background-color: '+ resp.bgcolor +'; border-color: '+ resp.bgcolor +';" onclick="filterClick(this)" checked/><label onclick="jumpToDate(this)"> <p>'+resp.namajeniskegiatan+'</p></label></div>');
+
+                              $('.modal .row.checkboxes').append('<div class="col-12 col-sm-6 checkbox"><input class="form-check-input modal-cs" id="kegiatan_'+resp.idjeniskegiatan+'" type="checkbox" value="'+resp.idkalender+'" data-start-date="'+ resp.tglawal +'" style="background-color: '+ resp.bgcolor +'; border-color: '+ resp.bgcolor +';" checked/><label> <p>'+resp.namajeniskegiatan+'</p></label></div>');
+                            }
+                            
+                            // utk table daftar kegiatan
+                            var tglAwal = new Date(resp.tglawal).getDate();
+                            var blnAwal = new Date(resp.tglawal).getMonth();
+                            var thnAwal = new Date(resp.tglawal).getFullYear();
+                            var tglSelesai = new Date(resp.tglselesai).getDate();
+                            var blnSelesai = new Date(resp.tglselesai).getMonth();
+                            var thnSelesai = new Date(resp.tglselesai).getFullYear();
+
+                            if (resp.tglawal == resp.tglselesai) // kalo tglawal & tglselesai sama munculin tglawal aja
+                                tglKegiatan = tglAwal + ' ' + namaBulan[blnAwal] + ' ' + thnAwal; // ex: 11 November 2021	
+                            else { // klo tglawal & tglselesai beda munculin dua"nya
+                                if (blnAwal == blnSelesai) {
+                                    tglKegiatan = tglAwal + ' - ' + tglSelesai + ' ' + namaBulan[blnSelesai] + ' ' + thnSelesai; // ex: 19 - 26 November 2020	
+                                } else {
+                                    tglKegiatan = tglAwal + ' ' + namaBulan[blnAwal].substring(0, 3) + ' ' + thnSelesai + ' - ' + tglSelesai + ' ' + namaBulan[blnSelesai].substring(0, 3) + ' ' + thnSelesai; // ex: 8 Jan 2021 - 19 Feb 2021
+                                }
+                            }
+                            // otable dari kalender-akademik.js
+                            var keterangan = resp.keterangan ? resp.keterangan : "";
+                            otable.row.add($('<tr><td>'+ tglKegiatan +'</td><td>'+resp.namajeniskegiatan +'</td><td>'+ keterangan +'</td><td class="d-none">'+resp.idkalender+'</td></tr>')).draw();
+                        }
+
+                    }
+                    // munculkan a:modal daftar kegiatan lainnya
+                    var checkboxes = $("#section-filter-event > .checkboxes > .visible").length;
+                    if (checkboxes < 11) {
+                      $("a#others").addClass("hidden");
+                    } else {
+                      $("a#others").removeClass("hidden");
+                    }
+
+                    var visibleFilter = $("#section-filter-event > .checkboxes > .visible");
+                    $(visibleFilter).addClass( function (index) {
+                      return index < 10 ? '' : 'hidden';
+                    })
+                    calendar.refetchEvents();
+                }
+            });
+
+            if (pLabel.length == '0') { // jika data kosong atau ganti ke periode yg tidak memiliki kegiatan maka hapus kegiatan sebelumnya
+              if (calendar) { 
+                calendar.removeAllEvents();
+              }
+            }
+        }
+        
+        // on click label, jump to date
+        function jumpToDate(e) {
+            var date = $(e).siblings("input").attr("data-start-date");
+            $(e).parent().parent().find(".visible > .form-check-input").prop("checked", false).trigger("change");
+            $(e).siblings("input").prop("checked", true).trigger("change");
+
+            // eventInitiate();
+            if (calendar.getDate().getMonth() + 1 == new Date(date).getMonth() + 1) {
+              calendar.refetchEvents();
+            } else {
+              calendar.gotoDate(date);
+            }
+        }
+
+        function filterClick(e) {
+            var cs = $("input.cs:checked");
+            if (cs.length > 0) {
+              calendar.refetchEvents();
+            } else {
+              calendar.removeAllEvents();
+            }
+        }
+
+        $(document).ready(function () {
+          setTimeout(function() {
+            getKegiatanAkademik()
+          }, 10000);
+        });
+
+        $(document).ajaxStop(function() {
+            // tambahkan tooltip setelah ajax berhenti
+            eventInitiate();
+        });
+    </script>
+    
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"><template shadowrootmode="open"><style>
+      div.grammarly-desktop-integration {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select:none;
+        user-select:none;
+      }
+
+      div.grammarly-desktop-integration:before {
+        content: attr(data-content);
+      }
+
+      @media print {
+        :host {
+          display: none !important;
+        }
+      }
+    </style><div aria-label="grammarly-integration" role="group" tabindex="-1" class="grammarly-desktop-integration" data-content="{&quot;mode&quot;:&quot;full&quot;,&quot;isActive&quot;:true,&quot;isUserDisabled&quot;:false}"></div></template></grammarly-desktop-integration></html>

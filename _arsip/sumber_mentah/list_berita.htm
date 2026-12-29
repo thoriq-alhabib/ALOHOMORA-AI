@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Pengumuman - Daftar Pengumuman</title>
+    <meta name="description" content="Sistem Informasi Akademik solusi terbaik Universitas. Langsung Bisa Digunakan, Tidak Ribet dan Pelaporan Beres.">
+    <meta name="keywords" content="">
+    <meta name="author" content="siAkad Cloud">
+    <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
+    <!-- bootstrap 3.0.2 -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <!-- font Awesome -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/font-awesome.min.css?201021" rel="stylesheet" type="text/css" />
+    <!-- Ionicons -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/ionicons.min.css" rel="stylesheet" type="text/css" />
+    <!-- material icon -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/material-icon.css?240723" rel="stylesheet">
+    <!-- Iconsax -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/iconsax/style.css" rel="stylesheet">
+    <!-- Theme style -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/style.css?250807" rel="stylesheet" type="text/css" />
+    <link href="https://assets.siakadcloud.com/assets/v1/css/horizontal-menu/style.css?261027" rel="stylesheet" type="text/css" />
+    <link href="https://assets.siakadcloud.com/assets/v1/css/app.css" rel="stylesheet" type="text/css" />
+    <!-- date picker -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/datepicker/datepicker3.css" rel="stylesheet" type="text/css" />
+    <!-- DATA TABLES -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/datatables/dataTables.bootstrap.css?20210715" rel="stylesheet" type="text/css" />
+    <!-- treeview -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/treeview/treeview.css" rel="stylesheet" type="text/css" />
+    <link href="https://assets.siakadcloud.com/assets/v1/css/select2/select2.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://assets.siakadcloud.com/assets/v1/css/select2/select2-bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <!-- wysihtml5 -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/bootstrap-wysihtml5/bootstrap3-wysihtml5.min.css" rel="stylesheet" type="text/css" />
+    <link href="https://assets.siakadcloud.com/assets/v1/css/toastr/toastr.min.css" rel="stylesheet" type="text/css" />
+    <!-- style baru -->
+    <link href="https://assets.siakadcloud.com/assets/v1/css/style_new.css?261207a" rel="stylesheet" type="text/css" />
+    <link href="https://assets.siakadcloud.com/assets/v1/css/filebox.css?261201g" rel="stylesheet" type="text/css" />
+    <link href="https://assets.siakadcloud.com/assets/v1/css/header_new.css?261201" rel="stylesheet" type="text/css" />
+                        <link href="https://assets.siakadcloud.com/assets/v1/v2/css/main.css?261026" rel="stylesheet" type="text/css" />
+                <link href="https://assets.siakadcloud.com/assets/v1/v2/css/main_add.css?20210916" rel="stylesheet" type="text/css" />
+        <link href="https://assets.siakadcloud.com/assets/v1/v2/css/main_bootstrap3.css" rel="stylesheet" type="text/css" />
+            <!-- favicon -->
+    <link rel="icon" type="img/png" href="https://assets.siakadcloud.com/uploads/upgrisba/logoaplikasi/1720.jpg?1741253025" sizes="16x16" />
+    <!-- flaticon-->
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+            <script src="https://assets.siakadcloud.com/assets/v1/js/external/html5shiv.js"></script>
+            <script src="https://assets.siakadcloud.com/assets/v1/js/external/respond.min.js"></script>
+            <![endif]-->
+    <!-- jQuery 2.0.2 -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/external/jquery.min.js"></script>
+    <!-- jQuery UI 1.10.3 -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/jquery-ui-1.10.3.min.js" type="text/javascript"></script>
+    <!-- Bootstrap -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/bootstrap.min.js" type="text/javascript"></script>
+    <script src="https://assets.siakadcloud.com/assets/v1/js/filebox.js?261201g" type="text/javascript"></script>
+    <script src="https://assets.siakadcloud.com/assets/v1/js/ui-tooltip.js?261203c" type="text/javascript"></script>
+    <!-- iCheck -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/iCheck/icheck.min.js" type="text/javascript"></script>
+    <!-- AdminLTE App -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/AdminLTE/app.js?201229" type="text/javascript"></script>
+    <!-- date-range-picker -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/datepicker/bootstrap-datepicker.js" type="text/javascript"></script>
+    <!-- time-picker -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/timepicker/bootstrap-timepicker.min.js" type="text/javascript"></script>
+    <!-- treeview -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/treeview/treeview.js" type="text/javascript"></script>
+    <!-- Typeahead -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/typeahead/typeahead.jquery.js" type="text/javascript"></script>
+    <!-- number -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/number/jquery.number.min.js?1" type="text/javascript"></script>
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/number/decimal-cursor-fix.js?1" type="text/javascript"></script>
+    <!-- cookie -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/cookie/js.cookie.js" type="text/javascript"></script>
+    <!-- wysihtml5 -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/bootstrap-wysihtml5/bootstrap3-wysihtml5.all.min.js?20210108" type="text/javascript"></script>
+    <!-- input mask -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/input-mask/jquery.inputmask.js" type="text/javascript"></script>
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/input-mask/jquery.inputmask.date.extensions.js" type="text/javascript"></script>
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/select2/select2.full.js" type="text/javascript"></script>
+    <!-- untuk ajax -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/jquery.ajax.js" type="text/javascript"></script>
+    <!-- untuk dialog-->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/bootbox.min.js?2207271" type="text/javascript"></script>
+    <!-- tambahan -->
+    <!-- <script src="https://assets.siakadcloud.com/assets/v1/js/jscolor/jscolor.js" type="text/javascript"></script> -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/forhtml.js?260910" type="text/javascript"></script>
+    <script src="https://assets.siakadcloud.com/assets/v1/js/custom.js" type="text/javascript"></script>
+    <script src="https://assets.siakadcloud.com/assets/v1/js/jquery.maskedinput.min.js" type="text/javascript"></script>
+    <!-- <script src="https://assets.siakadcloud.com/assets/v1/js/jquery.mask.min.js" type="text/javascript"></script> -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/toastr/toastr.min.js" type="text/javascript"></script>
+    <!-- fontawesome 5 migration 5 kit -->
+    <!-- <script src="https://assets.siakadcloud.com/assets/v1/js/fontawesome-kit.js" type="text/javascript"></script> -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/datatables/jquery.dataTables.js?20210715" type="text/javascript" ></script>
+    <!-- ChartJS -->
+    <script src="https://assets.siakadcloud.com/assets/v1/js/plugins/chartjs/dist/chart.umd.js"></script>
+    <!-- Iconsax -->
+    <script src="https://assets.siakadcloud.com/assets/v1/css/iconsax/geticons.js?240723"></script>
+        <script type="text/javascript">
+        var g_abs_url = "/siakad/";
+        var g_page = "/siakad/list_berita";
+
+                    var g_extpage = g_page;
+            </script>
+
+    
+    <style type="text/css">
+    .modal-header .close {
+        margin-top: -2px;
+    }
+
+    .alert-dismissable {
+        padding-right: 35px;
+    }
+
+    .alert-dismissable .close {
+        position: relative;
+        right: -21px;
+        color: inherit;
+    }
+
+    .close {
+        float: right;
+        font-size: 21px;
+        font-weight: bold;
+        line-height: 1;
+        color: #000;
+        text-shadow: 0 1px 0 #fff;
+        opacity: 0.2;
+        filter: alpha(opacity=20);
+    }
+
+    .close:hover,
+    .close:focus {
+        color: #000;
+        text-decoration: none;
+        cursor: pointer;
+        opacity: 0.5;
+        filter: alpha(opacity=50);
+    }
+
+    button.close {
+        padding: 0;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        -webkit-appearance: none;
+    }
+
+    .daftar-sekarang-link {
+        width: 1160px;
+        height: 20px;
+
+
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 20px;
+
+        font-feature-settings: 'liga' off;
+        text-decoration: none;
+        color: #0E9384;
+
+        flex: none;
+        order: 1;
+        align-self: stretch;
+        flex-grow: 0;
+    }
+
+    .label-title-custom{
+        /* Status Eligible Yudisium */
+
+        /* width: 1174px;
+        height: 28px; */
+
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 20px;
+        /* identical to box height, or 175% */
+
+        color: #333333;
+
+
+        /* Inside auto layout */
+        flex: none;
+        order: 0;
+        align-self: stretch;
+        flex-grow: 0;
+        padding-bottom: 10px;
+    }
+
+    .label-subtitle-custom {
+        /* Silakan periksa kembali data diri anda sebelum melakukan pengajuan yudisium, karena data akan digunakan untuk dokumen IJAZAH */
+
+        /* width: 1051px;
+        height: 26px; */
+
+        font-family: 'Poppins';
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 20px;
+        /* identical to box height, or 186% */
+
+        color: #828282;
+
+
+        /* Inside auto layout */
+        flex: none;
+        order: 1;
+        align-self: stretch;
+        flex-grow: 0;
+        padding-bottom: 10px;
+    }
+
+    .description-item-table {
+        font-size: 12px;
+        color: #757575;
+    }
+
+    /** START Element Drag Drop Upload Area */
+    .upload-area {
+        width: 100%;
+        height: 250px;
+        border: 2px dashed #ddd;
+        border-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        cursor: pointer;
+        margin: 10px 0px;
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .upload-area.dragover, 
+    .upload-area:hover {
+        border-color: #3498db;
+    }
+
+    .upload-area.no-hover:hover{
+        border-color: #ddd;
+        cursor: default;
+    }
+
+    .upload-area .upload-icon {
+        font-size: 40px;
+        color: #777;
+    }
+
+    .upload-area .upload-text {
+        font-size: 14px;
+        font-weight: bold;
+        margin-top: 10px;
+        color: #333;
+    }
+
+    .upload-area .upload-hint {
+        font-size: 12px;
+        color: #777;
+    }
+
+    .upload-area .file-input {
+        display: none;
+    }
+
+    .upload-area .caption {
+        width:100%;
+        height:100%; 
+        align-items:center; 
+        display:flex; 
+        flex-direction:column; 
+        justify-content:center; 
+    }
+
+    .upload-area .container-preview {
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    .upload-area img {
+        max-height: 100% !important;
+    }
+
+    .upload-area .pdf-preview-wrapper {
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+
+    .upload-area .pdf-preview-canvas {
+        display: none;
+        max-width: 100%;
+        max-height: 100%;
+    }
+
+    .upload-area .pdf-preview-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .upload-area .pdf-preview-placeholder .fa-file-pdf-o {
+        font-size: 48px;
+        color: #d9534f;
+    }
+
+    .upload-area .pdf-preview-placeholder .pdf-preview-name {
+        margin-top: 8px;
+        max-width: 90%;
+        font-size: 12px;
+        text-align: center;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .upload-area .btn-ops {
+        display: none;
+        position: absolute;
+        top: 10px;
+        right: 10px;
+    }
+    /** END Element Drag Drop Upload Area */
+    
+    .revision-reason label{
+        color: inherit
+    }
+
+    label.custom-file-upload {
+        display: inline-block;
+        background-color: #efefef;
+        padding: 4px 6px;
+        cursor: pointer;
+        border-radius: 2px;
+        border: 1px solid #767676;
+        color: black;
+        font-size: 12px;
+        font-weight: initial;
+    }
+
+    label.custom-file-upload:hover {
+        background-color: #e1e1e1;
+    }
+
+    span.desc-file-empty {
+        font-style: italic;
+    }
+
+    .upload-file-wrapper {
+        display: flex;
+    }
+
+    .upload-file-wrapper .upload-file-info{
+        display:flex; 
+        flex-direction:column; 
+        gap:4px
+    }
+
+    .upload-file-wrapper .upload-file-btn {
+        display:flex; 
+        gap:4px; 
+        align-items:center; 
+        margin-left:auto
+    }
+
+    .container-no-upload {
+        margin:10px 0px;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        padding: 20px;
+        text-align: center;
+        font-style: italic;
+        color: #777;
+        height: 250px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    span.rolename {
+        color: #004680;
+    }
+
+    .company-pattern-custom,
+    .role_box:hover {
+        background-color: #004680 !important;
+    }
+
+    .company-pattern-color-siakad,
+    .horizontal-menu-siakad.nav.nav-pills>li.active>a,
+    .horizontal-menu-siakad.nav.nav-pills>li>a:hover,
+    .horizontal-menu-siakad.nav.nav-pills>li>a:focus,
+    .horizontal-menu-siakad.dropdown-menu>li>a:hover,
+    .horizontal-menu-siakad.dropdown-menu>li>a:focus,
+    .horizontal-menu-siakad.dropdown-menu>li>a:active,
+    .horizontal-menu-siakad.nav.nav-pills>li.open>a,
+    .horizontal-menu .dropdown.open>a,
+    .horizontal-menu .dropdown-menu>li>a:active,
+    .horizontal-menu .dropdown-menu>li>a:focus,
+    .horizontal-menu .dropdown-menu>li>a:hover,
+    .horizontal-menu .nav.nav-pills>li.active>a,
+    .horizontal-menu .nav.nav-pills>li>a:focus,
+    .horizontal-menu .nav.nav-pills>li>a:hover {
+        background-color: #004680 !important;
+        color: #FFF !important;
+    }
+
+    .company-pattern-color-siakad-bg {
+        background: #004680 !important;
+    }
+
+    @media screen and (max-width: 767.98px) {
+        .header a.logo {
+            background-color: #0067bd !important;
+        }
+    }
+
+    .nav-tabs-custom>.nav-tabs>li.active>a,
+    .nav-tabs-custom>.nav-tabs>li.active:hover>a,
+    .navbar-nav>.user-menu>.dropdown-menu>li.user-header {
+        background-color: #004680;
+    }
+
+    .nav-tabs-custom>.nav-tabs>li:not(.active)>a:hover,
+    .nav-tabs-custom>.nav-tabs>li:not(.active)>a:focus,
+    .nav-tabs-custom>.nav-tabs>li:not(.active)>a:active {
+        background-color: #0067bd;
+    }
+
+
+    </style>
+    
+    <style>
+        /* mobile view */
+        @media screen and (max-width: 992px) {
+            .row-offcanvas-left .sidebar-offcanvas {
+                left: -240px;
+            };
+        }
+        @media (min-width: 1400px) {
+            .container {
+                width: 1320px;
+            }
+        }
+        @media (min-width: 1600px) {
+            .container {
+                width: 1570px;
+            }
+        }
+
+            </style>
+</head>
+
+<body class="skin-black">
+    <!-- header dan menu -->
+<header class="header" id="header-bootstrap5">
+	<div class="bg company-pattern-color-siakad">
+		<nav class="navbar" id="header">
+			<div class="container-xxl container">
+				<div class="left">
+					<div class="button-helper">
+						<button class="header-menu-mobile" data-toggle="modal" data-target="#sidebar-menu">
+							<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/menu_mobile.svg" alt="" />
+						</button>
+					</div>
+					<div class="img-helper">
+						<img src="https://assets.siakadcloud.com/uploads/upgrisba/logoaplikasi/1720.jpg?1741253025" alt="" />
+					</div>
+					<div id="title">
+						<h4>SIM Akademik</h4>
+						<h1>Universitas PGRI Sumatera Barat</h1>
+					</div>
+				</div>
+				<div id="header-mainmenu">
+										<div class="dropdown dim" id="notif">
+						<button class="dropdown-toggle" id="toggle-notif" role="button" data-bs-auto-close="outside" data-toggle="dropdown" aria-expanded="false">
+							<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/notification.svg" alt="" />
+							<span class="hidden" id="notif-count" style="border-color: #004680">
+								<h5></h5>
+							</span>
+						</button>
+						<div class="dropdown-menu dropdown-menu-end" id="menu-notif">
+							<div id="notif-dialog">
+								<div id="notif-content">
+									<button type="button" class="btn closebtn" data-dismiss="modal">
+										<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/close.svg" alt="" />
+									</button>
+									<div class="notif empty">
+										<div class="header">
+											<h4>Notifikasi</h4>
+											<a href="javascript:clearAllNotifikasi()">Tandai sudah dibaca</a>
+										</div>
+										<div class="notif-list">
+											<a onClick="clearNotifikasi(this)" class="notif-item hidden" target="_blank">
+												<div class="notif-wrapper">
+													<div class="photo"></div>
+													<div class="content">
+														<p id="timestamp"></p>
+													</div>
+												</div>
+												<div class="clear-item">Lihat</div>
+											</a>
+										</div>
+										<div class="item-empty">
+											<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/empty_states_notification.svg" alt="" />
+											<h3>Hooray! You're up to date</h3>
+											<h4>Kami akan segera memberi tahu Anda apabila ada informasi baru</h4>
+										</div>
+										<div class="footer">
+											<a href="/siakad/list_notifikasi" onclick="localStorage.removeItem('notification-upgrisba-siakad-104300');">Lihat semua notifikasi</a>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="dropdown dim" id="menu">
+						<button class="dropdown-toggle" id="toggle-menu" role="button" data-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" >
+							<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/menu.svg" alt="" />
+						</button>
+													<div class="dropdown-menu dropdown-menu-end" id="menu-menu">
+								<div id="menu-dialog">
+									<div id="menu-content">
+										<button type="button" class="btn closebtn" data-dismiss="modal">
+											<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/close.svg" alt="" />
+										</button>
+										<div class="scroll-wrapper">
+																							<div class="menu-group">
+													<h4>Modul SEVIMA Platform</h4>
+													<div class="row">
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="https://upgrisba.siakadcloud.com/spmbfront"  target="_blank">
+																	<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/modul/seleksi_maba.svg" alt="" />
+																	<h5>Seleksi Maba</h5>
+																</a>
+															</div>
+															</a>
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="/siakad/set_logincbt"  target="_blank">
+																	<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/modul/cbt.svg" alt="" />
+																	<h5>CBT</h5>
+																</a>
+															</div>
+															</a>
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="../mbkm/home"  target="_blank">
+																	<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/modul/kampus_berdampak.svg" alt="" />
+																	<h5>Kampus Berdampak</h5>
+																</a>
+															</div>
+															</a>
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="loginedlink"  target="_blank">
+																	<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/modul/edlink.svg" alt="" />
+																	<h5>Edlink</h5>
+																</a>
+															</div>
+															</a>
+																											</div>
+												</div>
+																							<div class="menu-group">
+													<h4>E-Learning</h4>
+													<div class="row">
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="/siakad/list_forum" >
+																	<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/modul/forum_kelas.svg" alt="" />
+																	<h5>Forum Kelas</h5>
+																</a>
+															</div>
+															</a>
+																													<div class="col-4 col-sm-3 col-xs-4">
+																<a href="/siakad/list_angket" >
+																	<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/modul/kuesioner.svg" alt="" />
+																	<h5>Kuesioner</h5>
+																</a>
+															</div>
+															</a>
+																											</div>
+												</div>
+																					</div>
+									</div>
+								</div>
+							</div>
+											</div>
+					<div class="dropdown dim" id="profile">
+						<button class="dropdown-toggle" id="toggle-profile" role="button" data-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false">
+							<div class="profile-img no-photo">
+								<div class="helper" style="background-color:#3f570d">
+	<h4 class="initial" >MT</h4></div>
+							</div>
+							<span class="dropdown-arrow"></span>
+						</button>
+						<div class="dropdown-menu dropdown-menu-end" id="menu-profile">
+							<div id="profile-dialog">
+								<div id="profile-content">
+									<button type="button" class="btn closebtn" data-dismiss="modal">
+										<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/close.svg" alt="" />
+									</button>
+									<div class="scroll-wrapper">
+										<div class="header">
+											<div class="profile">
+												<div class="profile-img no-photo">
+													<div class="helper" style="background-color:#3f570d">
+	<h3 class="initial" >MT</h3></div>
+												</div>
+												<div>
+													<h4>M. Thoriq Al Habib</h4>
+													<a href="https://upgrisba.siakadcloud.com/gate/profil" target="_blank">
+														Lihat Profil														<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/arrow_forward.svg" alt="" />
+													</a>
+												</div>
+											</div>
+											<a class="btn modulbtn"  href="javascript:showMenuModul()" >
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/mobile_menu.svg" alt="" />
+											</a>
+										</div>
+																					<ul class="menu-group">
+																									<li class="menu-item" id="mobile-notif">
+														<a data-bs-toggle="modal" data-bs-target="#menu-notif" data-bs-dismiss="modal">
+															Notifikasi															<span class="counter hidden">
+																<p></p>
+															</span>
+														</a>
+													</li>
+																																					<li class="menu-item">
+														<a href="/siakad/data_mahasiswa">
+															Data Mahasiswa																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="/siakad/list_semester">
+															Status Semester																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="/siakad/view_kemajuan">
+															Kemajuan Belajar																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="/siakad/list_berhentistudi">
+															Berhenti Studi																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="/siakad/list_aktivitasmhs">
+															Aktivitas & Prestasi																													</a>
+													</li>
+																							</ul>
+																					<ul class="menu-group">
+																																					<li class="menu-item">
+														<a href="/siakad/list_tagihanmhs">
+															Tagihan Mahasiswa																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="/siakad/list_riwayatkeu">
+															Riwayat Pembayaran																													</a>
+													</li>
+																									<li class="menu-item">
+														<a href="/siakad/list_pengajuansurat">
+															Pengajuan Surat																													</a>
+													</li>
+																							</ul>
+																				<div class="footer">
+											<div class="menu-footer">
+												<a id="pilih-bahasa" href="javascript:showModalBahasa()">
+													<div>
+														<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/bahasa_aplikasi.svg" alt="" />
+														Bahasa Aplikasi													</div>
+													<div id="lang">
+														ID														<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/bendera_id.svg" alt="" />
+													</div>
+												</a>
+											</div>
+											<div class="menu-footer">
+												<a href="/siakad/list_changelog" title="Lihat Release Notes">
+													<div>
+														<img
+															src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/calender.svg"
+															alt=""
+															style="filter: brightness(0) saturate(100%) invert(50%);" /> Release Notes													</div>
+												</a>
+											</div>
+											<div class="menu-footer">
+												<a href="/siakad/list_bantuan" target="_blank">
+													<div>
+														<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/bantuan.svg" alt="" />
+														Bantuan													</div>
+												</a>
+											</div>
+																						<div class="menu-footer">
+												<a href="/siakad/logout" id="logout">
+													<div>
+														<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/keluar.svg" alt="" />
+														Keluar													</div>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</nav>
+		<nav class="navbar navbar-expand-xl" id="menu">
+			<div class="container-xxl container">
+				<div class="collapse navbar-collapse">
+					<ul class="navbar-nav">
+														<li class="nav-item">
+									<a class="nav-link" href="/siakad/home">Beranda</a>
+								</li>
+														<li class="nav-item dropdown">
+									<a class="nav-link dropdown-toggle active" aria-current="page" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+										Jadwal<span class="dropdown-arrow"></span>
+									</a>
+									<div class="dropdown-menu company-pattern-color-siakad" onmouseleave="noThirdLevel(this)">
+										<div class="wrapper">
+											<h5 class="sub-menu">JADWAL</h5>
+											<ul class="item-wrapper">
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_berita" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/pengumuman.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Pengumuman</h4>
+																<h5>Informasi kegiatan kampus</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/view_kalender" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/kalender_akademik.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Kalender Akademik</h4>
+																<h5>Periksa kegiatan perkuliahan</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_jadwalkuliah" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/jadwal_minggu_ini.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Jadwal Minggu Ini</h4>
+																<h5>Aktivitas seminggu ke depan</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_jadwalkuliahsmt" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/jadwal_semester.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Jadwal Semester</h4>
+																<h5>Kegiatan Anda satu semester</h5>
+															</div>
+														</a>
+																											</li>
+																							</ul>
+											<div class="third-level-container"></div>
+										</div>
+									</div>
+								</li>
+															<li class="nav-item dropdown">
+									<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+										Akademik<span class="dropdown-arrow"></span>
+									</a>
+									<div class="dropdown-menu company-pattern-color-siakad" onmouseleave="noThirdLevel(this)">
+										<div class="wrapper">
+											<h5 class="sub-menu">AKADEMIK</h5>
+											<ul class="item-wrapper">
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/set_krsmhs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/pengisian_krs.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Pengisian Kartu Rencana Studi</h4>
+																<h5>Tentukan rencana kuliah</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/set_krs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/kartu_rencana_studi.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Riwayat KRS</h4>
+																<h5>Rekap rencana kuliah Anda</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_mengulang" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mengulang.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Mengulang</h4>
+																<h5>Histori perbaikan mata kuliah</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_nilaimhs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/nilai_mahasiswa.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Nilai Mahasiswa</h4>
+																<h5>Kualitas perkuliahan Anda</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_aktivitasmhs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/aktivitas_prestasi.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Aktivitas & Prestasi</h4>
+																<h5>Kegiatan Mahasiswa Wali</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_pengajuansurat" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/pengajuan_surat.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Pengajuan Surat</h4>
+																<h5>Ajukan Surat Anda</h5>
+															</div>
+														</a>
+																											</li>
+																							</ul>
+											<div class="third-level-container"></div>
+										</div>
+									</div>
+								</li>
+															<li class="nav-item dropdown">
+									<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+										Tingkat Akhir<span class="dropdown-arrow"></span>
+									</a>
+									<div class="dropdown-menu company-pattern-color-siakad" onmouseleave="noThirdLevel(this)">
+										<div class="wrapper">
+											<h5 class="sub-menu">TINGKAT AKHIR</h5>
+											<ul class="item-wrapper">
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_konsultasi" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/konsultasi.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Konsultasi</h4>
+																<h5>Temukan solusi masalah Anda</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_kkn" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/kegiatan_pendukung.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Kegiatan Pendukung</h4>
+																<h5>Salurkan bakat Anda di sini</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_pengajuanta" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/daftar_proposal.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Daftar Proposal</h4>
+																<h5>Buat karya Anda sekarang juga</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_ta" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/daftar_skripsi.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Daftar Tugas Akhir</h4>
+																<h5>Selesaikan karya Anda saat ini</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/view_eligibleyudisium" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/pengajuan_yudisium.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Pengajuan Yudisium</h4>
+																<h5>Ajukan Diri untuk Yudisium</h5>
+															</div>
+														</a>
+																											</li>
+																							</ul>
+											<div class="third-level-container"></div>
+										</div>
+									</div>
+								</li>
+															<li class="nav-item dropdown">
+									<a class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-expanded="false">
+										Hasil Studi<span class="dropdown-arrow"></span>
+									</a>
+									<div class="dropdown-menu company-pattern-color-siakad" onmouseleave="noThirdLevel(this)">
+										<div class="wrapper">
+											<h5 class="sub-menu">HASIL STUDI</h5>
+											<ul class="item-wrapper">
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_khs" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/kartu_hasil_studi.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Kartu Hasil Studi</h4>
+																<h5>Laporan periode Anda</h5>
+															</div>
+														</a>
+																											</li>
+																									<li class="three-level">
+														<a class="dropdown-item" href="/siakad/list_transkrip" onmouseenter="noThirdLevel(this)">
+															<div class="icon-menu">
+																<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/transkrip.svg" alt="" />
+															</div>
+															<div class="text-menu">
+																<h4>Transkrip</h4>
+																<h5>Hasil perkuliahan Anda</h5>
+															</div>
+														</a>
+																											</li>
+																							</ul>
+											<div class="third-level-container"></div>
+										</div>
+									</div>
+								</li>
+												</ul>
+				</div>
+			</div>
+		</nav>
+	</div>
+</header>
+
+<!-- sidebar -->
+<div id="sidebar-menu" class="sidebar modal fade" tabindex="-1" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<button type="button" class="btn closebtn" data-dismiss="modal">
+				<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/close.svg" alt="" />
+			</button>
+			<div class="kampus">
+				<div class="img-helper">
+					<img src="https://assets.siakadcloud.com/uploads/upgrisba/logoaplikasi/1720.jpg?1741253025" alt="" />
+				</div>
+				<div id="title">
+					<h4>SIM Akademik</h4>
+					<h1>Universitas PGRI Sumatera Barat</h1>
+				</div>
+			</div>
+			<div class="accordion accordion-flush" id="accordion-sidebar">
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-beranda">
+															<a class="accordion-button collapsed" type="button" id="beranda" href="/siakad/home">
+									<p>Beranda</p>
+								</a>
+													</h2>
+											</div>
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-jadwal">
+															<button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapse-jadwal" aria-expanded="false" aria-controls="collapse-jadwal">
+									<p>Jadwal</p>
+								</button>
+													</h2>
+													<div id="collapse-jadwal" class="accordion-collapse collapse" aria-labelledby="heading-jadwal" data-bs-parent="#accordion-sidebar">
+								<div class="accordion-body">
+																			<a class="child-menu" href="/siakad/list_berita">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/pengumuman.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Pengumuman</h4>
+												<h5>Informasi kegiatan kampus</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/view_kalender">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/kalender_akademik.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Kalender Akademik</h4>
+												<h5>Periksa kegiatan perkuliahan</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_jadwalkuliah">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/jadwal_minggu_ini.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Jadwal Minggu Ini</h4>
+												<h5>Aktivitas seminggu ke depan</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_jadwalkuliahsmt">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/jadwal_semester.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Jadwal Semester</h4>
+												<h5>Kegiatan Anda satu semester</h5>
+											</div>
+																					</a>
+																											</div>
+							</div>
+											</div>
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-akademik">
+															<button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapse-akademik" aria-expanded="false" aria-controls="collapse-akademik">
+									<p>Akademik</p>
+								</button>
+													</h2>
+													<div id="collapse-akademik" class="accordion-collapse collapse" aria-labelledby="heading-akademik" data-bs-parent="#accordion-sidebar">
+								<div class="accordion-body">
+																			<a class="child-menu" href="/siakad/set_krsmhs">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/pengisian_krs.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Pengisian Kartu Rencana Studi</h4>
+												<h5>Tentukan rencana kuliah</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/set_krs">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/kartu_rencana_studi.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Riwayat KRS</h4>
+												<h5>Rekap rencana kuliah Anda</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_mengulang">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/mengulang.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Mengulang</h4>
+												<h5>Histori perbaikan mata kuliah</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_nilaimhs">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/nilai_mahasiswa.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Nilai Mahasiswa</h4>
+												<h5>Kualitas perkuliahan Anda</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_aktivitasmhs">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/aktivitas_prestasi.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Aktivitas & Prestasi</h4>
+												<h5>Kegiatan Mahasiswa Wali</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_pengajuansurat">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/pengajuan_surat.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Pengajuan Surat</h4>
+												<h5>Ajukan Surat Anda</h5>
+											</div>
+																					</a>
+																											</div>
+							</div>
+											</div>
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-tingkat_akhir">
+															<button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapse-tingkat_akhir" aria-expanded="false" aria-controls="collapse-tingkat_akhir">
+									<p>Tingkat Akhir</p>
+								</button>
+													</h2>
+													<div id="collapse-tingkat_akhir" class="accordion-collapse collapse" aria-labelledby="heading-tingkat_akhir" data-bs-parent="#accordion-sidebar">
+								<div class="accordion-body">
+																			<a class="child-menu" href="/siakad/list_konsultasi">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/konsultasi.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Konsultasi</h4>
+												<h5>Temukan solusi masalah Anda</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_kkn">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/kegiatan_pendukung.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Kegiatan Pendukung</h4>
+												<h5>Salurkan bakat Anda di sini</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_pengajuanta">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/daftar_proposal.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Daftar Proposal</h4>
+												<h5>Buat karya Anda sekarang juga</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_ta">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/daftar_skripsi.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Daftar Tugas Akhir</h4>
+												<h5>Selesaikan karya Anda saat ini</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/view_eligibleyudisium">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/pengajuan_yudisium.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Pengajuan Yudisium</h4>
+												<h5>Ajukan Diri untuk Yudisium</h5>
+											</div>
+																					</a>
+																											</div>
+							</div>
+											</div>
+									<div class="accordion-item">
+						<h2 class="accordion-header" id="heading-hasil_studi">
+															<button class="accordion-button collapsed" type="button" data-toggle="collapse" data-target="#collapse-hasil_studi" aria-expanded="false" aria-controls="collapse-hasil_studi">
+									<p>Hasil Studi</p>
+								</button>
+													</h2>
+													<div id="collapse-hasil_studi" class="accordion-collapse collapse" aria-labelledby="heading-hasil_studi" data-bs-parent="#accordion-sidebar">
+								<div class="accordion-body">
+																			<a class="child-menu" href="/siakad/list_khs">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/kartu_hasil_studi.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Kartu Hasil Studi</h4>
+												<h5>Laporan periode Anda</h5>
+											</div>
+																					</a>
+																													<a class="child-menu" href="/siakad/list_transkrip">
+											<div class="icon-menu">
+												<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/menu/mobile/transkrip.svg" alt="" />
+											</div>
+											<div class="text-menu">
+												<h4>Transkrip</h4>
+												<h5>Hasil perkuliahan Anda</h5>
+											</div>
+																					</a>
+																											</div>
+							</div>
+											</div>
+							</div>
+		</div>
+	</div>
+</div>
+
+<!-- top-alert -->
+<!-- 
+ * alert dari flash data jika ada aksi
+ * $p_toppostmsg dan $p_topposterr karena digunakan untuk dashboard saja saat ini supaya dihalaman lain tidak ikut muncul
+ * misal nanti alert ini dipakai global, hapus saja kata top-nya
+-->
+
+<!-- modal pilihan bahasa -->
+<div class="modal fade" id="modalBahasa" tabindex="-1" aria-labelledby="modalBahasa" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h4 class="modal-title">Pilih Bahasa</h4>
+			</div>
+			<div class="modal-body">
+				<a class="pilihan-bahasa" href="/siakad/list_berita?lang=id">
+					<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/id.svg" alt="" />
+					<div class="bahasa">
+						<p>Bahasa Indonesia</p>
+						<h5>Indonesia</h5>
+					</div>
+				</a>
+				<hr />
+				<a class="pilihan-bahasa" href="/siakad/list_berita?lang=en">
+					<img src="https://assets.siakadcloud.com/assets/v1/v2/icon/header/en.svg" alt="" />
+					<div class="bahasa">
+						<p>English</p>
+						<h5>United Kingdom</h5>
+					</div>
+				</a>
+			</div>
+		</div>
+	</div>
+</div>
+<script type="text/javascript">
+	var bs3 = true;
+	var role = "mhs";
+	var not_hidden = "hidden";
+	var not_ajax = "/siakad/ajax";
+	var keyNotif = 'notification-upgrisba-siakad-104300';
+</script>
+<script src="https://assets.siakadcloud.com/assets/v1/v2/js/background-dim.js"></script>
+<script src="https://assets.siakadcloud.com/assets/v1/v2/js/header.js?20250923"></script>    <div class="container ">
+        <div class="wrapper row-offcanvas row-offcanvas-left">
+            
+            <!-- Right side column. Contains the navbar and content of the page -->
+            <aside class="right-side">
+                <!-- Content Header (Page header) -->
+                <section class="content-header content-header-vertical">
+                    <ol class="breadcrumb">
+	<li><i class="fa fa-bars"></i></li>
+					<li class="active">Jadwal</li>
+								<li><a href="/siakad/list_berita">Pengumuman</a></li>
+				</ol>
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px">
+	<h1>
+		Pengumuman		<small>Daftar Pengumuman</small>
+	</h1>
+	<button id="showhide-navigation" class="btn btn-info btn-sm" style="background: #0f6af5; display: none;" type="button" data-type="list">
+			<i class="fa fa-map-o"></i> 
+			<span>Sembunyikan Panduan</span>
+    </button>
+</div>
+<script>
+    $(document).ready(function() {
+                const moduleName = 'siakad';
+        $("#showhide-navigation").hide(); 
+        
+        window.addEventListener("navigation:widget-loaded", ({
+            detail
+        }) => {
+            const navItem = $("nav-widget")[0].shadowRoot;
+            const isExistsNavigation = $("nav-widget").length > 0;
+            const isEmptyItemNavigation = $(navItem).children().length === 0;
+            if (isExistsNavigation && !isEmptyItemNavigation) {
+                $("#showhide-navigation").show(); 
+                $('#showhide-navigation').click(function() {
+                    const toggleShowHide = new CustomEvent(
+                        "navigation:action-showhide",
+                    );
+
+                    window.dispatchEvent(toggleShowHide);
+
+                    toggleShowHideNavigationButton(moduleName);
+                });
+                toggleShowHideNavigationButton(moduleName);
+            }
+        })
+    });
+
+    function toggleShowHideNavigationButton (moduleName) {
+        let hideWidgetModules = [];
+        try {
+            hideWidgetModules = JSON.parse(
+                localStorage.getItem(
+                    "_navigation__hide-widget-module-lists"
+                )
+            );
+            if (hideWidgetModules.includes(moduleName)) {
+                $("#showhide-navigation").find('span').text("Tampilkan Panduan");
+            } else {
+                $("#showhide-navigation").find('span').text("Sembunyikan Panduan");
+            }
+        } catch {}
+    }
+</script>                </section>
+
+                <!-- Main content -->
+                <section class="content">
+                    
+                    <div class="row">
+
+        <div class="col-md-12">
+        
+        
+        <!-- Start Alert -->
+                <!-- End Alert -->
+
+        <div class="box box-primary">
+            <div class="box-body">
+                
+                                    <div class="row">
+                        <!-- ambil data action button = true || false -->
+                                                                            <div class="col-md-6 pull-right mrg-btm-10" align="right" id="wrap-button">
+                                                            </div>
+                            <div class="visible-sm visible-xs" style="margin-bottom: 1rem;"><br><br></div>
+
+                            <!--- File Pager-->
+                            
+                                                                                                        
+                            <div class="col-md-6">
+                                                                <form method="post">
+                                    <div class="row" id="wrap-filter">
+                                        <div class="col-xs-4 pad-xs-r7">
+                                                                                        <div class="input-group">
+                                                <select id="cfilter" name="cfilter" class="form-control input-sm"  ><option value  selected>-- Semua --</option>
+<option value="b.inserttime" >Tanggal</option>
+<option value="namapenulis" >Penulis</option>
+<option value="judulberita" >Judul</option></select>                                            </div>
+                                        </div>
+                                        <div class="col-xs-8 pad-xs-l7">
+                                            <div class="input-group">
+                                                                                                <input name="key" class="form-control input-sm" placeholder="Cari Pengumuman" type="text" value="">
+                                                <div class="input-group-btn">
+                                                    <button type="submit" name="q" class="btn btn-sm btn-success" data-toggle="tooltip" title="Cari"><i class="fa fa-search"></i></button>
+                                                    <button type="submit" name="q" class="btn btn-sm btn-primary" data-toggle="tooltip" title="Refresh" value="remove"><i class="fa fa-refresh"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <input type="hidden" name="act" value="filterall" />
+                                </form>
+                            </div>
+                                            </div>
+                
+                <div style="padding:8px 0;">
+                    
+<!-- table-responsive -->
+    <form method="post" id="form_list" enctype="multipart/form-data">
+        <div class="table-responsive">
+        <table class="table table-bordered table-striped dataTable">
+            <thead>
+                <tr>
+                                                                <th class="sorting_" data-kolom="b.inserttime" >
+                            Tanggal                            </th>
+                                                <th class="sorting_" data-kolom="namapenulis" >
+                            Penulis                            </th>
+                                                <th class="sorting_" data-kolom="judulberita" >
+                            Judul                            </th>
+                                                                            <th class="text-right" style="width:20px">Aksi</th>
+                                        </tr>
+            </thead>
+            <tbody>
+                                        <tr >
+                                                                                                                    <td class=""  style="text-align:center">26 Jun 2025, 11:07:15</td>
+                                                            <td class="" >Adelia Purvita Sari</td>
+                                                            <td class="" >[NEW]Cara Pembayaran Kuliah melalui Bank BTN</td>
+                                                                                        <td class="text-left" nowrap>
+                                                                        <button class="btn btn-info btn-xs btn-flat"  type="button" title="Detail" data-id="2" data-type="edit" data-toggle="tooltip"><i class="fa fa-eye" ></i></button>                                                                                                                </td>
+                                                    </tr>
+                                            <tr >
+                                                                                                                    <td class=""  style="text-align:center">25 Jun 2025, 15:44:24</td>
+                                                            <td class="" >Adelia Purvita Sari</td>
+                                                            <td class="" >[NEW]Cara Pembayaran Kuliah melalui Bank Mandiri</td>
+                                                                                        <td class="text-left" nowrap>
+                                                                        <button class="btn btn-info btn-xs btn-flat"  type="button" title="Detail" data-id="1" data-type="edit" data-toggle="tooltip"><i class="fa fa-eye" ></i></button>                                                                                                                </td>
+                                                    </tr>
+                                </tbody>
+        </table>
+    </div>
+
+                <input type="hidden" name="act" id="act" />
+        <input type="hidden" name="key" id="key" />
+        <input type="hidden" name="bin" id="bin" value="" />
+    
+            </form>
+<!-- /.table-responsive -->
+<script type="text/javascript">
+    $(function() {
+            });
+
+    </script>                </div>
+
+                                    <div class="row table-nav">
+                                                <div class="col-md-4 col-sm-8 col-xs-12">
+                            <div class="callout callout-info" style="margin-bottom:10px;padding-top:6px;padding-bottom:7px">
+                            Hal 1/1 (2 data, 0.0063 detik)
+                            </div>
+                        </div>
+                                                <div class="col-md-2 col-sm-4 col-xs-12">
+                            <div style="margin-bottom:10px">
+                                <form method="post">
+                                    <select id="example1_length" name="example1_length" class="form-control"  ><option value="10"  selected>10 baris</option>
+<option value="25" >25 baris</option>
+<option value="50" >50 baris</option>
+<option value="100" >100 baris</option></select>                                    <input type="hidden" name="act" id="act" value="limit" />
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-12" align="right">
+                            <div class="dataTables_paginate paging_bootstrap">
+                                <ul class="pagination">
+                                                                            <li class="prev disabled">
+                                            <a href="#" data-toggle="tooltip" title="Halaman Pertama">
+                                                <i class="fa fa-angle-double-left"></i>
+                                            </a>
+                                        </li>
+                                                                                                                <li class="prev disabled">
+                                            <a href="#" data-toggle="tooltip" title="Halaman Sebelumnya">
+                                                <i class="fa fa-angle-left"></i>
+                                            </a>
+                                        </li>
+                                                                                <li class="active"><a href="#">1</a></li>
+                                                                                <li class="next disabled">
+                                            <a href="#" data-toggle="tooltip" title="Halaman Selanjutnya">
+                                                <i class="fa fa-angle-right"></i>
+                                            </a>
+                                        </li>
+                                                                                                                <li class="next disabled">
+                                            <a href="#" data-toggle="tooltip" title="Halaman Terakhir">
+                                                <i class="fa fa-angle-double-right"></i>
+                                            </a>
+                                        </li>
+                                                                    </ul>
+                            </div>
+                        </div>
+                    </div>
+                
+                
+                            </div>
+            <!-- /.box-body -->
+        </div>
+        <!-- /.box -->
+    </div>
+</div>
+
+<!-- tambahan -->
+<script src="https://assets.siakadcloud.com/assets/v1/js/forlist.js?211006" type="text/javascript"></script>
+
+<script type="text/javascript">
+    var detpage = "data_berita";
+    var detail = "/siakad/data_berita";
+
+    let findnow = 0;
+    let findlength = 0;
+
+    $(function() {
+        $('#filtertree-search').on('keypress', function(e) {
+            var keyCode = e.keyCode || e.which;
+            if (keyCode === 13) {
+                var keyword = $(this).val();
+
+                $(".tree").scrollTop(0); // reset offset to 0
+
+                var total = $(".tree .parent_li").length;
+                var bottom = $(".tree .parent_li").eq(total - 1).offset().top;
+
+                // berjalan ketika huruf ke 3 dst
+                if (keyword.length >= 3) {
+                    var tree = $(this).parent().find('.tree .parent_li a');
+
+                    goFind(keyword, tree, bottom, findnow);
+                } else {
+                    $(".tree .parent_li").eq(0).scroll({
+                        behavior: 'smooth'
+                    });
+                    $(".tree").animate({
+                            scrollTop: '0px'
+                        },
+                        200 //speed
+                    );
+                }
+                e.preventDefault();
+                return false;
+            }
+        });
+    });
+
+    function goFind(keyword, elem, bottomlength, position) {
+        findlength = 0;
+        // filter sesuai keyword
+        var filtered = $(elem).filter(function() {
+            var reg = new RegExp(keyword, "i");
+            return reg.test($(this).text());
+        });
+
+        // check filter ada apa tidak 
+        if (filtered.length > 0) {
+            let next = true;
+
+            findlength = filtered.length;
+            if (position > findlength - 1) {
+                position = findnow = 0;
+                next = false;
+            }
+
+            let top = $(filtered.eq(position)).offset().top - 365; // fit to filter
+            filtered.eq(position).scroll({
+                behavior: 'smooth' // smoot scroll
+            });
+            $(".tree").animate({
+                    scrollTop: top // set scroll to element
+                },
+                200,
+                function() {
+                    var now = (top / bottomlength) * 250;
+                    $('.slimScrollBar').css('top', now); // set scrollbar to element
+
+                }
+            );
+            if (position < findlength - 1 && next) {
+                findnow++;
+            }
+        } else {
+            findlength = findnow = 0
+        }
+    }
+</script>
+
+
+                </section>
+                <!-- /.content -->
+            </aside>
+            <!-- /.right-side -->
+        </div>
+        <!-- ./wrapper -->
+    </div>
+
+    <footer class="footer company-pattern-color-siakad-bg">
+	<div class="container-xxl">
+		<p>
+			© 2026 <b>SEVIMA</b> All Right Reserved, Powered by <b>SEVIMA Platform</b>
+		</p>
+	</div>
+</footer>
+    <script type="text/javascript">
+        var home = "/siakad/home";
+
+        // condition if text alert > 1 line set item-start
+        $(function(){
+            if ($('#text-alert').height() > 20) {
+                $('#text-alert').parent().removeClass('item-center').addClass('item-start');
+            }
+        })
+    </script>
+
+    
+                    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-91361426-5"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('set', {
+            'user_id': 'Universitas PGRI Sumatera Barat : 2501160002 - M. Thoriq Al Habib'
+        });
+        gtag('config', 'UA-91361426-5', {
+            'custom_map': {
+                'dimension1': 'PerguruanTinggi',
+                'dimension2': 'Pengguna',
+                'dimension3': 'HakAkses',
+                'dimension4': 'UnitKerja',
+                'metric1': 'Pageviews'
+            }
+        });
+
+        gtag('event', 'push_custom_var', {
+            'PerguruanTinggi': 'Universitas PGRI Sumatera Barat',
+            'Pengguna': 'Universitas PGRI Sumatera Barat : 2501160002 - M. Thoriq Al Habib',
+            'HakAkses': 'mhs',
+            'UnitKerja': '49202 - Sains Data',
+            'Pageviews': 1
+        });
+    </script>
+
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "ofu5vu16qk");
+
+        if (typeof clarity !== "undefined") {
+            clarity("set", "perguruan_tinggi", "Universitas PGRI Sumatera Barat");
+            clarity("set", "nama_role", "mhs");
+            clarity("set", "pengguna", "Universitas PGRI Sumatera Barat : 2501160002 - M. Thoriq Al Habib");
+            clarity("set", "unit_kerja", "49202 - Sains Data");
+        }
+    </script>
+
+<script src="https://www.gstatic.com/firebasejs/7.14.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/7.14.1/firebase-analytics.js"></script>
+<script>
+    if(firebaseConfig == undefined){
+        var firebaseConfig = {
+            apiKey: "AIzaSyBE85GSM4dBUZ8m9aoJZVpSOQltwQZttDc",
+            authDomain: "siakad-cloud-2.firebaseapp.com",
+            databaseURL: "https://siakad-cloud-2.firebaseio.com",
+            projectId: "siakad-cloud-2",
+            storageBucket: "siakad-cloud-2.appspot.com",
+            messagingSenderId: "735352312839",
+            appId: "1:735352312839:web:9aa5508b27862f29a146a2",
+            measurementId: "G-9GSZKDCXHL"
+        };
+        firebase.initializeApp(firebaseConfig);
+    }
+</script>
+    <script>
+        firebase.analytics();
+    </script>
+        <script>
+        var isTokenSet = 0;
+        var urlPath = 'https://upgrisba.siakadcloud.com/siakad/';
+        var urlFirebasemsg = 'https://assets.siakadcloud.com/assets/v1/js/firebase-messaging-sw.js';
+        var urlSetToken = '/siakad/ajax/setTokenFCM';
+    </script>
+    <script src="https://www.gstatic.com/firebasejs/7.14.1/firebase-messaging.js"></script>
+    <script src="https://assets.siakadcloud.com/assets/v1/js/fcmnotification.js?20231218"></script>
+            <script>
+            // Hapus cache navigasi (Cache Storage) sebelum navigation.js sempat load & baca cache lama.
+            // detail.flushCache() bawaan SDK baru jalan di event navigation:load, race dgn getNavigations()
+            // yang baca cache lebih dulu -> changelog yang sudah di-unpublish masih sempat kepakai sekali.
+            if (window.caches) {
+                // caches.keys().then(function(keys) {
+                //     keys.forEach(function(key) {
+                //         if (key.indexOf('_navigation-') === 0) caches.delete(key);
+                //     });
+                // });
+            }
+        </script>
+                    <nav-side token="eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJob3N0IjoiaHR0cHM6Ly91cGdyaXNiYS5zaWFrYWRjbG91ZC5jb20iLCJ1c2VyIjp7InJlZmVyZW5jZV9jb2RlIjoiMjUwMTE2MDAwMiIsIm5hbWUiOiJNLiBUaG9yaXEgQWwgSGFiaWIiLCJlbWFpbCI6Im1oZHRob3JpcWFsaGFiaWJAZ21haWwuY29tIiwicm9sZSI6Im1ocyIsInJvbGVfbmFtZSI6Ik1haGFzaXN3YSIsInRpbWV6b25lIjoiQXNpYS9KYWthcnRhIn0sImNsaWVudCI6eyJjb2RlIjoiMTAxMDM5IiwibmFtZSI6IlVuaXZlcnNpdGFzIFBHUkkgU3VtYXRlcmEgQmFyYXQifSwiZXhwIjoxNzk4NTI3Mzk0fQ.bCtuUpFwCCl9qNg7Ab8BOzfSc31jFts0L23Y7_1sNZE" application-id="e8926438-2cba-4de1-ac9d-2f999c7afb73"></nav-side>
+                <script type="module" src="https://navigation.sevima.com/build/assets/navigation.js?20260605"></script>
+        <script>
+            $(document).ready(function() {
+                var navDetail = null;
+
+                window.addEventListener("navigation:load", ({
+                    detail
+                }) => {
+                    navDetail = detail;
+                                            detail?.validateModule('siakad');
+                                        // detail?.flushCache(); // safety net, race-nya sudah ditangani script di atas
+                })
+
+                                window.addEventListener("navigation:data-loaded", ({
+                    detail
+                }) => {
+                    const log = detail?.data?.new_changelog;
+                    if (!log || log.read || log.id == detail?.changelog?.id) {
+                        return;
+                    }
+
+                    $.ajax({
+                        url: log.page,
+                        dataType: "json",
+                        global: false
+                    }).done(function(data) {
+                        const modal = $("#modal_changelog");
+                        const body = modal.find("#changelog_body");
+
+                        var verText = data.version ? (String(data.version).indexOf('v') === 0 ? data.version.replace('v', 'versi ') : 'versi ' + data.version) : '';
+                        modal.find(".chg-modal-title").text("Release notes (" + verText + ")");
+                        modal.find("#changelog_date_text").text(data.release_date_format || '');
+
+                        if (data.image_overview) {
+                            modal.find("#changelog_image img").attr("src", data.image_overview);
+                            modal.find("#changelog_image").show();
+                        } else {
+                            modal.find("#changelog_image").hide();
+                        }
+
+                        var viewChangelogBase = "/siakad/view_changelog";
+                        if (log.id != null && log.id !== "") {
+                            modal.find("#changelog_footer_link").attr("href", viewChangelogBase + "/" + log.id);
+                        }
+
+                        function getDetailText(detail) {
+                            if (typeof detail === 'string') return detail;
+                            if (detail && (detail.title || detail.description)) return detail.title || detail.description || '';
+                            return '';
+                        }
+
+                        function escapeHtml(text) {
+                            if (!text) return '';
+                            var div = document.createElement('div');
+                            div.textContent = text;
+                            return div.innerHTML;
+                        }
+
+                        body.empty();
+                        var changesList = $('<div class="chg-card-changes">');
+                        var types = data.types || [];
+                        $.each(types, function(i, type) {
+                            var items = type.details || [];
+                            if (items.length === 0) return;
+
+                            var group = $('<div class="chg-modal-group" style="margin-bottom: 20px;">');
+                            group.append('<h4 style="color: #0b5b9e; font-size: 14px; font-weight: 600; margin: 0 0 12px 0;">' + escapeHtml(type.label || '') + '</h4>');
+
+                            var ul = $('<ul style="padding-left: 20px; margin: 0; color: #374151; font-size: 12px; line-height: 1.6;">');
+                            $.each(items, function(j, detail) {
+                                var text = getDetailText(detail);
+                                if (!text) return;
+                                var liHtml = '';
+                                if (typeof detail === 'object' && detail.title) {
+                                    liHtml = '<strong>' + escapeHtml(detail.title) + '</strong>';
+                                } else {
+                                    liHtml = text;
+                                }
+                                ul.append($('<li style="margin-bottom: 8px;">').html(liHtml));
+                            });
+                            group.append(ul);
+                            changesList.append(group);
+                        });
+                        body.append(changesList);
+
+                        modal.modal({
+                            backdrop: "static",
+                        });
+
+                    }).fail(function() {
+                        if (navDetail && navDetail.refreshChangelogsCache) {
+                            navDetail.refreshChangelogsCache();
+                        }
+                    });
+                })
+                            });
+        </script>
+                <div id="modal_changelog" class="modal fade" role="dialog" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content modal-changelog-content">
+                    <div class="modal-header modal-changelog-header" style="border-bottom: none; padding-bottom: 0 !important; margin-bottom: 12px;">
+                        <button type="button" class="close" data-dismiss="modal" data-bs-dismiss="modal" aria-label="Close" style="margin-top: 2px;"><span aria-hidden="true">&times;</span></button>
+                        <h5 class="chg-modal-title" style="color: #0b5b9e; font-size: 16px; font-weight: 600; margin: 0 0 4px 0;">Release notes</h5>
+                        <div class="chg-modal-version-wrap">
+                            <p id="changelog_date_text" class="chg-version-date" style="color: #6b7280; font-size: 12px; margin: 0;"></p>
+                        </div>
+                    </div>
+                    <div class="modal-body modal-changelog-body">
+                        <div id="changelog_image" class="chg-modal-image">
+                            <img style="border-radius: 8px; margin-bottom: 16px;" />
+                        </div>
+                        <div id="changelog_body" class="chg-modal-changes"></div>
+                    </div>
+                    <div class="modal-footer modal-changelog-footer" style="border-top: 1px solid #e5e7eb; border-radius: 0 0 12px 12px; padding: 16px 24px;">
+                        <a type="button" class="btn btn-primary" id="changelog_footer_link" style="background: #0b5b9e; border-color: #0b5b9e; padding: 8px 16px; font-weight: 600; font-size: 12px;">
+                            Lihat apa yang baru                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            #modal_changelog .modal-content.modal-changelog-content {
+                padding: 24px;
+                border-radius: 12px;
+            }
+
+            #modal_changelog .modal-changelog-header {
+                padding: 0 0 16px 0 !important;
+                margin-bottom: 16px;
+                border-bottom: 1px solid #e5e7eb;
+            }
+
+            #modal_changelog .chg-version-pill {
+                display: inline-block;
+                padding: 8px 14px;
+                border-radius: 8px;
+                font-weight: 700;
+                font-size: 15px;
+                color: #374151;
+                background: #fff;
+                border: 1px solid #e5e7eb;
+            }
+
+            #modal_changelog .chg-version-latest {
+                background: #1e40af;
+                color: #fff;
+                border-color: #1e40af;
+            }
+
+            #modal_changelog .chg-version-date {
+                margin: 8px 0 0 0;
+                font-size: 12px;
+                color: #6b7280;
+                display: inline-block;
+            }
+
+            #modal_changelog .chg-version-date i {
+                margin-right: 6px;
+                color: #9ca3af;
+            }
+
+            #modal_changelog .chg-modal-title {
+                margin: 0 0 12px 0;
+                font-size: 16px;
+                font-weight: 600;
+                color: #111827;
+                line-height: 1.3;
+            }
+
+            #modal_changelog .modal-changelog-body {
+                color: #374151;
+                font-size: 14px;
+                overflow-y: auto;
+                max-height: calc(100vh - 260px);
+                padding-top: 0;
+            }
+
+            #modal_changelog .chg-modal-image {
+                max-height: 265px;
+                overflow: hidden;
+                margin-bottom: 20px;
+                border-radius: 8px;
+            }
+
+            #modal_changelog .chg-modal-image img {
+                width: 100%;
+                display: block;
+            }
+
+            #modal_changelog .chg-card-changes {
+                margin-bottom: 0;
+            }
+
+            #modal_changelog .chg-change-row {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 12px;
+                flex-wrap: wrap;
+                align-items: center;
+            }
+
+            #modal_changelog .chg-change-row:last-child {
+                margin-bottom: 0;
+            }
+
+            #modal_changelog .chg-badge {
+                flex-shrink: 0;
+                display: inline-flex;
+                align-items: center;
+                gap: 4px;
+                padding: 4px 10px;
+                border-radius: 6px;
+                font-size: 12px;
+                font-weight: 600;
+            }
+
+            #modal_changelog .chg-badge i {
+                font-size: 11px;
+            }
+
+            #modal_changelog .chg-badge-breaking {
+                background: #fef2f2;
+                color: #b91c1c;
+            }
+
+            #modal_changelog .chg-badge-feature {
+                background: #dbeafe;
+                color: #1d4ed8;
+            }
+
+            #modal_changelog .chg-badge-improvement {
+                background: #ffedd5;
+                color: #c2410c;
+            }
+
+            #modal_changelog .chg-badge-security {
+                background: #ede9fe;
+                color: #6d28d9;
+            }
+
+            #modal_changelog .chg-badge-fix {
+                background: #dcfce7;
+                color: #15803d;
+            }
+
+            #modal_changelog .chg-badge-default {
+                background: #f3f4f6;
+                color: #4b5563;
+            }
+
+            #modal_changelog .chg-change-text {
+                font-size: 14px;
+                line-height: 1.5;
+                color: #374151;
+            }
+
+            #modal_changelog .modal-changelog-footer {
+                margin-top: 16px !important;
+                padding: 16px 0 0 0 !important;
+                border-top: 1px solid #f3f4f6;
+            }
+        </style>
+                        </body>
+
+</html>

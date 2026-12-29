@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<!-- saved from url=(0028)https://tour.upgrisba.ac.id/ -->
+<html data-sticky-notes-pro=""><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://tour.upgrisba.ac.id/dist/img/logo.png">
+    <title>Virtual Tour Universitas PGRI Sumatera Barat</title>
+    <link rel="stylesheet" href="./Virtual Tour Universitas PGRI Sumatera Barat_files/pannellum.css">
+    <script type="text/javascript" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/pannellum.js.download"></script>
+
+    <link href="./Virtual Tour Universitas PGRI Sumatera Barat_files/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <link rel="stylesheet" href="./Virtual Tour Universitas PGRI Sumatera Barat_files/costum.css">
+    <link rel="stylesheet" href="./Virtual Tour Universitas PGRI Sumatera Barat_files/w3.css">
+
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="./Virtual Tour Universitas PGRI Sumatera Barat_files/css">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="./Virtual Tour Universitas PGRI Sumatera Barat_files/all.min.css">
+    <script src="./Virtual Tour Universitas PGRI Sumatera Barat_files/jquery-3.6.4.min.js.download"></script>
+</head>
+<body data-new-gr-c-s-check-loaded="14.1356.0" data-gr-ext-installed="">
+
+    <header>
+        <div class="logo" onclick="window.location.href='/';"></div>
+
+        <div id="mySidebar" class="sidebarCostum">
+            <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+            <div class="title">PILIH LOKASI</div>
+
+            <div style="padding: 8px">
+                <span class="small">PILIH GEDUNG</span>
+                <select id="gedungSelect" class="shadow-sm">
+                    <option selected="" disabled="">Choose one...</option>
+                                            <option value="1">Gedung A</option>
+                                            <option value="2">Gedung B</option>
+                                            <option value="3">Gedung C</option>
+                                            <option value="4">Gedung D</option>
+                                            <option value="11">Lainnya...</option>
+                                    </select>
+            </div>
+
+            <div id="scenesContainer">
+                <span class="small">PILIH LOKASI</span>
+                                    <div id="gedung1Scenes" class="scenes-list" style="display: none;">
+                                            </div>
+                                    <div id="gedung2Scenes" class="scenes-list" style="display: none;">
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="7">Lobby UPGRISBA</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="8">Mushola UPGRISBA</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="37">Lobby UPGRISBA II</li>
+                                            </div>
+                                    <div id="gedung3Scenes" class="scenes-list" style="display: none;">
+                                            </div>
+                                    <div id="gedung4Scenes" class="scenes-list" style="display: none;">
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="2">Prodi Informatika</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="3">Lantai 1 Gedung D</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="6">Lantai 2 Gedung D</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="10">Lantai 1 Gedung D - Kiri</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="12">Lantai 2 Gedung D - Kiri</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="13">Lantai 3 Gedung D - Kanan</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="17">Perpustakaan Sains dan Teknologi</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="18">Lantai 1 Gedung D - Kiri II</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="19">Lantai 2 Gedung D - Kiri II</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="20">Lantai 3 Gedung D</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="21">Lantai 3 Gedung D - Kiri</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="22">Lantai 3 Gedung D - Kiri II</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="23">Lantai 3 Gedung D - Kanan II</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="24">Prodi Teknologi Infomasi</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="25">Ruang Wakil Rektor</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="26">Ruang Wakil Rektor 1 dan 2</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="27">Ruang Saintek</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="28">Ruang Rektor</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="29">Ruang Pascasarjana</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="30">Ruang BPH</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="31">Prodi Matematika</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="32">Lantai 2 Gedung D - Kanan</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="33">Lantai 2 Gedung D - Kanan II</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="34">Lantai 1 Gedung D - Kanan II</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="35">Lantai 1 Gedung D - Kanan</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="36">Depan Ruang Pascasarjana</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="38">Prodi Pendidikan Informatika</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="39">Prodi Pendidikan Fisika</li>
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="41">Lantai 4 Gedung D</li>
+                                            </div>
+                                    <div id="gedung11Scenes" class="scenes-list" style="display: none;">
+                                                    <li class="shadow-sm" onclick="closeNav()" data-scene-id="9">Lapangan Basket</li>
+                                            </div>
+                            </div>
+        </div>
+
+        <div id="main">
+            <button class="openbtn" onclick="openNav(); hidePanel();">☰ MENU</button>
+        </div>
+        
+        <button class="menus" onclick="document.getElementById('id01').style.display='block'"></button>
+        <button class="denah" onclick="document.getElementById('id02').style.display='block'"></button>
+
+        <!-- MODAL MENU -->
+        <div id="id01" class="w3-modal">
+            <div class="w3-modal-content w3-animate-zoom w3-card-4">
+                <header class="w3-container w3-teal"> 
+                    <span onclick="document.getElementById('id01').style.display='none'" class="w3-button w3-display-topright">×</span>
+                    <h4>Pilih Tempat</h4>
+                </header>
+                <div class="w3-container" style="text-align: center;padding-top:55px;padding-bottom:10px">
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(2);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1705946205.jpg" width="600" height="400">
+                                <div class="desc">Prodi Informatika</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(3);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1705914914.jpg" width="600" height="400">
+                                <div class="desc">Lantai 1 Gedung D</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(6);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1705914985.jpg" width="600" height="400">
+                                <div class="desc">Lantai 2 Gedung D</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(7);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1705918373.jpg" width="600" height="400">
+                                <div class="desc">Lobby UPGRISBA</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(8);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1705918443.jpg" width="600" height="400">
+                                <div class="desc">Mushola UPGRISBA</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(9);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1706610353.jpg" width="600" height="400">
+                                <div class="desc">Lapangan Basket</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(10);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708516479.jpg" width="600" height="400">
+                                <div class="desc">Lantai 1 Gedung D - Kiri</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(12);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708516079.jpg" width="600" height="400">
+                                <div class="desc">Lantai 2 Gedung D - Kiri</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(13);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708444285.jpg" width="600" height="400">
+                                <div class="desc">Lantai 3 Gedung D - Kanan</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(17);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708337922.jpg" width="600" height="400">
+                                <div class="desc">Perpustakaan Sains dan Teknologi</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(18);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708338512.jpg" width="600" height="400">
+                                <div class="desc">Lantai 1 Gedung D - Kiri II</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(19);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708338589.jpg" width="600" height="400">
+                                <div class="desc">Lantai 2 Gedung D - Kiri II</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(20);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708338651.jpg" width="600" height="400">
+                                <div class="desc">Lantai 3 Gedung D</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(21);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708338789.jpg" width="600" height="400">
+                                <div class="desc">Lantai 3 Gedung D - Kiri</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(22);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708338805.jpg" width="600" height="400">
+                                <div class="desc">Lantai 3 Gedung D - Kiri II</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(23);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708338837.jpg" width="600" height="400">
+                                <div class="desc">Lantai 3 Gedung D - Kanan II</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(24);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708338956.jpg" width="600" height="400">
+                                <div class="desc">Prodi Teknologi Infomasi</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(25);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708512960.jpg" width="600" height="400">
+                                <div class="desc">Ruang Wakil Rektor</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(26);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708514987.jpg" width="600" height="400">
+                                <div class="desc">Ruang Wakil Rektor 1 dan 2</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(27);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708515645.jpg" width="600" height="400">
+                                <div class="desc">Ruang Saintek</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(28);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708515702.jpg" width="600" height="400">
+                                <div class="desc">Ruang Rektor</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(29);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708515878.jpg" width="600" height="400">
+                                <div class="desc">Ruang Pascasarjana</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(30);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708515943.jpg" width="600" height="400">
+                                <div class="desc">Ruang BPH</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(31);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708515981.jpg" width="600" height="400">
+                                <div class="desc">Prodi Matematika</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(32);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708516182.jpg" width="600" height="400">
+                                <div class="desc">Lantai 2 Gedung D - Kanan</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(33);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708516219.jpg" width="600" height="400">
+                                <div class="desc">Lantai 2 Gedung D - Kanan II</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(34);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708518172.jpg" width="600" height="400">
+                                <div class="desc">Lantai 1 Gedung D - Kanan II</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(35);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708518645.jpg" width="600" height="400">
+                                <div class="desc">Lantai 1 Gedung D - Kanan</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(36);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1708520130.jpg" width="600" height="400">
+                                <div class="desc">Depan Ruang Pascasarjana</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(37);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1709213442.jpg" width="600" height="400">
+                                <div class="desc">Lobby UPGRISBA II</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(38);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1709213819.jpg" width="600" height="400">
+                                <div class="desc">Prodi Pendidikan Informatika</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(39);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1709213857.jpg" width="600" height="400">
+                                <div class="desc">Prodi Pendidikan Fisika</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(40);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1709276937.jpg" width="600" height="400">
+                                <div class="desc">Contoh</div>
+                            </div>
+                        </div>
+                                            <div class="responsive pt-1">
+                            <div class="gallery">
+                                <img onclick="hidePanel(); loadScene(41);document.getElementById('id01').style.display='none'" src="./Virtual Tour Universitas PGRI Sumatera Barat_files/1709277105.jpg" width="600" height="400">
+                                <div class="desc">Lantai 4 Gedung D</div>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+        </div>
+
+        <!-- MODAL DENAH -->
+        <div id="id02" class="w3-modal">
+            <div class="w3-modal-content w3-animate-zoom w3-card-4">
+                <header class="w3-container w3-teal"> 
+                    <span onclick="document.getElementById('id02').style.display='none'" class="w3-button w3-display-topright">×</span>
+                    <h4>Denah Lokasi</h4>
+                </header>
+                <div class="w3-container" style="text-align: center;padding-top:55px;padding-bottom:10px">
+                    <a target="_blank" href="./Virtual Tour Universitas PGRI Sumatera Barat_files/UPCC.jpeg">
+                        <img src="./Virtual Tour Universitas PGRI Sumatera Barat_files/UPCC.jpeg" width="100%">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="home-content-table">	
+        <div class="home-content-tablecell">
+            <div class="col-12">
+                <h5 class="animate-intro">Selamat Datang</h5>
+                <h1 class="animate-intro"> Virtual Tour Universitas PGRI Sumatera Barat </h1>
+                <div class="more animate-intro">
+                    <a id="hide" onclick="hidePanel();" class="btn button"> Start Tour </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <audio id="background-music" src="https://tour.upgrisba.ac.id/musik/backsound.mp3" preload="auto"></audio>
+
+    <section id="pannellum" class="pnlm-container" tabindex="0">
+        <div class="overlay"></div>
+    <div class="pnlm-ui pnlm-grab"><div class="pnlm-dragfix"></div><span class="pnlm-about-msg"><a href="https://pannellum.org/" target="_blank">Pannellum</a> 2.5.6</span><div class="pnlm-sprite pnlm-hot-spot-debug-indicator" style="display: none;"></div><div class="pnlm-panorama-info" style="display: inline;"><div class="pnlm-title-box">Prodi Informatika</div><div class="pnlm-author-box">by Universitas PGRI Sumatera Barat</div></div><div class="pnlm-load-box" style="display: none;"><p>Loading...</p><div class="pnlm-lbox"><div class="pnlm-loading"></div></div><div class="pnlm-lbar"><div class="pnlm-lbar-fill" style="width: 100%;"></div></div><p class="pnlm-lmsg"></p></div><div class="pnlm-error-msg pnlm-info-box"></div><div class="pnlm-controls-container"><div class="pnlm-zoom-controls pnlm-controls" style="display: block;"><div class="pnlm-zoom-in pnlm-sprite pnlm-control"></div><div class="pnlm-zoom-out pnlm-sprite pnlm-control"></div></div><div class="pnlm-fullscreen-toggle-button pnlm-sprite pnlm-fullscreen-toggle-button-inactive pnlm-controls pnlm-control" style="display: block;"></div></div><div class="pnlm-load-button" style="display: none;"><p>Click to<br>Load<br>Panorama</p></div><div class="pnlm-compass pnlm-controls pnlm-control" style="display: none;"></div></div><div class="pnlm-render-container"><canvas width="1920" style="height: 100%; width: 100%;" height="997"></canvas><div class="pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-scene pnlm-pointer pnlm-tooltip" style="visibility: visible; transform: translate(516.118px, 319.5px) translateZ(9999px) rotate(0deg);"><span class=" pnlm-pointer" style="width: 0px; margin-left: 3px; margin-top: -22px;"><div style="max-width: 200px;"><p class="mb-0"></p></div></span></div><div class="pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-scene pnlm-pointer pnlm-tooltip" style="visibility: visible; transform: translate(2410.71px, 319.5px) translateZ(9999px) rotate(0deg);"><span class=" pnlm-pointer" style="width: 117px; margin-left: -55.5px; margin-top: -43px;"><div style="max-width: 200px;"><p class="mb-0">Lapangan Basket</p></div></span></div><div class="pnlm-hotspot-base pnlm-hotspot pnlm-sprite pnlm-scene pnlm-pointer pnlm-tooltip" style="visibility: hidden;"><span class=" pnlm-pointer" style="width: 0px; margin-left: 3px; margin-top: -22px;"><div style="max-width: 200px;"><p class="mb-0"></p></div></span></div></div></section>
+
+    <!-- pannellum -->
+    <script src="./Virtual Tour Universitas PGRI Sumatera Barat_files/popper.min.js.download" integrity="sha384-IQsoLXl5PILFhosVNubq5LC7Qb9DXgDA9i+tQ8Zj3iwWAwPtgFTxbJ8NT4GN1R8p" crossorigin="anonymous"></script>
+    <script src="./Virtual Tour Universitas PGRI Sumatera Barat_files/bootstrap.min.js.download" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>    
+    <script src="./Virtual Tour Universitas PGRI Sumatera Barat_files/script.js.download"></script>
+
+    <script>
+        var load = pannellum.viewer('pannellum', {
+            "default": {
+                "firstScene": "2",
+                "author": "Universitas PGRI Sumatera Barat",
+                "autoLoad":true,
+                "sceneFadeDuration": 2000,
+                "autoRotate": -1,
+                "autoRotateInactivityDelay": 10000
+            },
+ 
+            "scenes": {                 "2": {
+                    "title": "Prodi Informatika",
+                    "hfov": 120,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1705946205.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "0",
+                            "yaw": "0",
+                            "type": "scene",
+                                                        "sceneId": "3",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "95",
+                            "type": "scene",
+                                                        "sceneId": "9",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0">Lapangan Basket</p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "-92",
+                            "type": "scene",
+                                                        "sceneId": "7",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "3": {
+                    "title": "Lantai 1 Gedung D",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1705914914.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "8",
+                            "yaw": "-6",
+                            "type": "scene",
+                                                        "sceneId": "6",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "89",
+                            "type": "scene",
+                                                        "sceneId": "10",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "180",
+                            "type": "scene",
+                                                        "sceneId": "2",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "8",
+                            "yaw": "119",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">Anjungan Informasi</p></div>',
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "-90",
+                            "type": "scene",
+                                                        "sceneId": "35",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "6": {
+                    "title": "Lantai 2 Gedung D",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1705914985.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-20",
+                            "yaw": "12",
+                            "type": "scene",
+                                                        "sceneId": "3",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "-90",
+                            "type": "scene",
+                                                        "sceneId": "12",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "-117",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">Program Studi Pendidikan Biologi</p></div>',
+                                                    },                         {
+                            "pitch": "10",
+                            "yaw": "-7",
+                            "type": "scene",
+                                                        "sceneId": "20",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "-1",
+                            "yaw": "103",
+                            "type": "scene",
+                                                        "sceneId": "32",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0">Kantor Pimpinan Universitas</p></div>'
+                                                    },                     ]
+                },                 "7": {
+                    "title": "Lobby UPGRISBA",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1705918373.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-2",
+                            "yaw": "77",
+                            "type": "scene",
+                                                        "sceneId": "2",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "8",
+                            "yaw": "18",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">Kantor BAAK</p></div>',
+                                                    },                         {
+                            "pitch": "6",
+                            "yaw": "-48",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">Kantor BAUK</p></div>',
+                                                    },                         {
+                            "pitch": "-3",
+                            "yaw": "-89",
+                            "type": "scene",
+                                                        "sceneId": "37",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "8": {
+                    "title": "Mushola UPGRISBA",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1705918443.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "1",
+                            "yaw": "0",
+                            "type": "scene",
+                                                        "sceneId": "37",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "9": {
+                    "title": "Lapangan Basket",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1706610353.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "0",
+                            "yaw": "90",
+                            "type": "scene",
+                                                        "sceneId": "2",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "10": {
+                    "title": "Lantai 1 Gedung D - Kiri",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708516479.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "0",
+                            "yaw": "179",
+                            "type": "scene",
+                                                        "sceneId": "3",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "0",
+                            "type": "scene",
+                                                        "sceneId": "18",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "12": {
+                    "title": "Lantai 2 Gedung D - Kiri",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708516079.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "0",
+                            "yaw": "180",
+                            "type": "scene",
+                                                        "sceneId": "6",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "0",
+                            "type": "scene",
+                                                        "sceneId": "19",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "13": {
+                    "title": "Lantai 3 Gedung D - Kanan",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708444285.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-3",
+                            "yaw": "2",
+                            "type": "scene",
+                                                        "sceneId": "23",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "-1",
+                            "yaw": "-177",
+                            "type": "scene",
+                                                        "sceneId": "20",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "17": {
+                    "title": "Perpustakaan Sains dan Teknologi",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708337922.jpg",
+
+                    "hotSpots": [                    ]
+                },                 "18": {
+                    "title": "Lantai 1 Gedung D - Kiri II",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708338512.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-4",
+                            "yaw": "179",
+                            "type": "scene",
+                                                        "sceneId": "10",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "12",
+                            "yaw": "58",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">Kantor Lembaga Penjaminan Mutu (LPjM)</p></div>',
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "-155",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">Laboratorium Fisika Dasar</p></div>',
+                                                    },                     ]
+                },                 "19": {
+                    "title": "Lantai 2 Gedung D - Kiri II",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708338589.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "0",
+                            "yaw": "-12",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">Ruang Dekan Fakultas Saintek</p></div>',
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "31",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">Ruang Pascasarjana</p></div>',
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "160",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">Program Studi Pend. Guru Vokasi (S2) dan Strudi Lingkungan (S2)</p></div>',
+                                                    },                         {
+                            "pitch": "-5",
+                            "yaw": "-180",
+                            "type": "scene",
+                                                        "sceneId": "12",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "20": {
+                    "title": "Lantai 3 Gedung D",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708338651.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-16",
+                            "yaw": "16",
+                            "type": "scene",
+                                                        "sceneId": "6",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "-5",
+                            "yaw": "94",
+                            "type": "scene",
+                                                        "sceneId": "13",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "-87",
+                            "type": "scene",
+                                                        "sceneId": "21",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "-1",
+                            "yaw": "-111",
+                            "type": "scene",
+                                                        "sceneId": "31",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0">Prodi Pendidikan Matematika</p></div>'
+                                                    },                         {
+                            "pitch": "10",
+                            "yaw": "-4",
+                            "type": "scene",
+                                                        "sceneId": "41",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "21": {
+                    "title": "Lantai 3 Gedung D - Kiri",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708338789.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-4",
+                            "yaw": "181",
+                            "type": "scene",
+                                                        "sceneId": "20",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "22": {
+                    "title": "Lantai 3 Gedung D - Kiri II",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708338805.jpg",
+
+                    "hotSpots": [                    ]
+                },                 "23": {
+                    "title": "Lantai 3 Gedung D - Kanan II",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708338837.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-2",
+                            "yaw": "-176",
+                            "type": "scene",
+                                                        "sceneId": "13",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "24": {
+                    "title": "Prodi Teknologi Infomasi",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708338956.jpg",
+
+                    "hotSpots": [                    ]
+                },                 "25": {
+                    "title": "Ruang Wakil Rektor",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708512960.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "0",
+                            "yaw": "158",
+                            "type": "scene",
+                                                        "sceneId": "32",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "26": {
+                    "title": "Ruang Wakil Rektor 1 dan 2",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708514987.jpg",
+
+                    "hotSpots": [                    ]
+                },                 "27": {
+                    "title": "Ruang Saintek",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708515645.jpg",
+
+                    "hotSpots": [                    ]
+                },                 "28": {
+                    "title": "Ruang Rektor",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708515702.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-1",
+                            "yaw": "156",
+                            "type": "scene",
+                                                        "sceneId": "33",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "29": {
+                    "title": "Ruang Pascasarjana",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708515878.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "5",
+                            "yaw": "-178",
+                            "type": "scene",
+                                                        "sceneId": "36",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "30": {
+                    "title": "Ruang BPH",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708515943.jpg",
+
+                    "hotSpots": [                    ]
+                },                 "31": {
+                    "title": "Prodi Matematika",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708515981.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-5",
+                            "yaw": "-174",
+                            "type": "scene",
+                                                        "sceneId": "20",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "32": {
+                    "title": "Lantai 2 Gedung D - Kanan",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708516182.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-3",
+                            "yaw": "1",
+                            "type": "scene",
+                                                        "sceneId": "33",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "-2",
+                            "yaw": "-180",
+                            "type": "scene",
+                                                        "sceneId": "6",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "-3",
+                            "yaw": "144",
+                            "type": "scene",
+                                                        "sceneId": "25",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0">Ruang Wakil Rektor</p></div>'
+                                                    },                     ]
+                },                 "33": {
+                    "title": "Lantai 2 Gedung D - Kanan II",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708516219.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-2",
+                            "yaw": "-179",
+                            "type": "scene",
+                                                        "sceneId": "32",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "-3",
+                            "yaw": "41",
+                            "type": "scene",
+                                                        "sceneId": "28",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0">Ruang Rektor</p></div>'
+                                                    },                     ]
+                },                 "34": {
+                    "title": "Lantai 1 Gedung D - Kanan II",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708518172.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-1",
+                            "yaw": "2",
+                            "type": "scene",
+                                                        "sceneId": "36",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "1",
+                            "yaw": "-176",
+                            "type": "scene",
+                                                        "sceneId": "35",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "35": {
+                    "title": "Lantai 1 Gedung D - Kanan",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708518645.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-2",
+                            "yaw": "2",
+                            "type": "scene",
+                                                        "sceneId": "34",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "-1",
+                            "yaw": "-177",
+                            "type": "scene",
+                                                        "sceneId": "3",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "36": {
+                    "title": "Depan Ruang Pascasarjana",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1708520130.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "4",
+                            "yaw": "4",
+                            "type": "scene",
+                                                        "sceneId": "34",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "2",
+                            "yaw": "-120",
+                            "type": "scene",
+                                                        "sceneId": "29",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0">Ruang Pascasarjana</p></div>'
+                                                    },                     ]
+                },                 "37": {
+                    "title": "Lobby UPGRISBA II",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1709213442.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-3",
+                            "yaw": "179",
+                            "type": "scene",
+                                                        "sceneId": "7",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                         {
+                            "pitch": "0",
+                            "yaw": "0",
+                            "type": "scene",
+                                                        "sceneId": "8",
+                            "text": '<div style="max-width: 200px;"><p class="mb-0"></p></div>'
+                                                    },                     ]
+                },                 "38": {
+                    "title": "Prodi Pendidikan Informatika",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1709213819.jpg",
+
+                    "hotSpots": [                    ]
+                },                 "39": {
+                    "title": "Prodi Pendidikan Fisika",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1709213857.jpg",
+
+                    "hotSpots": [                    ]
+                },                 "40": {
+                    "title": "Contoh",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1709276937.jpg",
+
+                    "hotSpots": [                    ]
+                },                 "41": {
+                    "title": "Lantai 4 Gedung D",
+                    "hfov": 100,
+                    "pitch": 0,
+                    "yaw": 0,
+                    "type": "equirectangular",
+                    "panorama": "https://tour.upgrisba.ac.id/image/upload/1709277105.jpg",
+
+                    "hotSpots": [                        {
+                            "pitch": "-2",
+                            "yaw": "40",
+                            "type": "info",
+                                                        "text": '<div style="max-width: 200px;"><p class="mb-0">WC Umum</p></div>',
+                                                    },                     ]
+                },             }
+        });
+    </script>
+
+
+</body><grammarly-desktop-integration data-grammarly-shadow-root="true" style="visibility: visible !important;"><template shadowrootmode="open"><style>
+      div.grammarly-desktop-integration {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+        -moz-user-select: none;
+        -webkit-user-select: none;
+        -ms-user-select:none;
+        user-select:none;
+      }
+
+      div.grammarly-desktop-integration:before {
+        content: attr(data-content);
+      }
+
+      @media print {
+        :host {
+          display: none !important;
+        }
+      }
+    </style><div aria-label="grammarly-integration" role="group" tabindex="-1" class="grammarly-desktop-integration" data-content="{&quot;mode&quot;:&quot;full&quot;,&quot;isActive&quot;:true,&quot;isUserDisabled&quot;:false}"></div></template></grammarly-desktop-integration></html>

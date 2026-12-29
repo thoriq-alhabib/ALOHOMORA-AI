@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "sumber": "3 file KRS 2026 Ganjil Prodi S1 Sains Data UPGRISBA (Semester 1, 3, dan 7)",
+    "prodi": "S1 Sains Data — UPGRISBA",
+    "status_data": "Data asli KRS (jam konsultasi dan ruangan dosen belum tersedia)",
+    "diperbarui": "2026-12-29",
+    "catatan": "Berisi 10 dosen pengampu dari 21 mata kuliah KRS 2026 Ganjil. NIDN tersedia untuk 2 dosen pembimbing akademik; jam_konsultasi masih kosong dan dapat dilengkapi manual."
+  },
+  "items": [
+    {
+      "id_dosen": "D01",
+      "nama": "Ainil Mardiyah, M.Si",
+      "nidn": null,
+      "pembimbing_akademik_semester": [],
+      "mata_kuliah": [
+        "Algoritma dan Pemrograman",
+        "Statistik Dasar",
+        "Analisis Regresi",
+        "Analisis Time Series"
+      ],
+      "jam_konsultasi": []
+    },
+    {
+      "id_dosen": "D02",
+      "nama": "Dr. Delsi K, S.Si., M.Si.",
+      "nidn": "1020047903",
+      "pembimbing_akademik_semester": [3, 7],
+      "mata_kuliah": [
+        "Pengantar Sains Data",
+        "Sains Data Consulting"
+      ],
+      "jam_konsultasi": []
+    },
+    {
+      "id_dosen": "D03",
+      "nama": "Dr. Zulfaneti, M.Si",
+      "nidn": null,
+      "pembimbing_akademik_semester": [],
+      "mata_kuliah": [
+        "Kalkulus",
+        "Teori Peluang dan Implementasi",
+        "Proposal Skripsi",
+        "Skripsi"
+      ],
+      "jam_konsultasi": []
+    },
+    {
+      "id_dosen": "D04",
+      "nama": "Satrio Junaidi, S.Pd., M.Kom.",
+      "nidn": "1002069103",
+      "pembimbing_akademik_semester": [1],
+      "mata_kuliah": [
+        "Data Mining",
+        "Proyek Sains Data"
+      ],
+      "jam_konsultasi": []
+    },
+    {
+      "id_dosen": "D05",
+      "nama": "Nia Febriyani, M.Kom",
+      "nidn": null,
+      "pembimbing_akademik_semester": [],
+      "mata_kuliah": [
+        "Konsep Teknologi dan Sistem Informasi",
+        "Pemrograman SQL untuk Big Data"
+      ],
+      "jam_konsultasi": []
+    },
+    {
+      "id_dosen": "D06",
+      "nama": "Irfan Fadhli, S.Kom., M.Kom",
+      "nidn": null,
+      "pembimbing_akademik_semester": [],
+      "mata_kuliah": [
+        "Artificial Intelligence",
+        "Sistem Operasi Cerdas"
+      ],
+      "jam_konsultasi": []
+    },
+    {
+      "id_dosen": "D07",
+      "nama": "Yazirman Murad, M.Pd",
+      "nidn": null,
+      "pembimbing_akademik_semester": [],
+      "mata_kuliah": [
+        "Ke-PGRI-an",
+        "Budaya Minangkabau"
+      ],
+      "jam_konsultasi": []
+    },
+    {
+      "id_dosen": "D08",
+      "nama": "Jamurin, SH, MH",
+      "nidn": null,
+      "pembimbing_akademik_semester": [],
+      "mata_kuliah": [
+        "Kewarganegaraan"
+      ],
+      "jam_konsultasi": []
+    },
+    {
+      "id_dosen": "D09",
+      "nama": "Indra Rahmat, S.H., M.Kn",
+      "nidn": null,
+      "pembimbing_akademik_semester": [],
+      "mata_kuliah": [
+        "Pancasila"
+      ],
+      "jam_konsultasi": []
+    },
+    {
+      "id_dosen": "D10",
+      "nama": "Meri Rahmania, M.Pd.E",
+      "nidn": null,
+      "pembimbing_akademik_semester": [],
+      "mata_kuliah": [
+        "Kewirausahaan"
+      ],
+      "jam_konsultasi": []
+    }
+  ]
+}

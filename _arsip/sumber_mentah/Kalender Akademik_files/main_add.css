@@ -1,0 +1,290 @@
+/* perbedaan path assets */
+
+#header-bootstrap5 .bg {
+	background-image: url("../icon/header/pattern.svg");
+}
+
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown button#toggle-profile .dropdown-arrow::after {
+	content: url("../icon/header/profile_arrow.svg");
+}
+
+#header-bootstrap5 .bg .navbar#menu .container-xxl .navbar-nav .nav-item.dropdown .dropdown-menu .item-wrapper .dropdown-item:hover::after,
+#header-bootstrap5 .bg .navbar#menu .container-xxl .navbar-nav .nav-item.dropdown .dropdown-menu .item-wrapper .dropdown-item:focus::after {
+	content: url("../icon/header/arrow_right.svg");
+}
+
+#header-bootstrap5 .bg .navbar#menu .container-xxl .navbar-nav .nav-item.dropdown .dropdown-toggle .dropdown-arrow::after {
+	content: url("../icon/header/menu_arrow.svg");
+}
+
+.sidebar .modal-dialog .modal-content #accordion-sidebar .accordion-item .accordion-header .accordion-button::after {
+	content: url("../icon/header/sidebar_collapse_arrow_close.svg");
+}
+
+.dashboard #info-mhs #content .glossary#ipk .card {
+	background-image: url("../icon/dashboard/mask_ipk.svg");
+}
+
+.dashboard #info-mhs #content .glossary#ips .card {
+	background-image: url("../icon/dashboard/mask_ips.svg");
+}
+
+.dashboard .jadwal-kuliah .card-title #filter-jadwal button .dropdown-arrow::after,
+.dashboard .jadwal-kuliah .jadwal-content .item-jadwal .row .col-button .collapse-jadwal .button-helper #opsi-lain .btn-more .arrow .dropdown-arrow::after {
+	content: url("../icon/dashboard/dropdown_arrow_primary.svg");
+}
+
+.dashboard .jadwal-kuliah .card-title #filter-date .dropdown button .dropdown-arrow::after {
+	content: url("../icon/dashboard/dropdown_arrow_700.svg");
+}
+
+.dashboard .jadwal-kuliah .jadwal-content .item-jadwal .row .col-12 .row .col-md-6 .detail-item.dosen a .dropdown-arrow::after {
+	content: url("../icon/dashboard/dropdown_arrow_500.svg");
+}
+
+.dashboard .side-dashboard #ad-edlink #carousel-edlink-danacita .bg::before {
+    content: "";
+    position: absolute;
+    bottom: -100px;        
+    right: -20px;         
+	width: 400px;
+	height: 282px;
+    background: url("../icon/dashboard/object-ad-edlink.webp");
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: contain;
+    z-index: 0;          
+    pointer-events: none;
+}
+
+@media (max-width: 992px) {
+	.dashboard .side-dashboard #ad-edlink #carousel-edlink-danacita .bg::before {
+		bottom: -120px;
+	}
+}
+
+@media (max-width: 600px) {
+	.dashboard .side-dashboard #ad-edlink #carousel-edlink-danacita .bg .row .col-8 h3 {
+		font-size: 0.875rem;
+	}
+	.dashboard .side-dashboard #ad-edlink #carousel-edlink-danacita .bg .row .col-8 img{
+		margin-top: 8px;
+		width: 80px;
+	}
+}
+
+.tooltip .tooltip-inner::before {
+	content: url("../icon/header/timelapse.svg");
+}
+
+/* sidebar */
+
+.sidebar .modal-dialog .modal-content #accordion-sidebar .accordion-item .accordion-header a.accordion-button {
+	text-decoration: none;
+}
+
+/* notifikasi */
+
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown #menu-notif .notif.empty .header a,
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown #menu-notif .notif.empty .notif-list,
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown #menu-notif .notif.exist .item-empty {
+	display: none;
+}
+
+
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown #menu-notif .notif.exist .notif-item .content {
+	word-break: break-word;
+}
+
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown #menu-notif .notif.exist .notif-item .photo {
+	min-width: 40px;
+}
+
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown #menu-notif .notif.exist .notif-item .photo .img-circle {
+	height: 40px;
+}
+
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown #menu-notif .notif.exist .notif-item .photo .img-circle p {
+	font-size: 16px;
+	padding-top: 2px;
+}
+
+.img-circle {
+	border-radius: 50%;
+}
+
+/* modul */
+
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown #menu-menu .scroll-wrapper .menu-group .row .col-sm-3 {
+	padding: 0;
+}
+
+#header-bootstrap5 .bg .navbar#header .container-xxl #header-mainmenu .dropdown #menu-menu .scroll-wrapper .menu-group .row .col-sm-3 a {
+	display: block;
+	padding: 12px;
+	width: 100%;
+	height: 100%;
+	text-decoration: none;
+}
+
+/* dashboard */
+
+.dashboard .jadwal-kuliah .card-title>h3 {
+	padding: .375rem 0;
+}
+
+.dashboard .jadwal-kuliah .jadwal-content .item-jadwal .row .col-button .button.btn-kelas-edlink {
+	text-decoration: none;
+}
+
+/* header */
+
+@media (max-width: 1199.98px) {
+	#header-bootstrap5 .bg .navbar-expand-xl {
+		display: none;
+	}
+}
+
+/* mk blok */
+
+.dashboard .jadwal-kuliah .modal-info-kelas#daftarsesi .modal-dialog .modal-content .body .table-responsive .table .item tr .materi h5 {
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: #121212;
+	margin-bottom: 4px;
+	opacity: 1;
+}
+
+.dosen .content-presensi-old .card-presensi .main-presensi .list-mahasiswa.collapsed .row-group-mahasiswa:nth-child(n + 6) {
+	display: none;
+}
+
+.dosen #modal-isi-realisasi .modal-dialog .modal-content .body .form-realisasi-blok .text-area textarea {
+	height: 112px;
+}
+
+.dosen #modal-isi-realisasi .modal-dialog .modal-content .body .form-realisasi-blok .text-area .select2-selection__rendered {
+	font-size: 13px;
+}
+
+.footer-kelas {
+	margin-top: 20px;
+	font-size: .75rem;
+}
+
+.form-realisasi-blok .group-separator {
+	border-top: 1px solid #dadce0;
+	padding-bottom: 16px;
+	position: relative;
+}
+
+.form-realisasi-blok .group-separator>div {
+	background-color: white;
+	padding: 0 12px;
+	font-size: 13px;
+	text-align: center;
+	position: absolute;
+	top: -10px;
+	left: 50%;
+	transform: translate(-50%, 0);
+}
+
+.kelas-sub {
+	display: flex;
+	gap: 10px;
+}
+
+.list-peserta .group {
+	font-size: 0.875rem;
+	font-weight: 600;
+	background: #f3f5f6;
+	padding: 6px 12px;
+	margin: 0;
+}
+
+.row-group-mahasiswa {
+	font-weight: 600;
+	padding: 10px 44px;
+	border-bottom: 1px solid #ebf1fc;
+}
+
+@media (min-width: 768px) {
+	.card-presensi .pertemuanke {
+		max-width: 400px;
+	}
+}
+
+select[readonly].select2-hidden-accessible+.select2-container {
+	pointer-events: none;
+	touch-action: none;
+}
+
+select[readonly].select2-hidden-accessible+.select2-container .select2-selection {
+	background: #eee;
+	box-shadow: none;
+}
+
+select[readonly].select2-hidden-accessible+.select2-container .select2-selection__arrow,
+select[readonly].select2-hidden-accessible+.select2-container .select2-selection__clear {
+	display: none;
+}
+
+/* home baru */
+
+.link-top {
+	color: #fff;
+	margin-left: 7px;
+}
+
+.link-top:hover {
+	color: #aabccc;
+}
+
+.row-bimbingan>div {
+	padding-left: .5rem;
+	padding-right: .5rem;
+}
+
+.row-bimbingan>div:not(:last-child) {
+	border-right: 1px solid #e6e8eb;
+}
+
+.row-bimbingan>div>* {
+	text-align: center;
+}
+
+.row-bimbingan>div>h3 {
+	font-size: 1.25rem;
+	margin-bottom: .25rem;
+}
+
+.row-bimbingan>div>div {
+	font-size: .75rem;
+}
+
+#side-brief .alert {
+	font-size: .8125rem;
+	margin-bottom: 0;
+	margin-top: 1rem;
+	padding: .25rem .5rem;
+}
+
+#side-brief .img-fluid {
+	max-height: 100px;
+}
+
+#side-brief .alert a {
+	color: #001b36;
+}
+
+#side-brief .alert a:hover {
+	color: #aabccc;
+}
+
+#side-brief .sub-brief {
+	font-size: .8125rem;
+}
+
+#side-brief .sub-brief a {
+	color: #001b36;
+}

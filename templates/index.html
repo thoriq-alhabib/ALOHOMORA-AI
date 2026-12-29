@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALOHOMORA AI — Sains Data UPGRISBA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+  <style>
+    /* =====================================================================
+       PALET WARNA CSS VARIABLES (EXACT, LOLOS KONTRAS WCAG AA)
+       ===================================================================== */
+    html[data-theme="dark"] {
+      --bg: #161411;
+      --sidebar: #110F0D;
+      --border: #2A2620;
+      --input-bg: #1F1C18;
+      --user-bubble: #28241E;
+      --surface: #1D1A16;
+      --hover: #24201B;
+      --text: #EFEAE0;
+      --text-muted: #A9A091;
+      --accent: #CFA64C;
+      --accent-text: #161411;
+      --accent-soft: rgba(207, 166, 76, 0.12);
+      --ok: #6BBF93;
+      --warn: #E0A854;
+      --bad: #E07A7A;
+      --scrim: rgba(0, 0, 0, 0.62);
+    }
+
+    html[data-theme="light"] {
+      --bg: #F6F2EA;
+      --sidebar: #ECE6DA;
+      --border: #DED5C5;
+      --input-bg: #FFFFFF;
+      --user-bubble: #E7DFD0;
+      --surface: #FAF7F1;
+      --hover: #E2DACB;
+      --text: #1E1B16;
+      --text-muted: #575045;
+      --accent: #825D12;
+      --accent-text: #F6F2EA;
+      --accent-soft: rgba(130, 93, 18, 0.10);
+      --ok: #2D6A4F;
+      --warn: #9A6310;
+      --bad: #9E2A2B;
+      --scrim: rgba(30, 27, 22, 0.42);
+    }
+
+    :root {
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sidebar-w: 260px;
+      --header-h: 52px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background-color: var(--bg); color: var(--text);
+      font-family: var(--font-sans); font-size: 15px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased; overflow: hidden;
+      transition: background-color 200ms var(--ease), color 200ms var(--ease);
+    }
+
+    .bg-texture {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.035; pointer-events: none; z-index: 0;
+    }
+
+    button, input, textarea, select { font-family: inherit; font-size: inherit; color: inherit; }
+    button { background: none; border: none; padding: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .num { font-variant-numeric: tabular-nums; }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+    /* APP SHELL */
+    .app-shell {
+      position: relative; z-index: 1; display: flex;
+      height: 100dvh; width: 100%; overflow: hidden;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w); flex-shrink: 0; height: 100dvh;
+      background-color: var(--sidebar); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; overflow: hidden;
+      transition: width 220ms var(--ease), transform 220ms var(--ease), background-color 200ms var(--ease), border-color 200ms var(--ease);
+      z-index: 40;
+    }
+    .sidebar-inner { width: var(--sidebar-w); height: 100%; display: flex; flex-direction: column; }
+    body.sidebar-collapsed .sidebar { width: 0; border-right-color: transparent; }
+
+    .sidebar-top {
+      height: var(--header-h); padding: 0 12px 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0;
+    }
+    .brand-link {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+      border-radius: 8px; padding: 4px 2px; text-align: left;
+    }
+    .brand-slot { position: relative; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .brand-slot-sm { width: 24px; height: 24px; }
+    .brand-slot-lg { width: 56px; height: 56px; }
+    .brand-slot img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .brand-slot svg { width: 100%; height: 100%; color: var(--accent); display: none; }
+    .brand-wordmark {
+      font-family: var(--font-serif); font-weight: 500; font-size: 18px;
+      line-height: 1.2; color: var(--text); white-space: nowrap; letter-spacing: 0.01em;
+    }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-muted); transition: background-color 180ms var(--ease), color 180ms var(--ease); flex-shrink: 0;
+    }
+    .icon-btn:hover { background-color: var(--hover); color: var(--text); }
+
+    .sidebar-new-wrap { padding: 8px 12px 12px; flex-shrink: 0; }
+    .btn-new-chat {
+      width: 100%; height: 40px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--border); background-color: var(--surface);
+      color: var(--text); font-size: 14px; font-weight: 500;
+      display: flex; align-items: center; gap: 8px;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .btn-new-chat:hover { background-color: var(--hover); }
+
+    .sidebar-scroll { flex: 1; overflow-y: auto; padding: 4px 12px 16px; }
+    .sidebar-group-title { font-size: 12px; font-weight: 500; color: var(--text-muted); margin: 12px 0 8px; padding: 0 8px; }
+    .sidebar-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+    .history-empty { padding: 8px; font-size: 12.5px; color: var(--text-muted); }
+
+    .history-row { display: flex; align-items: center; border-radius: 8px; position: relative; transition: background-color 180ms var(--ease); }
+    .history-row:hover { background-color: var(--hover); }
+    .history-row.is-active { background-color: var(--hover); box-shadow: inset 2px 0 0 var(--accent); }
+    .history-btn {
+      flex: 1; min-width: 0; height: 36px; padding: 0 8px;
+      display: flex; align-items: center; gap: 8px; text-align: left; font-size: 13.5px; color: var(--text-muted);
+    }
+    .history-row:hover .history-btn, .history-row.is-active .history-btn { color: var(--text); }
+    .history-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-del {
+      width: 28px; height: 28px; margin-right: 4px; border-radius: 6px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-muted); opacity: 0; transition: opacity 160ms var(--ease), color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+    .history-row:hover .history-del, .history-row:focus-within .history-del, .history-row.is-active .history-del { opacity: 1; }
+    .history-del:hover { color: var(--bad); background-color: var(--surface); }
+
+    .sidebar-divider { height: 1px; background-color: var(--border); margin: 16px 8px; border: 0; }
+    .tool-btn {
+      width: 100%; height: 36px; padding: 0 8px; border-radius: 8px;
+      display: flex; align-items: center; gap: 8px; text-align: left;
+      font-size: 13.5px; color: var(--text-muted); transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+    .tool-btn:hover { background-color: var(--hover); color: var(--text); }
+
+    .sidebar-footer { border-top: 1px solid var(--border); padding: 12px; display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+    .switch-row {
+      width: 100%; height: 36px; padding: 0 8px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; color: var(--text-muted); transition: background-color 180ms var(--ease), color 180ms var(--ease);
+    }
+    .switch-row:hover { background-color: var(--hover); color: var(--text); }
+    .switch-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .pill-track {
+      width: 34px; height: 20px; border-radius: 999px; border: 1px solid var(--border);
+      background-color: var(--surface); position: relative; flex-shrink: 0;
+      transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .pill-thumb {
+      position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+      border-radius: 50%; background-color: var(--text-muted);
+      transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .switch-row[aria-checked="true"] { color: var(--text); }
+    .switch-row[aria-checked="true"] .pill-track { background-color: var(--accent-soft); border-color: var(--accent); }
+    .switch-row[aria-checked="true"] .pill-thumb { transform: translateX(14px); background-color: var(--accent); }
+    .sidebar-footnote { font-size: 11.5px; color: var(--text-muted); margin: 8px 8px 0; line-height: 1.4; }
+
+    .scrim { display: none; position: fixed; inset: 0; background-color: var(--scrim); z-index: 35; }
+    .scrim.is-open { display: block; }
+
+    /* MAIN AREA & TOPBAR */
+    .main-area { flex: 1; min-width: 0; height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .topbar {
+      height: var(--header-h); padding: 0 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+      border-bottom: 1px solid transparent;
+    }
+    body.chat-active .topbar { border-bottom-color: var(--border); }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .btn-expand-sidebar { display: none; }
+    body.sidebar-collapsed .btn-expand-sidebar { display: inline-flex; }
+    .topbar-mobile-brand { display: none; font-family: var(--font-serif); font-weight: 500; font-size: 17px; color: var(--text); white-space: nowrap; }
+    .topbar-chat-title {
+      font-size: 13.5px; font-weight: 500; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: none;
+    }
+    body.chat-active .topbar-chat-title { display: block; }
+    .btn-mobile-theme { display: none; }
+
+    /* STATUS KONEKSI HEADER */
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(107, 191, 147, 0.14); color: var(--ok);
+      border: 1px solid rgba(107, 191, 147, 0.35);
+      transition: all 220ms var(--ease); white-space: nowrap;
+    }
+    .status-pill .dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--ok);
+      box-shadow: 0 0 0 0 rgba(107, 191, 147, 0.7);
+      animation: pulseOnline 2s infinite;
+    }
+    .status-pill.offline {
+      background: rgba(224, 122, 122, 0.14); color: var(--bad);
+      border-color: rgba(224, 122, 122, 0.38);
+    }
+    .status-pill.offline .dot { background: var(--bad); animation: none; box-shadow: none; }
+    @keyframes pulseOnline {
+      0% { box-shadow: 0 0 0 0 rgba(107, 191, 147, 0.65); }
+      70% { box-shadow: 0 0 0 6px rgba(107, 191, 147, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(107, 191, 147, 0); }
+    }
+
+    .btn-clear-chat {
+      display: none; align-items: center; gap: 6px;
+      height: 32px; padding: 0 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text-muted); font-size: 12.5px; font-weight: 500;
+      transition: all 180ms var(--ease);
+    }
+    body.chat-active .btn-clear-chat { display: inline-flex; }
+    .btn-clear-chat:hover { color: var(--bad); border-color: var(--bad); background: rgba(224, 122, 122, 0.08); }
+
+    /* WELCOME STATE (EMPTY STATE RAPI & KONTRAS TAJAM) */
+    .welcome-view {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 20px 20px 48px; overflow-y: auto;
+    }
+    body.chat-active .welcome-view { display: none; }
+
+    .welcome-card {
+      width: 100%; max-width: 700px; padding: 32px 26px; border-radius: 22px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.24);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .welcome-emblem {
+      width: 72px; height: 72px; border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--accent-soft); border: 1px solid rgba(207, 166, 76, 0.35);
+      margin-bottom: 16px; animation: emblemOnce 700ms var(--ease) both;
+    }
+    @keyframes emblemOnce {
+      from { opacity: 0; transform: scale(0.92) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .welcome-heading {
+      font-family: var(--font-serif); font-weight: 500; font-size: 32px;
+      line-height: 1.2; color: var(--text); margin: 0 0 8px; letter-spacing: -0.01em;
+    }
+    .welcome-sub { font-size: 14.5px; color: var(--text-muted); margin: 0 0 24px; max-width: 500px; }
+
+    .composer-slot-welcome { width: 100%; margin-bottom: 18px; }
+
+    .quick-grid {
+      width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px; text-align: left;
+    }
+    .quick-card {
+      display: flex; flex-direction: column; gap: 3px;
+      padding: 13px 15px; border-radius: 13px;
+      border: 1px solid var(--border); background-color: var(--bg);
+      transition: transform 180ms var(--ease), border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .quick-card:hover {
+      transform: translateY(-2px); border-color: var(--accent); background-color: var(--hover);
+    }
+    .qc-title { font-size: 13.5px; font-weight: 600; color: var(--accent); }
+    .qc-desc { font-size: 12.5px; color: var(--text-muted); line-height: 1.4; }
+
+    /* COMPOSER */
+    .composer-box {
+      width: 100%; background-color: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 10px 12px 10px 16px;
+      display: flex; align-items: flex-end; gap: 12px;
+      transition: border-color 180ms var(--ease), background-color 200ms var(--ease);
+    }
+    .composer-box:focus-within { border-color: var(--accent); }
+    .composer-textarea {
+      flex: 1; min-width: 0; min-height: 26px; max-height: 160px; padding: 6px 0;
+      background: transparent; border: none; outline: none; resize: none;
+      font-size: 15px; line-height: 1.5; color: var(--text);
+    }
+    .composer-textarea::placeholder { color: var(--text-muted); }
+    .btn-send {
+      width: 36px; height: 36px; border-radius: 10px;
+      background-color: var(--accent); color: var(--accent-text);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: opacity 180ms var(--ease), background-color 180ms var(--ease);
+    }
+    .btn-send:disabled {
+      background-color: var(--surface); color: var(--text-muted);
+      border: 1px solid var(--border); opacity: 0.7; cursor: not-allowed;
+    }
+    .btn-send:not(:disabled):hover { opacity: 0.9; }
+
+    /* CHAT VIEW */
+    .chat-view { flex: 1; min-height: 0; display: none; flex-direction: column; position: relative; }
+    body.chat-active .chat-view { display: flex; }
+    .chat-scroll { flex: 1; overflow-y: auto; padding: 20px 20px 36px; scroll-behavior: smooth; }
+    .chat-stream { width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+
+    @keyframes msgReveal {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-animate { animation: msgReveal 260ms var(--ease) both; }
+
+    .msg-user { display: flex; justify-content: flex-end; }
+    .msg-user-bubble {
+      max-width: 80%; background-color: var(--user-bubble); color: var(--text);
+      border-radius: 16px 16px 4px 16px; padding: 12px 16px;
+      font-size: 15px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+    }
+
+    .msg-assistant { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; align-items: start; }
+    .msg-assistant-mark { width: 20px; height: 20px; margin-top: 3px; color: var(--accent); }
+    .msg-assistant-body { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .msg-prose { font-size: 15px; line-height: 1.6; color: var(--text); word-break: break-word; }
+    .msg-prose p { margin: 0 0 8px; }
+    .msg-prose p:last-child { margin-bottom: 0; }
+    .msg-prose ul, .msg-prose ol { margin: 4px 0 8px; padding-left: 20px; }
+    .msg-prose li { margin-bottom: 4px; }
+    .msg-prose strong { font-weight: 600; }
+    .msg-prose em { color: var(--text-muted); font-style: italic; }
+    .msg-prose code.inline-code {
+      font-family: var(--font-mono); font-size: 13px; padding: 1px 6px;
+      border-radius: 5px; background-color: var(--surface); border: 1px solid var(--border); color: var(--text);
+    }
+    .msg-error { color: var(--bad); }
+
+    /* TYPING INDICATOR 3 TITIK */
+    .typing-bubble {
+      display: inline-flex; align-items: center; gap: 6px;
+      width: fit-content; padding: 11px 15px; border-radius: 14px;
+      background-color: var(--surface); border: 1px solid var(--border);
+    }
+    .typing-dot {
+      width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0.35;
+      animation: typingBounce 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    .suggestion-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .suggestion-chip {
+      min-height: 32px; padding: 4px 12px; border-radius: 16px;
+      border: 1px solid var(--border); background-color: transparent;
+      color: var(--text-muted); font-size: 12.5px; text-align: left;
+      transition: background-color 180ms var(--ease), color 180ms var(--ease), border-color 180ms var(--ease);
+    }
+    .suggestion-chip:hover { background-color: var(--hover); color: var(--text); border-color: var(--accent); }
+
+    .intent-meta {
+      display: none; flex-wrap: wrap; gap: 8px 16px; padding-top: 8px;
+      border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--text-muted);
+    }
+    body.show-intents .intent-meta { display: flex; }
+    .intent-meta strong { font-weight: 500; color: var(--accent); }
+
+    /* TOMBOL SCROLL KE BAWAH */
+    .scroll-bottom-btn {
+      position: absolute; right: 24px; bottom: 110px;
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 1px solid var(--accent); background-color: var(--surface);
+      color: var(--accent); font-size: 18px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.38);
+      opacity: 0; pointer-events: none; transform: translateY(10px);
+      transition: opacity 180ms var(--ease), transform 180ms var(--ease), background-color 180ms var(--ease);
+      z-index: 20;
+    }
+    .scroll-bottom-btn.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .scroll-bottom-btn:hover { background-color: var(--accent-soft); }
+
+    .chat-footer {
+      flex-shrink: 0; padding: 12px 20px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--border); background-color: var(--bg);
+    }
+    .chat-footer-inner { width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px; }
+    .composer-micro { text-align: center; font-size: 11px; color: var(--text-muted); margin: 0; }
+
+    /* KOMPONEN KONTEKSTUAL (FALLBACK FILE://) */
+    .ctx-block {
+      background-color: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .ctx-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .ctx-label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-btn {
+      height: 30px; padding: 0 12px; border-radius: 16px;
+      border: 1px solid var(--border); background-color: transparent;
+      color: var(--text-muted); font-size: 12.5px; transition: all 180ms var(--ease);
+    }
+    .chip-btn:hover { color: var(--text); background-color: var(--hover); }
+    .chip-btn.is-active { background-color: var(--accent-soft); border-color: var(--accent); color: var(--text); }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    .clean-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.45; min-width: 440px; }
+    .clean-table th { text-align: left; font-weight: 500; color: var(--text-muted); padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .clean-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; }
+    .clean-table tbody tr:last-child td { border-bottom: none; }
+
+    .room-list { display: flex; flex-direction: column; }
+    .room-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13.5px; }
+    .room-row:last-child { border-bottom: none; }
+    .room-meta { font-size: 12.5px; color: var(--text-muted); }
+    .status-dot-wrap { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot-ok { background-color: var(--ok); } .dot-warn { background-color: var(--warn); } .dot-bad { background-color: var(--bad); }
+    .text-ok { color: var(--ok); } .text-warn { color: var(--warn); } .text-bad { color: var(--bad); }
+
+    .checklist-list { display: flex; flex-direction: column; gap: 4px; }
+    .check-row { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; cursor: pointer; font-size: 13.5px; }
+    .check-row:hover { background-color: var(--hover); }
+    .check-row input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+    .check-summary {
+      padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border); background-color: var(--bg);
+      font-size: 13px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+    }
+
+    .fuzzy-bars { display: flex; flex-direction: column; gap: 12px; }
+    .fuzzy-row { display: flex; flex-direction: column; gap: 4px; }
+    .fuzzy-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; }
+    .fuzzy-track { height: 8px; width: 100%; border-radius: 999px; background-color: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+    .fuzzy-fill { height: 100%; border-radius: 999px; background-color: var(--accent); transition: width 220ms var(--ease), background-color 200ms var(--ease); }
+    .svg-frame { width: 100%; background-color: var(--bg); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .svg-frame svg { width: 100%; height: auto; display: block; }
+
+    /* MODAL ALAT DEMO & KONFIRMASI HAPUS */
+    .modal-backdrop {
+      position: fixed; inset: 0; background-color: var(--scrim); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-dialog {
+      width: 100%; max-width: 760px; max-height: 90dvh; background-color: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .confirm-dialog {
+      width: 100%; max-width: 380px; background-color: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .confirm-dialog h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 20px; font-weight: 500; color: var(--text); }
+    .confirm-dialog p { margin: 0 0 18px; font-size: 13.5px; color: var(--text-muted); line-height: 1.5; }
+    .confirm-actions { display: flex; justify-content: flex-end; gap: 10px; }
+    .btn-danger {
+      height: 36px; padding: 0 14px; border-radius: 8px;
+      background-color: #C94A4A; color: #FFFFFF; font-size: 13px; font-weight: 500;
+    }
+    .btn-danger:hover { background-color: #B43D3D; }
+
+    .modal-header {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-shrink: 0;
+    }
+    .modal-title { font-family: var(--font-serif); font-weight: 500; font-size: 22px; color: var(--text); margin: 0; }
+    .modal-tabs { display: flex; gap: 4px; padding: 0 20px; border-bottom: 1px solid var(--border); overflow-x: auto; flex-shrink: 0; }
+    .modal-tab {
+      height: 42px; padding: 0 12px; font-size: 13.5px; font-weight: 500;
+      color: var(--text-muted); border-bottom: 2px solid transparent; white-space: nowrap;
+    }
+    .modal-tab:hover { color: var(--text); }
+    .modal-tab.is-active { color: var(--text); border-bottom-color: var(--accent); }
+    .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+    .tab-panel { display: none; flex-direction: column; gap: 16px; }
+    .tab-panel.is-active { display: flex; }
+
+    .controls-grid { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+    .field-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 150px; }
+    .field-label { font-size: 12px; font-weight: 500; color: var(--text-muted); }
+    .field-select, .field-input {
+      height: 38px; padding: 0 12px; border-radius: 8px;
+      border: 1px solid var(--border); background-color: var(--input-bg); color: var(--text); font-size: 13.5px;
+    }
+    .segmented { display: inline-flex; padding: 3px; border-radius: 8px; border: 1px solid var(--border); background-color: var(--bg); gap: 2px; }
+    .seg-btn { height: 30px; padding: 0 12px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--text-muted); }
+    .seg-btn.is-active { background-color: var(--accent-soft); color: var(--text); }
+    .btn-outline {
+      height: 36px; padding: 0 14px; border-radius: 8px;
+      border: 1px solid var(--border); background-color: var(--bg); color: var(--text); font-size: 13px; font-weight: 500;
+    }
+    .btn-outline:hover { background-color: var(--hover); }
+    .btn-accent {
+      height: 38px; padding: 0 16px; border-radius: 8px;
+      background-color: var(--accent); color: var(--accent-text); font-size: 13.5px; font-weight: 500;
+    }
+    .slider-item { display: flex; flex-direction: column; gap: 6px; }
+    .slider-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13.5px; }
+    .slider-input { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .section-subtitle { font-size: 14px; font-weight: 600; color: var(--text); margin: 0; }
+    .tester-form { display: flex; gap: 8px; }
+    .tester-form .field-input { flex: 1; min-width: 0; }
+    .metric-summary { padding: 12px; border-radius: 10px; border: 1px solid var(--border); background-color: var(--bg); font-size: 13px; line-height: 1.5; color: var(--text); }
+
+    @media (max-width: 767px) {
+      .sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-w); transform: translateX(-100%); }
+      body.sidebar-mobile-open .sidebar { transform: translateX(0); }
+      body.sidebar-collapsed .sidebar { width: var(--sidebar-w); }
+      .btn-expand-sidebar { display: inline-flex; }
+      .topbar-mobile-brand { display: inline-block; }
+      body.chat-active .topbar-mobile-brand { display: none; }
+      .btn-mobile-theme { display: inline-flex; }
+      .welcome-card { padding: 24px 16px; }
+      .welcome-heading { font-size: 25px; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .msg-user-bubble { max-width: 88%; }
+      .scroll-bottom-btn { right: 16px; bottom: 104px; }
+      .clear-text { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <img src="/static/img/sparkles-bg.png" alt="" class="bg-texture" aria-hidden="true" onerror="this.style.display='none';" />
+
+  <div class="app-shell">
+    <!-- ==================== SIDEBAR KIRI ==================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <div class="sidebar-inner">
+        <div class="sidebar-top">
+          <button type="button" class="brand-link" id="btn-home" aria-label="Beranda ALOHOMORA AI">
+            <span class="brand-slot brand-slot-sm">
+              <img src="/static/img/crest.png" alt="ALOHOMORA AI" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="10" r="2.2" />
+                <path d="M12 12.2V16.8" />
+              </svg>
+            </span>
+            <span class="brand-wordmark">ALOHOMORA AI</span>
+          </button>
+          <button type="button" class="icon-btn" id="btn-collapse-sidebar" aria-label="Tutup sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2" /><path d="M9 3v18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="sidebar-new-wrap">
+          <button type="button" class="btn-new-chat" id="btn-new-chat">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+            <span>Obrolan baru</span>
+          </button>
+        </div>
+
+        <div class="sidebar-scroll">
+          <div class="sidebar-group-title">Riwayat</div>
+          <ul class="sidebar-list" id="history-list"></ul>
+          <hr class="sidebar-divider" />
+          <div class="sidebar-group-title">Alat demo</div>
+          <ul class="sidebar-list">
+            <li>
+              <button type="button" class="tool-btn" data-open-modal="route">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="6" cy="19" r="3" /><circle cx="18" cy="5" r="3" />
+                  <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" />
+                </svg>
+                <span>Peta rute A*</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="tool-btn" data-open-modal="queue">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+                  <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+                  <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
+                  <line x1="2" y1="14" x2="6" y2="14" /><line x1="10" y1="8" x2="14" y2="8" /><line x1="18" y1="16" x2="22" y2="16" />
+                </svg>
+                <span>Simulasi antrean</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="tool-btn" data-open-modal="ga">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 20V10" /><path d="M12 20V4" /><path d="M6 20v-6" />
+                </svg>
+                <span>Jadwal GA &amp; model</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-footer">
+          <button type="button" class="switch-row" id="switch-theme" role="switch" aria-checked="true">
+            <span class="switch-left">
+              <span id="theme-icon-slot" style="display:inline-flex;"></span>
+              <span id="theme-label">Mode gelap</span>
+            </span>
+            <span class="pill-track" aria-hidden="true"><span class="pill-thumb"></span></span>
+          </button>
+
+          <button type="button" class="switch-row" id="switch-intent" role="switch" aria-checked="false">
+            <span class="switch-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z" />
+                <line x1="7" y1="7" x2="7.01" y2="7" />
+              </svg>
+              <span>Tampilkan intent</span>
+            </span>
+            <span class="pill-track" aria-hidden="true"><span class="pill-thumb"></span></span>
+          </button>
+
+          <p class="sidebar-footnote" id="sidebar-footnote">Terhubung Flask · SDT16016 UPGRISBA</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ==================== AREA UTAMA ==================== -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn btn-expand-sidebar" id="btn-expand-sidebar" aria-label="Buka sidebar">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <span class="topbar-mobile-brand">ALOHOMORA AI</span>
+          <span class="topbar-chat-title" id="topbar-chat-title"></span>
+        </div>
+
+        <div class="topbar-right">
+          <span id="serverStatus" class="status-pill" title="Status koneksi server Flask">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="text">Online</span>
+          </span>
+
+          <button type="button" class="btn-clear-chat" id="btn-clear-chat" aria-label="Bersihkan chat ini" title="Bersihkan percakapan aktif">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6" />
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m5 0V4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2" />
+            </svg>
+            <span class="clear-text">Bersihkan</span>
+          </button>
+
+          <button type="button" class="icon-btn btn-mobile-theme" id="btn-mobile-theme" aria-label="Ganti tema gelap atau terang">
+            <span id="mobile-theme-icon" style="display:inline-flex;"></span>
+          </button>
+        </div>
+      </header>
+
+      <!-- LAYAR AWAL (EMPTY STATE RAPI) -->
+      <section class="welcome-view" id="welcome-view" aria-label="Layar awal">
+        <div class="welcome-card">
+          <div class="welcome-emblem">
+            <span class="brand-slot brand-slot-lg">
+              <img src="/static/img/crest.png" alt="ALOHOMORA AI" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="32" cy="32" r="24" opacity="0.9" /><circle cx="32" cy="32" r="18" opacity="0.35" />
+                <line x1="32" y1="6" x2="32" y2="11" /><line x1="32" y1="53" x2="32" y2="58" />
+                <line x1="6" y1="32" x2="11" y2="32" /><line x1="53" y1="32" x2="58" y2="32" />
+                <circle cx="32" cy="26" r="5" /><path d="M29.4 30.2L27.5 42h9l-1.9-11.8" />
+              </svg>
+            </span>
+          </div>
+
+          <h1 class="welcome-heading">Ada yang perlu dibantu hari ini?</h1>
+          <p class="welcome-sub">Asisten akademik Sains Data UPGRISBA — cek jadwal, ruangan, syarat cuti, dan rute kampus.</p>
+
+          <div class="composer-slot-welcome" id="composer-slot-welcome">
+            <div class="composer-box" id="composer-box">
+              <textarea id="composer-input" class="composer-textarea" rows="1" placeholder="Tulis pertanyaan akademik di sini..." aria-label="Tulis pertanyaan akademik"></textarea>
+              <button type="button" class="btn-send" id="btn-send" aria-label="Kirim pertanyaan" disabled>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 19V5M5 12l7-7 7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="quick-grid" aria-label="Contoh pertanyaan cepat">
+            <button type="button" class="quick-card" data-starter="Jadwal kuliah hari ini apa saja?">
+              <span class="qc-title">Jadwal Kuliah</span>
+              <span class="qc-desc">Lihat daftar mata kuliah &amp; waktu perkuliahan hari ini.</span>
+            </button>
+            <button type="button" class="quick-card" data-starter="Ruangan mana saja yang sedang kosong sekarang?">
+              <span class="qc-title">Ruang Kosong</span>
+              <span class="qc-desc">Cek status ketersediaan kelas dan laboratorium.</span>
+            </button>
+            <button type="button" class="quick-card" data-starter="Apa saja syarat dan alur pengajuan cuti kuliah?">
+              <span class="qc-title">Syarat Cuti</span>
+              <span class="qc-desc">Panduan berkas wajib &amp; cek kelengkapan dengan Sistem Pakar.</span>
+            </button>
+            <button type="button" class="quick-card" data-starter="Rute tercepat dari Gerbang Utama ke Lab Sains Data 1">
+              <span class="qc-title">Rute ke Lab</span>
+              <span class="qc-desc">Cari jalur terpendek antar gedung memakai A* vs BFS.</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODE PERCAKAPAN AKTIF -->
+      <section class="chat-view" id="chat-view" aria-label="Percakapan">
+        <div class="chat-scroll" id="chat-scroll">
+          <div class="chat-stream" id="chat-stream" aria-live="polite"></div>
+        </div>
+
+        <button id="scrollBottomBtn" class="scroll-bottom-btn" type="button" aria-label="Gulir ke pesan terbaru" title="Gulir ke pesan terbaru">↓</button>
+
+        <footer class="chat-footer">
+          <div class="chat-footer-inner">
+            <div id="composer-slot-chat"></div>
+            <p class="composer-micro" id="composer-micro">Terhubung ke Flask · SDT16016 · Enter untuk kirim</p>
+          </div>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL KONFIRMASI BERSIHKAN CHAT ==================== -->
+  <div class="modal-backdrop" id="clearConfirmModal" role="dialog" aria-modal="true" aria-labelledby="clearConfirmTitle">
+    <div class="confirm-dialog">
+      <h3 id="clearConfirmTitle">Bersihkan obrolan ini?</h3>
+      <p>Semua pesan di percakapan aktif akan dihapus secara permanen dan tampilan akan kembali ke layar awal.</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn-outline" id="cancelClearBtn">Batal</button>
+        <button type="button" class="btn-danger" id="confirmClearBtn">Ya, Bersihkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL ALAT DEMO ==================== -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">Alat demo</h2>
+        <button type="button" class="icon-btn" id="btn-close-modal" aria-label="Tutup alat demo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Kategori alat demo">
+        <button type="button" class="modal-tab is-active" role="tab" aria-selected="true" data-modal-tab="route">Peta rute A*</button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="queue">Simulasi antrean</button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-modal-tab="ga">Jadwal GA &amp; model</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="tab-panel is-active" id="panel-route" role="tabpanel">
+          <div class="controls-grid">
+            <div class="field-group">
+              <label class="field-label" for="route-start">Titik asal</label>
+              <select class="field-select" id="route-start"></select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="route-goal">Titik tujuan</label>
+              <select class="field-select" id="route-goal"></select>
+            </div>
+            <div class="field-group" style="flex:0 0 auto;">
+              <span class="field-label">Algoritma</span>
+              <div class="segmented" role="group" aria-label="Pilih algoritma">
+                <button type="button" class="seg-btn is-active" data-algo="A*">A*</button>
+                <button type="button" class="seg-btn" data-algo="BFS">BFS</button>
+                <button type="button" class="seg-btn" data-algo="Greedy">Greedy</button>
+              </div>
+            </div>
+          </div>
+          <div class="svg-frame" id="modal-route-svg"></div>
+          <div class="metric-summary" id="modal-route-summary"></div>
+          <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+         <div class="ctx-head">
+    <span class="ctx-label">Virtual Tour 360° — <strong id="tour-scene-title">Lobby UPGRISBA</strong></span>
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+  <button type="button" class="chip-btn" id="tour-prev-btn" title="Lokasi sebelumnya">‹</button>
+  <select id="tour-scene-select" class="field-select" style="height:32px; padding:0 10px; font-size:12.5px; max-width:260px;" aria-label="Pilih lokasi Virtual Tour 360"></select>
+  <button type="button" class="chip-btn" id="tour-next-btn" title="Lokasi berikutnya">›</button>
+</div>
+  </div>
+  <div id="panorama-viewer" style="width:100%; height:280px; border-radius:10px; overflow:hidden; border:1px solid var(--border); background:var(--bg);"></div>
+  <p class="ctx-label" style="margin:0;">Geser/drag gambar untuk memutar 360°, atau klik salah satu titik lokasi di atas/di peta.</p>
+</div>
+          <p class="ctx-label mono" id="route-ref-text" style="margin:0;">Referensi evaluasi_modul.py (Gerbang Utama ke Lab Sains Data 1): A* 117,0 m (5 node) vs BFS 117,0 m (10 node) vs Greedy 129,0 m (4 node) — hemat 50,0% node</p>
+        </div>
+
+        <div class="tab-panel" id="panel-queue" role="tabpanel">
+          <div class="ctx-head">
+            <span class="ctx-label">Geser jumlah antrean untuk simulasi skor Fuzzy Mamdani (interaktif di browser)</span>
+            <button type="button" class="btn-outline" id="btn-reset-fuzzy">Reset ke data demo</button>
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><label for="slider-krs">KRS</label><span class="mono" id="val-krs">12 antrean · 48,9 Sedang</span></div>
+            <input type="range" class="slider-input" id="slider-krs" min="0" max="30" step="1" value="12" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><label for="slider-cuti">Cuti</label><span class="mono" id="val-cuti">6 antrean · 36,4 Sedang</span></div>
+            <input type="range" class="slider-input" id="slider-cuti" min="0" max="30" step="1" value="6" />
+          </div>
+          <div class="slider-item">
+            <div class="slider-head"><label for="slider-admin">Administrasi</label><span class="mono" id="val-admin">4 antrean · 16,3 Rendah</span></div>
+            <input type="range" class="slider-input" id="slider-admin" min="0" max="30" step="1" value="4" />
+          </div>
+          <div class="ctx-block" style="margin-top:4px;">
+            <span class="ctx-label">Visualisasi prioritas saat ini</span>
+            <div class="fuzzy-bars" id="modal-fuzzy-bars"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="panel-ga" role="tabpanel">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <h3 class="section-subtitle">Jadwal bimbingan hasil Algoritma Genetika</h3>
+            <p class="ctx-label mono" id="ga-summary-text" style="margin:0;">fitness 1060,0 · bentrok 0 · sesuai jam konsultasi 3/4 · konvergen generasi ke-10 · 149,16 ms</p>
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead><tr><th>Sesi</th><th>Hari</th><th>Jam</th><th>Ruang</th><th>Dosen</th></tr></thead>
+                <tbody id="ga-table-body">
+                  <tr><td>Bimbingan 1</td><td>Selasa</td><td class="mono">10:00–11:00</td><td>Lab Sains Data 1</td><td>Dosen A (Contoh)</td></tr>
+                  <tr><td>Bimbingan 2</td><td>Kamis</td><td class="mono">09:00–10:00</td><td>Lab Sains Data 1</td><td>Dosen B (Contoh)</td></tr>
+                  <tr><td>Bimbingan 3</td><td>Jumat</td><td class="mono">13:00–14:00</td><td>Lab Sains Data 1</td><td>Dosen A (Contoh)</td></tr>
+                  <tr><td>Bimbingan 4</td><td>Kamis</td><td class="mono">10:00–11:00</td><td>Ruang B204</td><td>Dosen B (Contoh)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <h3 class="section-subtitle">Perbandingan model klasifikasi intent</h3>
+            <p class="ctx-label mono" id="model-meta-text" style="margin:0;">Dataset: 14 intent · 213 kalimat (159 latih / 54 uji)</p>
+            <div class="table-wrap">
+              <table class="clean-table">
+                <thead><tr><th>Model</th><th>Akurasi</th><th>F1-macro</th><th>Latih</th><th>Inferensi</th></tr></thead>
+                <tbody id="model-table-body">
+                  <tr><td>SVM (CalibratedClassifierCV, cv=3, ensemble=False)</td><td class="mono">74,1%</td><td class="mono">71,2%</td><td class="mono">109,34 ms</td><td class="mono">6,671 ms</td></tr>
+                  <tr><td>Neural Net (MLPClassifier fallback, scikit-learn 1.10.0)</td><td class="mono">75,9%</td><td class="mono">76,1%</td><td class="mono">696,89 ms</td><td class="mono">0,519 ms</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <h3 class="section-subtitle">Uji klasifikasi kalimat</h3>
+            <form class="tester-form" id="modal-intent-form">
+              <input type="text" class="field-input" id="modal-intent-input" placeholder="Contoh: min kls AI bsk ruang brp?" aria-label="Kalimat uji intent" />
+              <button type="submit" class="btn-accent">Uji</button>
+            </form>
+            <div class="metric-summary mono" id="modal-intent-result">Hasil prediksi akan muncul di sini</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const USE_FLASK_BACKEND = true;
+      const IS_FILE_PROTOCOL = window.location.protocol === "file:";
+      const USE_LIVE_API = USE_FLASK_BACKEND && !IS_FILE_PROTOCOL;
+      const CHAT_ENDPOINT = "/chat";
+      const RESET_ENDPOINT = "/reset";
+      const EVAL_ENDPOINT = "/api/evaluasi";
+
+      const STORAGE_THEME = "alohomora_theme_v1";
+      const STORAGE_CHATS = "alohomora_chats_v2";
+
+      const SCHEDULE_DATA = [
+        { kode: "SDT16016", mk: "Artificial Intelligence", hari: "Senin", jam: "08:00–10:30", ruang: "Ruang B201", kelas: "Kelas A" },
+        { kode: "SDT16012", mk: "Data Mining", hari: "Selasa", jam: "10:30–13:00", ruang: "Lab Sains Data 1", kelas: "Kelas A" },
+        { kode: "SDT16014", mk: "Basis Data Lanjut", hari: "Rabu", jam: "08:00–10:30", ruang: "Lab Sains Data 2", kelas: "Kelas B" },
+        { kode: "SDT16018", mk: "Pemodelan Regresi", hari: "Kamis", jam: "13:30–16:00", ruang: "Ruang B204", kelas: "Kelas A" },
+        { kode: "SDT16020", mk: "Etika Profesi TI", hari: "Jumat", jam: "08:00–09:40", ruang: "Ruang A102", kelas: "Kelas A" }
+      ];
+
+      const ROOMS_DATA = [
+        { nama: "Lab Sains Data 1", gedung: "Gedung B", kapasitas: 32, status: "Kosong", cls: "dot-ok", tcls: "text-ok" },
+        { nama: "Ruang B201", gedung: "Gedung B", kapasitas: 40, status: "Terpakai", cls: "dot-warn", tcls: "text-warn" },
+        { nama: "Ruang B204", gedung: "Gedung B", kapasitas: 36, status: "Kosong", cls: "dot-ok", tcls: "text-ok" },
+        { nama: "Lab Komputer 2", gedung: "Gedung B", kapasitas: 30, status: "Perbaikan", cls: "dot-bad", tcls: "text-bad" },
+        { nama: "Ruang A102", gedung: "Gedung A", kapasitas: 45, status: "Kosong", cls: "dot-ok", tcls: "text-ok" }
+      ];
+
+      const CHECKLIST_DATA = {
+        cuti: {
+          title: "Cuti kuliah",
+          items: [
+            { id: "formulir_cuti", label: "formulir_cuti" },
+            { id: "transkrip_sementara", label: "transkrip_sementara" },
+            { id: "surat_persetujuan_pa", label: "surat_persetujuan_pa" },
+            { id: "bukti_pembayaran", label: "bukti_pembayaran" }
+          ]
+        },
+        krs: {
+          title: "KRS",
+          items: [
+            { id: "persetujuan_pa", label: "persetujuan_pa" },
+            { id: "bukti_pembayaran", label: "bukti_pembayaran" },
+            { id: "khs_semester_lalu", label: "khs_semester_lalu" }
+          ]
+        },
+        administrasi: {
+          title: "Administrasi",
+          items: [
+            { id: "formulir_permohonan", label: "formulir_permohonan" },
+            { id: "ktm_aktif", label: "ktm_aktif" },
+            { id: "bukti_pembayaran", label: "bukti_pembayaran" }
+          ]
+        }
+      };
+
+      const CAMPUS_NODES = {
+        gerbang: { id: "gerbang", name: "Gerbang Utama", x: 15.0, y: 30.0, sx: 78, sy: 142, lp: "bottom" },
+        parkir: { id: "parkir", name: "Area Parkir", x: 36.0, y: 12.0, sx: 226, sy: 54, lp: "top" },
+        gedung_a: { id: "gedung_a", name: "Gedung A (Rektorat)", x: 34.5, y: 48.0, sx: 214, sy: 220, lp: "bottom" },
+        perpus: { id: "perpus", name: "Perpustakaan", x: 61.5, y: 13.5, sx: 416, sy: 60, lp: "top" },
+        gedung_b: { id: "gedung_b", name: "Gedung B (Kuliah)", x: 58.5, y: 46.5, sx: 392, sy: 216, lp: "bottom" },
+        lab: { id: "lab", name: "Lab Sains Data 1", x: 82.5, y: 28.5, sx: 554, sy: 138, lp: "bottom" }
+      };
+
+      const CAMPUS_EDGES = [
+        ["gerbang", "gedung_a", 46.0], ["gerbang", "parkir", 42.0], ["gedung_a", "gedung_b", 36.0],
+        ["parkir", "perpus", 41.0], ["parkir", "gedung_a", 42.0], ["gedung_a", "perpus", 46.0],
+        ["gedung_b", "lab", 35.0], ["perpus", "lab", 46.0]
+      ];
+
+      const DEFAULT_QUEUES = { krs: 12, cuti: 6, admin: 4 };
+
+      const state = {
+        theme: "dark", showIntents: false, activeChatId: null, chats: [], isSending: false,
+        queues: { ...DEFAULT_QUEUES }, routeStart: "gerbang", routeGoal: "lab", routeAlgo: "A*",
+        scheduleDayFilter: "Semua",
+        checkedDocs: { cuti: { formulir_cuti: true, transkrip_sementara: true }, krs: { persetujuan_pa: true }, administrasi: { ktm_aktif: true } },
+        lastModalTrigger: null
+      };
+
+      function fmtId(val, dec = 1) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return "-";
+        return Number(val).toFixed(dec).replace(".", ",");
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+
+      function formatInlineMarkdown(escapedText) {
+        const codeTokens = [];
+        let out = escapedText.replace(/`([^`\n]+)`/g, function (_, code) {
+          const idx = codeTokens.length;
+          codeTokens.push('<code class="inline-code">' + code + '</code>');
+          return "@@CODE" + idx + "@@";
+        });
+        out = out.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+        out = out.replace(/(^|[\s(])_([^_\n]+)_(?=[\s.,!?;:)]|$)/g, "$1<em>$2</em>");
+        out = out.replace(/@@CODE(\d+)@@/g, function (_, idx) { return codeTokens[Number(idx)] || ""; });
+        return out;
+      }
+
+      function formatMarkdown(raw) {
+        const escaped = escapeHtml(raw || "");
+        const lines = escaped.split(/\r?\n/);
+        const blocks = [];
+        let listType = null, listItems = [], paraLines = [];
+
+        function flushPara() {
+          if (paraLines.length > 0) {
+            blocks.push("<p>" + paraLines.map(formatInlineMarkdown).join("<br>") + "</p>");
+            paraLines = [];
+          }
+        }
+        function flushList() {
+          if (listType && listItems.length > 0) {
+            const tag = listType === "ol" ? "ol" : "ul";
+            blocks.push("<" + tag + ">" + listItems.map((i) => "<li>" + formatInlineMarkdown(i) + "</li>").join("") + "</" + tag + ">");
+            listType = null; listItems = [];
+          }
+        }
+
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed) { flushPara(); flushList(); continue; }
+          const ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
+          const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+          if (ulMatch) { flushPara(); if (listType !== "ul") { flushList(); listType = "ul"; } listItems.push(ulMatch[1]); }
+          else if (olMatch) { flushPara(); if (listType !== "ol") { flushList(); listType = "ol"; } listItems.push(olMatch[1]); }
+          else { flushList(); paraLines.push(trimmed); }
+        }
+        flushPara(); flushList();
+        return blocks.join("") || "<p></p>";
+      }
+
+      function resetBackendSession(sessionId) {
+        if (!USE_LIVE_API || !sessionId) return;
+        fetch(RESET_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ session_id: sessionId })
+        }).catch(() => {});
+      }
+
+      function updateConnectionLabels() {
+        const footnote = document.getElementById("sidebar-footnote");
+        const micro = document.getElementById("composer-micro");
+        if (USE_LIVE_API) {
+          if (footnote) footnote.textContent = "Terhubung Flask · SDT16016 UPGRISBA";
+          if (micro) micro.textContent = "Terhubung ke Flask · SDT16016 · Enter untuk kirim";
+        } else {
+          if (footnote) footnote.textContent = "Mode demo lokal · SDT16016 UPGRISBA";
+          if (micro) micro.textContent = "Mode demo lokal (file://) · Enter untuk kirim";
+        }
+      }
+
+      async function checkServerStatus() {
+        const pill = document.getElementById("serverStatus");
+        if (!pill) return;
+        const textEl = pill.querySelector(".text");
+        if (!USE_LIVE_API) {
+          pill.classList.add("offline");
+          if (textEl) textEl.textContent = "Lokal";
+          return;
+        }
+        try {
+          const res = await fetch("/", { method: "HEAD", cache: "no-store" });
+          const online = res.ok;
+          pill.classList.toggle("offline", !online);
+          if (textEl) textEl.textContent = online ? "Online" : "Offline";
+        } catch (err) {
+          pill.classList.add("offline");
+          if (textEl) textEl.textContent = "Offline";
+        }
+      }
+
+      function loadTheme() {
+        try {
+          const saved = localStorage.getItem(STORAGE_THEME);
+          if (saved === "light" || saved === "dark") state.theme = saved;
+        } catch (e) {}
+        applyTheme(state.theme, false);
+      }
+
+      function applyTheme(theme, persist = true) {
+        state.theme = theme;
+        document.documentElement.setAttribute("data-theme", theme);
+        const isDark = theme === "dark";
+        const sw = document.getElementById("switch-theme");
+        const label = document.getElementById("theme-label");
+        const iconSlot = document.getElementById("theme-icon-slot");
+        const mobileIcon = document.getElementById("mobile-theme-icon");
+        if (sw) sw.setAttribute("aria-checked", String(isDark));
+        if (label) label.textContent = isDark ? "Mode gelap" : "Mode terang";
+        const moonSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+        const sunSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>`;
+        if (iconSlot) iconSlot.innerHTML = isDark ? moonSvg : sunSvg;
+        if (mobileIcon) mobileIcon.innerHTML = isDark ? moonSvg : sunSvg;
+        if (persist) { try { localStorage.setItem(STORAGE_THEME, theme); } catch (e) {} }
+      }
+
+      function calcFuzzy(key, count) {
+        const q = Math.max(0, Math.min(30, Number(count)));
+        const curves = { krs: [[0, 0], [12, 48.9], [20, 72.5], [30, 92.0]], cuti: [[0, 0], [6, 36.4], [15, 66.0], [30, 91.5]], admin: [[0, 0], [4, 16.3], [12, 47.0], [22, 74.0], [30, 90.0]] };
+        const pts = curves[key] || curves.krs;
+        let score = 0;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
+          if (q >= x0 && q <= x1) { score = y0 + ((q - x0) / (x1 - x0)) * (y1 - y0); break; }
+        }
+        score = Math.round(score * 10) / 10;
+        let level = "Rendah", colorVar = "var(--ok)";
+        if (score >= 60) { level = "Tinggi"; colorVar = "var(--bad)"; }
+        else if (score >= 32) { level = "Sedang"; colorVar = "var(--warn)"; }
+        return { score, level, colorVar };
+      }
+
+      function buildAdj() {
+        const adj = {};
+        Object.keys(CAMPUS_NODES).forEach((k) => { adj[k] = []; });
+        CAMPUS_EDGES.forEach(([u, v, w]) => { adj[u].push({ id: v, w }); adj[v].push({ id: u, w }); });
+        return adj;
+      }
+      function hDist(a, b) { const na = CAMPUS_NODES[a], nb = CAMPUS_NODES[b]; return Math.hypot(na.x - nb.x, na.y - nb.y); }
+      function sumDist(path, adj) {
+        let total = 0;
+        for (let i = 0; i < path.length - 1; i++) { const e = adj[path[i]].find((x) => x.id === path[i + 1]); total += e ? e.w : 0; }
+        return total;
+      }
+      function findRoute(algo, start, goal) {
+        const adj = buildAdj();
+        if (start === goal) return { path: [start], dist: 0, expanded: [start] };
+        if (algo === "BFS") {
+          const q = [[start]], visited = new Set([start]), expanded = [];
+          while (q.length > 0) {
+            const path = q.shift(), cur = path[path.length - 1]; expanded.push(cur);
+            if (cur === goal) return { path, dist: sumDist(path, adj), expanded };
+            for (const nxt of adj[cur]) { if (!visited.has(nxt.id)) { visited.add(nxt.id); q.push([...path, nxt.id]); } }
+          }
+        }
+        if (algo === "Greedy") {
+          const open = [start], came = {}, visited = new Set(), expanded = [];
+          while (open.length > 0) {
+            open.sort((a, b) => hDist(a, goal) - hDist(b, goal));
+            const cur = open.shift(); if (visited.has(cur)) continue;
+            visited.add(cur); expanded.push(cur);
+            if (cur === goal) { const path = [cur]; while (came[path[0]]) path.unshift(came[path[0]]); return { path, dist: sumDist(path, adj), expanded }; }
+            for (const nxt of adj[cur]) { if (!visited.has(nxt.id)) { if (!(nxt.id in came)) came[nxt.id] = cur; open.push(nxt.id); } }
+          }
+        }
+        const open = [start], came = {}, g = { [start]: 0 }, f = { [start]: hDist(start, goal) }, expanded = [];
+        while (open.length > 0) {
+          open.sort((a, b) => (f[a] ?? Infinity) - (f[b] ?? Infinity));
+          const cur = open.shift(); expanded.push(cur);
+          if (cur === goal) { const path = [cur]; while (came[path[0]]) path.unshift(came[path[0]]); return { path, dist: sumDist(path, adj), expanded }; }
+          for (const nxt of adj[cur]) {
+            const tent = g[cur] + nxt.w;
+            if (tent < (g[nxt.id] ?? Infinity)) { came[nxt.id] = cur; g[nxt.id] = tent; f[nxt.id] = tent + hDist(nxt.id, goal); if (!open.includes(nxt.id)) open.push(nxt.id); }
+          }
+        }
+        return { path: [start], dist: 0, expanded };
+      }
+
+      function renderRouteSvg(result, interactive) {
+        const activePairs = new Set();
+        for (let i = 0; i < result.path.length - 1; i++) {
+          activePairs.add(`${result.path[i]}-${result.path[i + 1]}`); activePairs.add(`${result.path[i + 1]}-${result.path[i]}`);
+        }
+        const edges = CAMPUS_EDGES.map(([u, v, w]) => {
+          const a = CAMPUS_NODES[u], b = CAMPUS_NODES[v], active = activePairs.has(`${u}-${v}`);
+          const mx = (a.sx + b.sx) / 2, my = (a.sy + b.sy) / 2;
+          return `<line x1="${a.sx}" y1="${a.sy}" x2="${b.sx}" y2="${b.sy}" stroke="${active ? "var(--accent)" : "var(--border)"}" stroke-width="${active ? 3 : 1.5}" stroke-linecap="round" />
+            <rect x="${mx - 16}" y="${my - 9}" width="32" height="18" rx="4" fill="var(--bg)" stroke="var(--border)" stroke-width="1" />
+            <text x="${mx}" y="${my + 3.5}" text-anchor="middle" fill="${active ? "var(--accent)" : "var(--text-muted)"}" font-size="10.5" font-family="JetBrains Mono, monospace">${w.toFixed(0)}m</text>`;
+        }).join("");
+        const nodes = Object.values(CAMPUS_NODES).map((n) => {
+          const inPath = result.path.includes(n.id), isEnd = n.id === result.path[0] || n.id === result.path[result.path.length - 1];
+          const ly = n.lp === "top" ? n.sy - 16 : n.sy + 24;
+          const cursorStyle = interactive ? 'style="cursor:pointer;" data-map-node="' + n.id + '"' : "";
+          return `<g ${cursorStyle}><circle cx="${n.sx}" cy="${n.sy}" r="${isEnd ? 8.5 : 6.5}" fill="${isEnd ? "var(--accent)" : (inPath ? "var(--surface)" : "var(--bg)")}" stroke="${inPath ? "var(--accent)" : "var(--text-muted)"}" stroke-width="${inPath ? 2 : 1.5}" />
+            <text x="${n.sx}" y="${ly}" text-anchor="middle" fill="${inPath ? "var(--text)" : "var(--text-muted)"}" font-size="11.5" font-weight="${inPath ? 500 : 400}" font-family="Plus Jakarta Sans, sans-serif">${n.name}</text></g>`;
+        }).join("");
+        return `<svg viewBox="0 0 640 272" role="img" aria-label="Peta graf kampus UPGRISBA">${edges}${nodes}</svg>`;
+      }
+
+      function classifyLocal(text) {
+        const q = text.toLowerCase();
+        const rules = [
+          { intent: "rute_kampus", model: "local-demo", score: 0.94, kws: ["rute", "arah", "gedung", "gerbang", "parkir", "perpus", "jalan", "astar", "bfs", "greedy", "ke lab"] },
+          { intent: "prioritas_layanan", model: "local-demo", score: 0.92, kws: ["antre", "antri", "loket", "fuzzy", "prioritas", "rame", "ramai", "sepi", "tunggu"] },
+          { intent: "cuti", model: "local-demo", score: 0.91, kws: ["cuti", "syarat", "berkas", "dokumen", "krs", "surat", "administrasi", "cek", "checklist"] },
+          { intent: "evaluasi_model", model: "local-demo", score: 0.93, kws: ["akurasi", "svm", "mlp", "neural", "evaluasi", "model", "metrik", "f1", "intent"] },
+          { intent: "bimbingan", model: "local-demo", score: 0.90, kws: ["bimbingan", "ga", "genetika", "dosen", "pa", "konsultasi", "bentrok"] },
+          { intent: "ruangan_kelas", model: "local-demo", score: 0.90, kws: ["ruang", "kosong", "kapasitas", "kursi", "terpakai", "perbaikan", "brp"] },
+          { intent: "jadwal_kuliah", model: "local-demo", score: 0.92, kws: ["jadwal", "jdwl", "kuliah", "kls", "kelas", "bsk", "senin", "selasa", "rabu", "kamis", "jumat", "mk"] },
+          { intent: "sapaan", model: "local-demo", score: 0.96, kws: ["halo", "hai", "hi", "pagi", "siang", "sore", "malam", "assalamualaikum", "makasih", "terima kasih"] }
+        ];
+        for (const r of rules) { if (r.kws.some((k) => q.includes(k))) return { intent: r.intent, intent_label: r.intent, model: r.model, confidence: r.score }; }
+        return { intent: "fallback", intent_label: "Klarifikasi Pertanyaan", model: "local-demo", confidence: 0.58 };
+      }
+
+      function buildScheduleBlockHtml() {
+        const day = state.scheduleDayFilter;
+        const rows = (day === "Semua" ? SCHEDULE_DATA : SCHEDULE_DATA.filter((r) => r.hari === day))
+          .map((r) => `<tr><td class="mono">${r.kode}</td><td>${r.mk}</td><td>${r.hari}</td><td class="mono">${r.jam}</td><td>${r.ruang}</td><td>${r.kelas}</td></tr>`).join("");
+        const chips = ["Semua", "Senin", "Selasa", "Rabu", "Kamis", "Jumat"]
+          .map((d) => `<button type="button" class="chip-btn ${day === d ? "is-active" : ""}" data-day-filter="${d}">${d}</button>`).join("");
+        return `<div class="ctx-block" data-ctx="schedule"><div class="ctx-head"><span class="ctx-label">Contoh demo jadwal_kuliah.json</span><div class="chip-row" role="group">${chips}</div></div>
+          <div class="table-wrap"><table class="clean-table"><thead><tr><th>Kode</th><th>Mata kuliah</th><th>Hari</th><th>Jam</th><th>Ruang</th><th>Kelas</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+      }
+
+      function buildRoomsBlockHtml() {
+        const items = ROOMS_DATA.map((r) => `<div class="room-row"><div><div>${r.nama}</div><div class="room-meta">${r.gedung} · <span class="num">${r.kapasitas}</span> kursi</div></div>
+          <span class="status-dot-wrap ${r.tcls}"><span class="status-dot ${r.cls}" aria-hidden="true"></span><span>${r.status}</span></span></div>`).join("");
+        return `<div class="ctx-block"><span class="ctx-label">Contoh demo ruangan.json</span><div class="room-list">${items}</div></div>`;
+      }
+
+      function buildChecklistBlockHtml(serviceKey) {
+        const spec = CHECKLIST_DATA[serviceKey] || CHECKLIST_DATA.cuti;
+        const checkedMap = state.checkedDocs[serviceKey] || {};
+        const done = spec.items.filter((i) => checkedMap[i.id]).length, total = spec.items.length, complete = done === total;
+        const rows = spec.items.map((item) => `<label class="check-row"><input type="checkbox" data-doc-service="${serviceKey}" data-doc-id="${item.id}" ${checkedMap[item.id] ? "checked" : ""} /><span class="mono">${item.label}</span></label>`).join("");
+        return `<div class="ctx-block" data-ctx-checklist="${serviceKey}"><div class="ctx-head"><span class="ctx-label">Checklist berkas · ${spec.title}</span></div><div class="checklist-list">${rows}</div>
+          <div class="check-summary"><span class="num">${done} dari ${total} berkas lengkap</span><span class="${complete ? "text-ok" : "text-warn"}">${complete ? "Lengkap — siap diajukan ke loket BAAK" : "Lengkapi berkas yang belum dicentang"}</span></div></div>`;
+      }
+
+      function buildFuzzyBarsHtml() {
+        return [{ key: "krs", label: "KRS" }, { key: "cuti", label: "Cuti" }, { key: "admin", label: "Administrasi" }].map((x) => {
+          const count = state.queues[x.key], res = calcFuzzy(x.key, count);
+          return `<div class="fuzzy-row"><div class="fuzzy-head"><span>${x.label}</span><span class="mono" style="color:var(--text-muted);">${fmtId(res.score)} ${res.level} · ${count} antrean</span></div>
+            <div class="fuzzy-track"><div class="fuzzy-fill" style="width:${Math.max(2, res.score)}%; background-color:${res.colorVar};"></div></div></div>`;
+        }).join("");
+      }
+
+      function buildLocalReply(userText) {
+        const q = userText.toLowerCase(), cls = classifyLocal(userText);
+        if (cls.intent === "jadwal_kuliah") return { html: "<p>Mode pratinjau lokal: contoh jadwal perkuliahan Sains Data UPGRISBA.</p>", extra: buildScheduleBlockHtml(), suggestions: [], meta: cls };
+        if (cls.intent === "ruangan_kelas") return { html: "<p>Mode pratinjau lokal: contoh status ruangan saat ini.</p>", extra: buildRoomsBlockHtml(), suggestions: [], meta: cls };
+        if (cls.intent === "cuti") {
+          const key = q.includes("krs") ? "krs" : (q.includes("admin") || q.includes("surat") ? "administrasi" : "cuti");
+          return { html: `<p>Mode pratinjau lokal: dokumen wajib untuk layanan <strong>${CHECKLIST_DATA[key].title}</strong>.</p>`, extra: buildChecklistBlockHtml(key), suggestions: [], meta: cls };
+        }
+        if (cls.intent === "rute_kampus") {
+          const res = findRoute("A*", "gerbang", "lab"), names = res.path.map((id) => CAMPUS_NODES[id].name).join(" → ");
+          return { html: `<p>Mode pratinjau lokal: <strong>${names}</strong> (<span class="mono">${fmtId(res.dist)} m</span>).</p>`, extra: `<div class="ctx-block"><div class="svg-frame">${renderRouteSvg(res, false)}</div></div>`, suggestions: [], meta: cls };
+        }
+        return { html: "<p>Jalankan <code>python app.py</code> lalu buka <code>http://127.0.0.1:5000/</code> untuk tersambung ke agen AI dan data asli UPGRISBA.</p>", extra: "", suggestions: [], meta: cls };
+      }
+
+      async function loadEvaluasiLive(syncInitialSliders = false) {
+        if (!USE_LIVE_API) return;
+        try {
+          const resp = await fetch(EVAL_ENDPOINT, { method: "GET" });
+          if (!resp.ok) return;
+          const data = await resp.json();
+          const r = data.rute_demo, routeRefEl = document.getElementById("route-ref-text");
+          if (r && r.ok && routeRefEl) {
+            routeRefEl.textContent = `Live /api/evaluasi (${r.asal_nama} ke ${r.tujuan_nama}): A* ${fmtId(r.astar.jarak_m)} m (${r.astar.node_diekspansi} node) vs BFS ${fmtId(r.bfs.jarak_m)} m (${r.bfs.node_diekspansi} node) vs Greedy ${fmtId(r.greedy.jarak_m)} m (${r.greedy.node_diekspansi} node) — efisiensi ${fmtId(r.efisiensi_node_vs_bfs_pct)}%`;
+          }
+          if (syncInitialSliders && Array.isArray(data.fuzzy_antrean)) {
+            data.fuzzy_antrean.forEach((item) => {
+              const name = String(item.jenis_layanan || "").toLowerCase(), val = Number(item.jumlah_antrean);
+              if (Number.isNaN(val)) return;
+              if (name === "krs") state.queues.krs = val;
+              else if (name === "cuti") state.queues.cuti = val;
+              else if (name === "administrasi") state.queues.admin = val;
+            });
+            syncFuzzyUi();
+          }
+          const ga = data.ga_bimbingan, gaSumEl = document.getElementById("ga-summary-text"), gaBodyEl = document.getElementById("ga-table-body");
+          if (ga && Array.isArray(ga.jadwal)) {
+            if (gaSumEl) gaSumEl.textContent = `Live /api/evaluasi · fitness ${fmtId(ga.fitness)} · bentrok ${ga.jumlah_bentrok} · sesuai jam konsultasi ${ga.sesuai_jam_konsultasi}/${ga.jadwal.length} · konvergen generasi ke-${ga.konvergen_di_generasi} · ${fmtId(ga.waktu_ms, 2)} ms`;
+            if (gaBodyEl) gaBodyEl.innerHTML = ga.jadwal.map((s) => `<tr><td>${escapeHtml(s.sesi)}</td><td>${escapeHtml(s.hari)}</td><td class="mono">${escapeHtml(s.jam)}</td><td>${escapeHtml(s.ruangan)}</td><td>${escapeHtml(s.dosen)}</td></tr>`).join("");
+          }
+          const ic = data.intent_classifier, modelMetaEl = document.getElementById("model-meta-text"), modelBodyEl = document.getElementById("model-table-body");
+          if (ic && ic.status === "siap" && ic.svm && ic.neural_net) {
+            if (modelMetaEl) modelMetaEl.textContent = `Live /api/evaluasi · Dataset: ${ic.jumlah_intent} intent · ${ic.total_kalimat} kalimat (min. ${ic.minimal_per_intent}/intent)`;
+            if (modelBodyEl) {
+              const svmTrain = typeof ic.svm.waktu_latih_ms === "number" ? fmtId(ic.svm.waktu_latih_ms, 2) + " ms" : "—";
+              const svmInf = typeof ic.svm.waktu_inferensi_ms === "number" ? fmtId(ic.svm.waktu_inferensi_ms, 3) + " ms" : "—";
+              const nnTrain = typeof ic.neural_net.waktu_latih_ms === "number" ? fmtId(ic.neural_net.waktu_latih_ms, 2) + " ms" : "—";
+              const nnInf = typeof ic.neural_net.waktu_inferensi_ms === "number" ? fmtId(ic.neural_net.waktu_inferensi_ms, 3) + " ms" : "—";
+              modelBodyEl.innerHTML = `<tr><td>SVM (${escapeHtml(ic.svm.model || "SVM")})</td><td class="mono">${fmtId(ic.svm.akurasi_pct)}%</td><td class="mono">${fmtId(ic.svm.f1_macro_pct)}%</td><td class="mono">${svmTrain}</td><td class="mono">${svmInf}</td></tr>
+                <tr><td>Neural Net (${escapeHtml(ic.neural_net.model || "MLP")})</td><td class="mono">${fmtId(ic.neural_net.akurasi_pct)}%</td><td class="mono">${fmtId(ic.neural_net.f1_macro_pct)}%</td><td class="mono">${nnTrain}</td><td class="mono">${nnInf}</td></tr>`;
+            }
+          }
+        } catch (e) {}
+      }
+
+      function seedChats() {
+        return [{ id: "demo_jadwal", title: "Jadwal kelas Senin", messages: [{ role: "user", text: "Jadwal kelas hari Senin apa saja?" }, { role: "assistant", ...buildLocalReply("Jadwal kelas Senin") }] }];
+      }
+      function loadChats() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CHATS);
+          if (raw) { const parsed = JSON.parse(raw); if (Array.isArray(parsed)) { state.chats = parsed; return; } }
+        } catch (e) {}
+        state.chats = USE_LIVE_API ? [] : seedChats();
+      }
+      function saveChats() { try { localStorage.setItem(STORAGE_CHATS, JSON.stringify(state.chats)); } catch (e) {} }
+
+      const composerBox = document.getElementById("composer-box");
+      const composerInput = document.getElementById("composer-input");
+      const btnSend = document.getElementById("btn-send");
+      const slotWelcome = document.getElementById("composer-slot-welcome");
+      const slotChat = document.getElementById("composer-slot-chat");
+      const chatStream = document.getElementById("chat-stream");
+      const chatScroll = document.getElementById("chat-scroll");
+      const scrollBottomBtn = document.getElementById("scrollBottomBtn");
+      const historyList = document.getElementById("history-list");
+      const topbarChatTitle = document.getElementById("topbar-chat-title");
+      const clearConfirmModal = document.getElementById("clearConfirmModal");
+
+      function updateScrollButton() {
+        const jarakKeBawah = chatScroll.scrollHeight - chatScroll.scrollTop - chatScroll.clientHeight;
+        scrollBottomBtn.classList.toggle("show", jarakKeBawah > 180);
+      }
+
+      chatScroll.addEventListener("scroll", updateScrollButton, { passive: true });
+      scrollBottomBtn.addEventListener("click", () => {
+        chatScroll.scrollTo({ top: chatScroll.scrollHeight, behavior: "smooth" });
+      });
+
+      function placeComposer(mode) {
+        const target = mode === "chat" ? slotChat : slotWelcome;
+        if (!target.contains(composerBox)) target.appendChild(composerBox);
+      }
+
+      function renderHistory() {
+        if (state.chats.length === 0) {
+          historyList.innerHTML = `<li class="history-empty">Belum ada riwayat obrolan</li>`;
+          return;
+        }
+        historyList.innerHTML = state.chats.map((c) => `
+          <li class="history-row ${state.activeChatId === c.id ? "is-active" : ""}">
+            <button type="button" class="history-btn" data-chat-id="${escapeHtml(c.id)}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+              </svg>
+              <span class="history-title">${escapeHtml(c.title)}</span>
+            </button>
+            <button type="button" class="history-del" data-del-chat="${escapeHtml(c.id)}" aria-label="Hapus riwayat ${escapeHtml(c.title)}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6L6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </li>`).join("");
+      }
+
+      function appendMessageElement(msg, showSuggestions = true, animate = true) {
+        const wrapper = document.createElement("div");
+        const animClass = animate ? " msg-animate" : "";
+        if (msg.role === "user") {
+          wrapper.className = "msg-user" + animClass;
+          wrapper.innerHTML = `<div class="msg-user-bubble">${escapeHtml(msg.text)}</div>`;
+        } else {
+          const meta = msg.meta || { intent: "fallback", intent_label: "Klarifikasi", model: "hybrid", confidence: 0 };
+          const intentText = meta.intent_label && meta.intent_label !== meta.intent ? `${meta.intent_label} (${meta.intent})` : meta.intent;
+          const modelText = meta.model || meta.module || "hybrid";
+          const confNum = typeof meta.confidence === "number" ? meta.confidence : 0;
+          const suggestions = showSuggestions && Array.isArray(msg.suggestions) ? msg.suggestions : [];
+          const sugHtml = suggestions.length > 0 ? `<div class="suggestion-row" aria-label="Pertanyaan lanjutan">${suggestions.map((s) => `<button type="button" class="suggestion-chip" data-suggestion="${escapeHtml(s)}">${escapeHtml(s)}</button>`).join("")}</div>` : "";
+          wrapper.className = "msg-assistant" + animClass;
+          wrapper.innerHTML = `
+            <span class="msg-assistant-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" /><circle cx="12" cy="10" r="2.2" /><path d="M12 12.2V16.8" />
+              </svg>
+            </span>
+            <div class="msg-assistant-body">
+              <div class="msg-prose${msg.isError ? " msg-error" : ""}">${msg.html || ""}</div>
+              ${msg.extra || ""}
+              ${sugHtml}
+              <div class="intent-meta">
+                <span>intent <strong>${escapeHtml(intentText)}</strong></span>
+                <span>model <strong>${escapeHtml(modelText)}</strong></span>
+                <span>skor <strong>${fmtId(confNum * 100, 1)}%</strong></span>
+              </div>
+            </div>`;
+        }
+        chatStream.appendChild(wrapper);
+        chatScroll.scrollTop = chatScroll.scrollHeight;
+        updateScrollButton();
+      }
+
+      function openChat(chatId) {
+        const chat = state.chats.find((c) => c.id === chatId);
+        if (!chat) return;
+        state.activeChatId = chat.id;
+        document.body.classList.add("chat-active");
+        placeComposer("chat");
+        topbarChatTitle.textContent = chat.title;
+        chatStream.innerHTML = "";
+        let lastAssistantIdx = -1;
+        chat.messages.forEach((m, idx) => { if (m.role === "assistant") lastAssistantIdx = idx; });
+        chat.messages.forEach((m, idx) => appendMessageElement(m, idx === lastAssistantIdx, false));
+        renderHistory();
+        closeMobileSidebar();
+      }
+
+      function startNewChat() {
+        state.activeChatId = null;
+        document.body.classList.remove("chat-active");
+        placeComposer("welcome");
+        topbarChatTitle.textContent = "";
+        chatStream.innerHTML = "";
+        scrollBottomBtn.classList.remove("show");
+        renderHistory();
+        closeMobileSidebar();
+        composerInput.focus();
+      }
+
+      function openClearConfirm() {
+        if (!state.activeChatId) return;
+        clearConfirmModal.classList.add("is-open");
+        document.getElementById("cancelClearBtn").focus();
+      }
+
+      function closeClearConfirm() {
+        clearConfirmModal.classList.remove("is-open");
+      }
+
+      document.getElementById("btn-clear-chat").addEventListener("click", openClearConfirm);
+      document.getElementById("cancelClearBtn").addEventListener("click", closeClearConfirm);
+      clearConfirmModal.addEventListener("click", (e) => { if (e.target === clearConfirmModal) closeClearConfirm(); });
+      document.getElementById("confirmClearBtn").addEventListener("click", () => {
+        const id = state.activeChatId;
+        closeClearConfirm();
+        if (!id) return;
+        resetBackendSession(id);
+        state.chats = state.chats.filter((c) => c.id !== id);
+        saveChats();
+        startNewChat();
+      });
+
+      async function sendMessage(rawText) {
+        if (state.isSending) return;
+        const text = (rawText || "").trim();
+        if (!text) return;
+
+        state.isSending = true;
+        composerInput.value = "";
+        composerInput.style.height = "auto";
+        btnSend.disabled = true;
+
+        let chat = state.chats.find((c) => c.id === state.activeChatId);
+        if (!chat) {
+          chat = { id: "chat_" + Date.now(), title: text.length > 28 ? text.slice(0, 28) + "..." : text, messages: [] };
+          state.chats.unshift(chat);
+          state.activeChatId = chat.id;
+        }
+
+        document.body.classList.add("chat-active");
+        placeComposer("chat");
+        topbarChatTitle.textContent = chat.title;
+        renderHistory();
+        chatStream.querySelectorAll(".suggestion-row").forEach((el) => el.remove());
+
+        const userMsg = { role: "user", text };
+        chat.messages.push(userMsg);
+        appendMessageElement(userMsg, false, true);
+
+        const typingEl = document.createElement("div");
+        typingEl.className = "msg-assistant msg-animate";
+        typingEl.innerHTML = `<span class="msg-assistant-mark"></span>
+          <div class="typing-bubble" aria-label="Menyiapkan jawaban">
+            <span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>
+          </div>`;
+        chatStream.appendChild(typingEl);
+        chatScroll.scrollTop = chatScroll.scrollHeight;
+
+        let replyObj = null;
+        if (USE_LIVE_API) {
+          try {
+            const resp = await fetch(CHAT_ENDPOINT, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ message: text, session_id: chat.id })
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) {
+              replyObj = {
+                html: formatMarkdown(data.reply || `Server mengembalikan status HTTP ${resp.status}.`),
+                extra: "", suggestions: [], isError: true,
+                meta: { intent: data.intent || "error", intent_label: "Galat", model: "flask-http", confidence: 0 }
+              };
+            } else {
+              replyObj = {
+                html: formatMarkdown(data.reply || ""),
+                extra: "", suggestions: Array.isArray(data.suggestions) ? data.suggestions : [],
+                meta: {
+                  intent: data.intent || "fallback",
+                  intent_label: data.intent_label || data.intent || "fallback",
+                  model: data.model || "hybrid",
+                  confidence: typeof data.confidence === "number" ? data.confidence : 0
+                }
+              };
+            }
+          } catch (e) {
+            replyObj = {
+              html: "<p>Tidak dapat terhubung ke server Flask (<code>/chat</code>). Pastikan <code>python app.py</code> masih berjalan di port 5000 lalu coba kirim ulang.</p>",
+              extra: "", suggestions: [], isError: true,
+              meta: { intent: "network_error", intent_label: "Koneksi Gagal", model: "fetch", confidence: 0 }
+            };
+          }
+        } else {
+          await new Promise((res) => setTimeout(res, 380));
+          replyObj = buildLocalReply(text);
+        }
+
+        typingEl.remove();
+        const assistantMsg = { role: "assistant", ...replyObj };
+        chat.messages.push(assistantMsg);
+        saveChats();
+        appendMessageElement(assistantMsg, true, true);
+
+        state.isSending = false;
+        btnSend.disabled = composerInput.value.trim().length === 0;
+        composerInput.focus();
+      }
+
+      const scrim = document.getElementById("scrim");
+      const modalBackdrop = document.getElementById("modal-backdrop");
+      function closeMobileSidebar() { document.body.classList.remove("sidebar-mobile-open"); scrim.classList.remove("is-open"); }
+      function toggleSidebar() {
+        if (window.innerWidth < 768) {
+          const opening = !document.body.classList.contains("sidebar-mobile-open");
+          document.body.classList.toggle("sidebar-mobile-open", opening);
+          scrim.classList.toggle("is-open", opening);
+        } else {
+          document.body.classList.toggle("sidebar-collapsed");
+        }
+      }
+      function switchModalTab(tabKey) {
+        document.querySelectorAll(".modal-tab").forEach((btn) => {
+          const active = btn.getAttribute("data-modal-tab") === tabKey;
+          btn.classList.toggle("is-active", active); btn.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".tab-panel").forEach((panel) => { panel.classList.toggle("is-active", panel.id === `panel-${tabKey}`); });
+        if (tabKey === "route") updateModalRoute();
+        if (tabKey === "queue") syncFuzzyUi();
+        if (tabKey === "ga") loadEvaluasiLive(false);
+        if (tabKey === "route") { updateModalRoute(); loadTourScene(state.routeGoal); }
+      }
+      function openModal(tabKey, triggerEl) {
+        state.lastModalTrigger = triggerEl || document.activeElement;
+        closeMobileSidebar(); modalBackdrop.classList.add("is-open"); switchModalTab(tabKey || "route");
+        setTimeout(() => document.getElementById("btn-close-modal").focus(), 20);
+      }
+      function closeModal() {
+        modalBackdrop.classList.remove("is-open");
+        if (state.lastModalTrigger && typeof state.lastModalTrigger.focus === "function") state.lastModalTrigger.focus();
+      }
+      function populateRouteSelects() {
+        const opts = Object.values(CAMPUS_NODES).map((n) => `<option value="${n.id}">${n.name}</option>`).join("");
+        const s = document.getElementById("route-start"), g = document.getElementById("route-goal");
+        s.innerHTML = opts; g.innerHTML = opts; s.value = state.routeStart; g.value = state.routeGoal;
+      }
+      function updateModalRoute() {
+        const res = findRoute(state.routeAlgo, state.routeStart, state.routeGoal);
+        document.getElementById("modal-route-svg").innerHTML = renderRouteSvg(res, true);
+        const pathLabel = res.path.map((id) => CAMPUS_NODES[id].name).join(" → ");
+        document.getElementById("modal-route-summary").innerHTML = `<div><strong>Algoritma:</strong> <span class="mono">${state.routeAlgo}</span> · <strong>Jarak total:</strong> <span class="mono">${fmtId(res.dist)} m</span> · <strong>Node diekspansi:</strong> <span class="mono">${res.expanded.length} node</span></div><div style="margin-top:4px; color:var(--text-muted);">Jalur: ${pathLabel}</div>`;
+      }
+      function syncFuzzyUi() {
+        [{ key: "krs", slider: "slider-krs", label: "val-krs" }, { key: "cuti", slider: "slider-cuti", label: "val-cuti" }, { key: "admin", slider: "slider-admin", label: "val-admin" }].forEach((m) => {
+          const count = state.queues[m.key], res = calcFuzzy(m.key, count);
+          document.getElementById(m.slider).value = count;
+          document.getElementById(m.label).textContent = `${count} antrean · ${fmtId(res.score)} ${res.level}`;
+        });
+        const html = buildFuzzyBarsHtml(), modalBars = document.getElementById("modal-fuzzy-bars");
+        if (modalBars) modalBars.innerHTML = html;
+      }
+
+      document.getElementById("btn-collapse-sidebar").addEventListener("click", toggleSidebar);
+      document.getElementById("btn-expand-sidebar").addEventListener("click", toggleSidebar);
+      scrim.addEventListener("click", closeMobileSidebar);
+      document.getElementById("btn-new-chat").addEventListener("click", startNewChat);
+      document.getElementById("btn-home").addEventListener("click", startNewChat);
+      document.getElementById("switch-theme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark", true));
+      document.getElementById("btn-mobile-theme").addEventListener("click", () => applyTheme(state.theme === "dark" ? "light" : "dark", true));
+      document.getElementById("switch-intent").addEventListener("click", () => {
+        state.showIntents = !state.showIntents;
+        document.getElementById("switch-intent").setAttribute("aria-checked", String(state.showIntents));
+        document.body.classList.toggle("show-intents", state.showIntents);
+      });
+      composerInput.addEventListener("input", () => {
+        composerInput.style.height = "auto";
+        composerInput.style.height = Math.min(composerInput.scrollHeight, 160) + "px";
+        btnSend.disabled = state.isSending || composerInput.value.trim().length === 0;
+      });
+      composerInput.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendMessage(composerInput.value); } });
+      btnSend.addEventListener("click", () => sendMessage(composerInput.value));
+      document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+      modalBackdrop.addEventListener("click", (e) => { if (e.target === modalBackdrop) closeModal(); });
+      document.getElementById("route-start").addEventListener("change", (e) => { state.routeStart = e.target.value; updateModalRoute(); });
+      document.getElementById("route-goal").addEventListener("change", (e) => { state.routeGoal = e.target.value; updateModalRoute(); });
+      ["krs", "cuti", "admin"].forEach((key) => { document.getElementById(`slider-${key}`).addEventListener("input", (e) => { state.queues[key] = Number(e.target.value); syncFuzzyUi(); }); });
+      document.getElementById("btn-reset-fuzzy").addEventListener("click", () => { state.queues = { ...DEFAULT_QUEUES }; syncFuzzyUi(); });
+      document.getElementById("modal-intent-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const val = document.getElementById("modal-intent-input").value.trim();
+        const out = document.getElementById("modal-intent-result");
+        if (!val) { out.textContent = "Masukkan satu kalimat uji terlebih dahulu"; return; }
+        if (USE_LIVE_API) {
+          out.textContent = "Menguji kalimat ke model Flask...";
+          const probeId = "__intent_probe__";
+          try {
+            const resp = await fetch(CHAT_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: val, session_id: probeId }) });
+            const data = await resp.json().catch(() => ({}));
+            resetBackendSession(probeId);
+            if (!resp.ok) { out.textContent = `Gagal menguji (HTTP ${resp.status})`; return; }
+            const conf = typeof data.confidence === "number" ? data.confidence * 100 : 0;
+            out.textContent = `Prediksi Flask: intent "${data.intent || "-"}" (${data.intent_label || "-"}) · model ${data.model || "-"} · keyakinan ${fmtId(conf, 1)}%`;
+          } catch (err) { out.textContent = "Tidak dapat terhubung ke server Flask (/chat)"; }
+        } else {
+          const cls = classifyLocal(val);
+          out.textContent = `Prediksi (simulasi lokal): intent "${cls.intent}" · model ${cls.model} · keyakinan ${fmtId(cls.confidence * 100, 1)}%`;
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (clearConfirmModal.classList.contains("is-open")) closeClearConfirm();
+          else if (modalBackdrop.classList.contains("is-open")) closeModal();
+          else closeMobileSidebar();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        const starter = e.target.closest("[data-starter]"); if (starter) { sendMessage(starter.getAttribute("data-starter")); return; }
+        const sug = e.target.closest("[data-suggestion]"); if (sug) { sendMessage(sug.getAttribute("data-suggestion")); return; }
+        const openModalBtn = e.target.closest("[data-open-modal]"); if (openModalBtn) { openModal(openModalBtn.getAttribute("data-open-modal"), openModalBtn); return; }
+        const tabBtn = e.target.closest("[data-modal-tab]"); if (tabBtn) { switchModalTab(tabBtn.getAttribute("data-modal-tab")); return; }
+        const algoBtn = e.target.closest("[data-algo]");
+        if (algoBtn) { state.routeAlgo = algoBtn.getAttribute("data-algo"); document.querySelectorAll("[data-algo]").forEach((b) => b.classList.toggle("is-active", b === algoBtn)); updateModalRoute(); return; }
+        const mapNode = e.target.closest("[data-map-node]");
+        if (mapNode) { const nid = mapNode.getAttribute("data-map-node"); if (nid !== state.routeStart) { state.routeGoal = nid; document.getElementById("route-goal").value = nid; updateModalRoute(); } return; }
+        const delBtn = e.target.closest("[data-del-chat]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-del-chat"); resetBackendSession(id);
+          state.chats = state.chats.filter((c) => c.id !== id); saveChats();
+          if (state.activeChatId === id) startNewChat(); else renderHistory(); return;
+        }
+        const chatBtn = e.target.closest("[data-chat-id]"); if (chatBtn) { openChat(chatBtn.getAttribute("data-chat-id")); return; }
+        const dayBtn = e.target.closest("[data-day-filter]");
+        if (dayBtn) { state.scheduleDayFilter = dayBtn.getAttribute("data-day-filter"); document.querySelectorAll('[data-ctx="schedule"]').forEach((block) => { block.outerHTML = buildScheduleBlockHtml(); }); }
+      });
+      document.addEventListener("change", (e) => {
+        const cb = e.target.closest("input[data-doc-service]");
+        if (cb) {
+          const svc = cb.getAttribute("data-doc-service"), id = cb.getAttribute("data-doc-id");
+          if (!state.checkedDocs[svc]) state.checkedDocs[svc] = {};
+          state.checkedDocs[svc][id] = cb.checked;
+          document.querySelectorAll(`[data-ctx-checklist="${svc}"]`).forEach((block) => { block.outerHTML = buildChecklistBlockHtml(svc); });
+        }
+      });
+const TOUR_SCENES = {
+  // === Area Umum & Fasilitas ===
+  gerbang:     { group: "Area Umum", title: "Lobby UPGRISBA", file: "/static/img/tour/04_Lobby_UPGRISBA_1705918373.jpg" },
+  lobby_2:     { group: "Area Umum", title: "Lobby UPGRISBA II", file: "/static/img/tour/30_Lobby_UPGRISBA_II_1709213442.jpg" },
+  mushola:     { group: "Area Umum", title: "Mushola UPGRISBA", file: "/static/img/tour/05_Mushola_UPGRISBA_1705918443.jpg" },
+  parkir:      { group: "Area Umum", title: "Lapangan Basket / Area Luar", file: "/static/img/tour/06_Lapangan_Basket_1706610353.jpg" },
+  perpus:      { group: "Area Umum", title: "Perpustakaan Sains & Teknologi", file: "/static/img/tour/10_Perpustakaan_Sains_dan_Teknologi_1708337922.jpg" },
+
+  // === Ruang Pimpinan & Pascasarjana ===
+  gedung_a:    { group: "Pimpinan & Kantor", title: "Ruang Rektor (Gedung A)", file: "/static/img/tour/21_Ruang_Rektor_1708515702.jpg" },
+  wr:          { group: "Pimpinan & Kantor", title: "Ruang Wakil Rektor", file: "/static/img/tour/18_Ruang_Wakil_Rektor_1708512960.jpg" },
+  wr_12:       { group: "Pimpinan & Kantor", title: "Ruang Wakil Rektor 1 & 2", file: "/static/img/tour/19_Ruang_Wakil_Rektor_1_dan_2_1708514987.jpg" },
+  bph:         { group: "Pimpinan & Kantor", title: "Ruang BPH", file: "/static/img/tour/23_Ruang_BPH_1708515943.jpg" },
+  pasca:       { group: "Pimpinan & Kantor", title: "Ruang Pascasarjana", file: "/static/img/tour/22_Ruang_Pascasarjana_1708515878.jpg" },
+  depan_pasca: { group: "Pimpinan & Kantor", title: "Depan Ruang Pascasarjana", file: "/static/img/tour/29_Depan_Ruang_Pascasarjana_1708520130.jpg" },
+
+  // === Prodi & Saintek ===
+  lab:         { group: "Prodi & Saintek", title: "Ruang Saintek / Lab", file: "/static/img/tour/20_Ruang_Saintek_1708515645.jpg" },
+  if_prodi:    { group: "Prodi & Saintek", title: "Prodi Informatika", file: "/static/img/tour/01_Prodi_Informatika_1705946205.jpg" },
+  ti_prodi:    { group: "Prodi & Saintek", title: "Prodi Teknologi Informasi", file: "/static/img/tour/17_Prodi_Teknologi_Infomasi_1708338956.jpg" },
+  mtk_prodi:   { group: "Prodi & Saintek", title: "Prodi Matematika", file: "/static/img/tour/24_Prodi_Matematika_1708515981.jpg" },
+  pif_prodi:   { group: "Prodi & Saintek", title: "Prodi Pendidikan Informatika", file: "/static/img/tour/31_Prodi_Pendidikan_Informatika_1709213819.jpg" },
+  pfis_prodi:  { group: "Prodi & Saintek", title: "Prodi Pendidikan Fisika", file: "/static/img/tour/32_Prodi_Pendidikan_Fisika_1709213857.jpg" },
+
+  // === Gedung D Lantai 1 ===
+  gedung_b:    { group: "Gedung D — Lantai 1", title: "Lantai 1 Gedung D", file: "/static/img/tour/02_Lantai_1_Gedung_D_1705914914.jpg" },
+  d1_kiri:     { group: "Gedung D — Lantai 1", title: "Lantai 1 Gedung D — Kiri", file: "/static/img/tour/07_Lantai_1_Gedung_D_-_Kiri_1708516479.jpg" },
+  d1_kiri2:    { group: "Gedung D — Lantai 1", title: "Lantai 1 Gedung D — Kiri II", file: "/static/img/tour/11_Lantai_1_Gedung_D_-_Kiri_II_1708338512.jpg" },
+  d1_kanan:    { group: "Gedung D — Lantai 1", title: "Lantai 1 Gedung D — Kanan", file: "/static/img/tour/28_Lantai_1_Gedung_D_-_Kanan_1708518645.jpg" },
+  d1_kanan2:   { group: "Gedung D — Lantai 1", title: "Lantai 1 Gedung D — Kanan II", file: "/static/img/tour/27_Lantai_1_Gedung_D_-_Kanan_II_1708518172.jpg" },
+
+  // === Gedung D Lantai 2 ===
+  d2:          { group: "Gedung D — Lantai 2", title: "Lantai 2 Gedung D", file: "/static/img/tour/03_Lantai_2_Gedung_D_1705914985.jpg" },
+  d2_kiri:     { group: "Gedung D — Lantai 2", title: "Lantai 2 Gedung D — Kiri", file: "/static/img/tour/08_Lantai_2_Gedung_D_-_Kiri_1708516079.jpg" },
+  d2_kiri2:    { group: "Gedung D — Lantai 2", title: "Lantai 2 Gedung D — Kiri II", file: "/static/img/tour/12_Lantai_2_Gedung_D_-_Kiri_II_1708338589.jpg" },
+  d2_kanan:    { group: "Gedung D — Lantai 2", title: "Lantai 2 Gedung D — Kanan", file: "/static/img/tour/25_Lantai_2_Gedung_D_-_Kanan_1708516182.jpg" },
+  d2_kanan2:   { group: "Gedung D — Lantai 2", title: "Lantai 2 Gedung D — Kanan II", file: "/static/img/tour/26_Lantai_2_Gedung_D_-_Kanan_II_1708516219.jpg" },
+
+  // === Gedung D Lantai 3 & 4 ===
+  d3:          { group: "Gedung D — Lantai 3 & 4", title: "Lantai 3 Gedung D", file: "/static/img/tour/13_Lantai_3_Gedung_D_1708338651.jpg" },
+  d3_kiri:     { group: "Gedung D — Lantai 3 & 4", title: "Lantai 3 Gedung D — Kiri", file: "/static/img/tour/14_Lantai_3_Gedung_D_-_Kiri_1708338789.jpg" },
+  d3_kiri2:    { group: "Gedung D — Lantai 3 & 4", title: "Lantai 3 Gedung D — Kiri II", file: "/static/img/tour/15_Lantai_3_Gedung_D_-_Kiri_II_1708338805.jpg" },
+  d3_kanan:    { group: "Gedung D — Lantai 3 & 4", title: "Lantai 3 Gedung D — Kanan", file: "/static/img/tour/09_Lantai_3_Gedung_D_-_Kanan_1708444285.jpg" },
+  d3_kanan2:   { group: "Gedung D — Lantai 3 & 4", title: "Lantai 3 Gedung D — Kanan II", file: "/static/img/tour/16_Lantai_3_Gedung_D_-_Kanan_II_1708338837.jpg" },
+  d4:          { group: "Gedung D — Lantai 3 & 4", title: "Lantai 4 Gedung D", file: "/static/img/tour/34_Lantai_4_Gedung_D_1709277105.jpg" }
+};
+
+const TOUR_KEYS = Object.keys(TOUR_SCENES);
+let currentTourKey = "gerbang";
+let pnlmViewer = null;
+
+function initTourChips() {
+  const sel = document.getElementById("tour-scene-select");
+  if (!sel) return;
+  const groups = {};
+  Object.entries(TOUR_SCENES).forEach(([id, s]) => {
+    if (!groups[s.group]) groups[s.group] = [];
+    groups[s.group].push({ id, title: s.title });
+  });
+  sel.innerHTML = Object.entries(groups)
+    .map(([g, items]) => `<optgroup label="${g}">${items.map((x) => `<option value="${x.id}">${x.title}</option>`).join("")}</optgroup>`)
+    .join("");
+  sel.addEventListener("change", (e) => loadTourScene(e.target.value));
+
+  const prevBtn = document.getElementById("tour-prev-btn");
+  const nextBtn = document.getElementById("tour-next-btn");
+  if (prevBtn) {
+    prevBtn.addEventListener("click", () => {
+      const idx = (TOUR_KEYS.indexOf(currentTourKey) - 1 + TOUR_KEYS.length) % TOUR_KEYS.length;
+      loadTourScene(TOUR_KEYS[idx]);
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener("click", () => {
+      const idx = (TOUR_KEYS.indexOf(currentTourKey) + 1) % TOUR_KEYS.length;
+      loadTourScene(TOUR_KEYS[idx]);
+    });
+  }
+}
+
+function loadTourScene(nodeId) {
+  const key = TOUR_SCENES[nodeId] ? nodeId : "gerbang";
+  currentTourKey = key;
+  const scene = TOUR_SCENES[key];
+  const titleEl = document.getElementById("tour-scene-title");
+  if (titleEl) titleEl.textContent = scene.title;
+  const sel = document.getElementById("tour-scene-select");
+  if (sel) sel.value = key;
+
+  if (typeof pannellum === "undefined") return;
+  if (pnlmViewer) {
+    try { pnlmViewer.destroy(); } catch (e) {}
+  }
+  pnlmViewer = pannellum.viewer("panorama-viewer", {
+    type: "equirectangular",
+    panorama: scene.file,
+    autoLoad: true,
+    showControls: true,
+    hfov: 100
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const mapNode = e.target.closest("[data-map-node]");
+  if (mapNode) {
+    loadTourScene(mapNode.getAttribute("data-map-node"));
+  }
+});
+
+initTourChips();
+function loadTourScene(nodeId) {
+  const scene = TOUR_SCENES[nodeId] || TOUR_SCENES.gerbang;
+  const titleEl = document.getElementById("tour-scene-title");
+  if (titleEl) titleEl.textContent = scene.title;
+
+  document.querySelectorAll("[data-tour-node]").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.getAttribute("data-tour-node") === nodeId);
+  });
+
+  if (typeof pannellum === "undefined") return;
+  if (pnlmViewer) {
+    try { pnlmViewer.destroy(); } catch (e) {}
+  }
+  pnlmViewer = pannellum.viewer("panorama-viewer", {
+    type: "equirectangular",
+    panorama: scene.file,
+    autoLoad: true,
+    showControls: true,
+    hfov: 100
+  });
+}
+
+document.addEventListener("click", (e) => {
+  const tourBtn = e.target.closest("[data-tour-node]");
+  if (tourBtn) {
+    loadTourScene(tourBtn.getAttribute("data-tour-node"));
+    return;
+  }
+  const mapNode = e.target.closest("[data-map-node]");
+  if (mapNode) {
+    loadTourScene(mapNode.getAttribute("data-map-node"));
+  }
+});
+
+initTourChips();
+      loadTheme();
+      updateConnectionLabels();
+      checkServerStatus();
+      setInterval(checkServerStatus, 15000);
+      loadChats();
+      renderHistory();
+      populateRouteSelects();
+      updateModalRoute();
+      syncFuzzyUi();
+      loadEvaluasiLive(true);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+// $(document).ready(function () {
+//   var divHeight = $(".kalender-akademik .col-lg-8").height();
+//   $(".kalender-akademik .col-lg-4").css("height", divHeight + "px");
+// });
+
+var calendar;
+
+function eventInitiate() {
+  $(".fc-event-title").each(function () {
+    var title = $(this).html();
+    $(this).parent().prop("title", title);
+    $(this).parent().attr("data-bs-toggle", "tooltip");
+  });
+
+  // activate bs tooltip
+  var tooltipTriggerList = [].slice.call(
+    document.querySelectorAll('[data-bs-toggle="tooltip"]')
+  );
+  var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+    return new bootstrap.Tooltip(tooltipTriggerEl);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  var calendarEl = document.getElementById("calendar");
+  var urlRequest;
+
+  calendar = new FullCalendar.Calendar(calendarEl, {
+    locale: "id",
+    initialView: "dayGridMonth",
+    initialDate: new Date(),
+    aspectRatio: window.innerWidth < 575.98 ? 0.7 : 1,
+    headerToolbar: {
+      right: "",
+      left: "prev,title,next",
+    },
+    eventDisplay: "list-item",
+    dayMaxEvents: true,
+    dayMaxEvents: window.innerWidth < 575.98 ? 3 : 2,
+    moreLinkContent: function (args) {
+      if ($(window).width() < 575.98) {
+        return "Detail";
+      } else {
+        return "Ada " + args.num + " Lainnya";
+      }
+    },
+    events: function (fetchInfo, callback) {
+      var events = [];
+      var lastDay = new Date(fetchInfo.endStr);
+      var dEnd = new Date(
+        lastDay.getFullYear(),
+        lastDay.getMonth() + 1,
+        0
+      ).getDate();
+      var startStr =
+        fetchInfo.startStr.split("-")[0] +
+        "-" +
+        fetchInfo.startStr.split("-")[1];
+      var startFull =
+        fetchInfo.startStr.split("-")[0] +
+        "-" +
+        fetchInfo.startStr.split("-")[1] +
+        "-01";
+      var endStr =
+        fetchInfo.endStr.split("-")[0] + "-" + fetchInfo.endStr.split("-")[1];
+      var endFull =
+        fetchInfo.endStr.split("-")[0] +
+        "-" +
+        fetchInfo.endStr.split("-")[1] +
+        "-" +
+        dEnd;
+      urlRequest =
+        ajaxUrl +
+        "/getKegiatanAkademik/" +
+        $("#select-periode").val() +
+        "/" +
+        startStr +
+        "/" +
+        endStr +
+        "/" +
+        startFull +
+        "/" +
+        endFull;
+      var cs = $("input.cs:checked");
+      var idkalenders = [];
+
+      if (cs.length > 0) {
+        cs.each(function (idex, item) {
+          idkalenders.push(item.value);
+        });
+
+        $.ajax({
+          method: "POST",
+          url: urlRequest,
+          data: { idkalender: idkalenders },
+          dataType: "json",
+          success: function (response) {
+            if (response.length != 0) {
+              for (let i = 0; i < response.length; i++) {
+                const res = response[i];
+                var kegiatan;
+                if (res.flaglibur) {
+                  kegiatan = {
+                    id: res.idjeniskegiatan,
+                    cid: res.idjeniskegiatan,
+                    title: res.namajeniskegiatan,
+                    startRecur: res.tglawal,
+                    endRecur: new Date(res.tglselesai),
+                    className: "event-holiday",
+                    backgroundColor: "#ff0000",
+                  };
+                } else {
+                  kegiatan = {
+                    id: res.idjeniskegiatan,
+                    cid: res.idjeniskegiatan,
+                    title: res.namajeniskegiatan,
+                    startRecur: res.tglawal,
+                    endRecur: new Date(res.tglselesai),
+                    backgroundColor: res.bgcolor,
+                  };
+                }
+                events.push(kegiatan);
+              }
+            }
+            callback(events);
+          },
+        });
+      } 
+      // else {
+      //   if (calendar) {
+      //     calendar.removeAllEvents();
+      //   }
+      // }
+    },
+  });
+  calendar.render();
+});
+
+// select2
+$(document).ready(function () {
+  $(".select-2-siakad").select2({
+    dropdownPosition: "below",
+    theme: "classic",
+  });
+
+  $("#select-periode").select2({
+    dropdownPosition: "below",
+    theme: "classic",
+    placeholder: "Pilih Periode",
+  });
+});
+
+// checkbox
+$(document).ajaxStop(function () {
+  function filterNumber() {
+    var selectedCount = $(".modal-cs:checked").length;
+    $("#apply-kal-filter #number").html("(" + selectedCount + ")");
+    if (selectedCount == "0") {
+      $("#clear-kal-filter").addClass("d-none");
+      $("#reset-kal-filter").removeClass("d-none");
+    } else {
+      $("#clear-kal-filter").removeClass("d-none");
+      $("#reset-kal-filter").addClass("d-none");
+    }
+  }
+
+  jQuery.eachBack = function (obj, callback) {
+    var revKeys = [];
+    $.each(obj, function (rind, rval) {
+      revKeys.push(rind);
+    });
+    revKeys.reverse();
+    $.each(revKeys, function (kind, i) {
+      if (callback.call(obj[i], i, obj[i]) === false) {
+        return false;
+      }
+    });
+    return obj;
+  };
+  jQuery.fn.eachBack = function (callback, args) {
+    return jQuery.eachBack(this, callback, args);
+  };
+
+  function reorderCheckbox() {
+    $(".cs").eachBack(function () {
+      var x = this.checked;
+      if (x) {
+        var parent = this.closest(".checkbox");
+        var grandparent = this.closest(".checkboxes");
+        grandparent.prepend(parent);
+      }
+    });
+  }
+  var modalFilterKalender = document.getElementById("modal-kalender-filter");
+  modalFilterKalender.addEventListener("show.bs.modal", function () {
+    $(".cs").each(function () {
+      var x = this.checked;
+      var checkval = $(this).val();
+      $(".modal-cs")
+        .filter(function () {
+          return this.value == checkval;
+        })
+        .prop("checked", x);
+    });
+    filterme();
+    filterNumber();
+  });
+
+  //tanggal merah
+  $("#select-periode").on("change", function () {
+    // hapus tgl merah kalo ganti periode
+    $(".event-holiday")
+      .parent()
+      .parent()
+      .parent()
+      .parent()
+      .removeClass("holiday");
+  });
+  $(".event-holiday").parent().parent().parent().parent().addClass("holiday");
+
+  //! START OF CHECKBOX MODAL
+  // match modal checkbox and sidemenu checkbox
+  $(".cs").change(function () {
+    var x = this.checked;
+    var checkval = $(this).val();
+    $(".modal-cs")
+      .filter(function () {
+        return this.value == checkval;
+      })
+      .prop("checked", x);
+    filterme();
+    filterNumber();
+  });
+
+  // clear filter on modal
+  $("#clear-kal-filter").click(function () {
+    $(".modal-cs").prop("checked", false);
+    filterNumber();
+  });
+
+  // reset filter on modal
+  $("#reset-kal-filter").click(function () {
+    $(".modal-cs").prop("checked", true);
+    filterNumber();
+  });
+
+  // apply filter on modal
+  $("#apply-kal-filter").click(function () {
+    // if (this.checked) {
+    //   calendar.refetchEvents();
+    // } else {
+      // calendar.removeAllEvents();
+    // }
+
+    calendar.removeAllEvents();
+    filterme();
+    eventInitiate();
+    $(".modal-cs").each(function () {
+      var x = this.checked;
+      var checkval = $(this).val();
+      $(".cs")
+        .filter(function () {
+          return this.value == checkval;
+        })
+        .prop("checked", x);
+    });
+    calendar.refetchEvents();
+    reorderCheckbox();
+  });
+
+  filterNumber();
+  $(".modal-cs").on("change", function () {
+    filterNumber();
+  });
+  //! END OF CHECKBOX MODAL
+
+  // apply color to checkbox
+  $("#section-filter-event > .checkboxes .checkbox input").each(function () {
+    var $color = $(this).attr("data-color");
+    $(this).css({ "background-color": $color }).css({ "border-color": $color });
+  });
+});
+
+//!view switcher
+function calendarView(e) {
+  $(e).siblings().removeClass("active");
+  $(e).addClass("active");
+  $(".calendar-view").show();
+  $(".list-view").hide();
+  calendar.refetchEvents();
+  eventInitiate();
+}
+function listView(e) {
+  $(e).siblings().removeClass("active");
+  $(e).addClass("active");
+  $(".calendar-view").hide();
+  $(".list-view").show();
+  otable.columns.adjust().draw();
+  styleTable();
+}
+//!endof view switcher
+
+//! startof table fucntions
+$(function () {
+  otable = $("#kalender-akademik-table").DataTable({
+    pageLength: 10,
+    ordering: false,
+    lengthChange: false,
+    pagingType: "simple_numbers",
+    scrollX: true,
+    scrollCollapse: true,
+    language: {
+      emptyTable: "Tidak ada kegiatan",
+      // info: "Menampilkan kegiatan ke _START_ sampai _END_ dari _MAX_ kegiatan",
+      // info: "Menampilkan halaman _PAGE_ dari _PAGES_",
+      info: "",
+      // infoEmpty: "Tidak ada kegiatan",
+      infoEmpty: "",
+      infoFiltered: "Menampilkan dari total _MAX_ kegiatan",
+      // infoFiltered: "",
+      infoPostFix: "",
+      loadingRecords: "Mengambil data...",
+      processing: "Memproses...",
+      zeroRecords: "Pencarian tidak ditemukan",
+      paginate: {
+        first: "<span class='material-icons-round'>first_page</span>",
+        last: "<span class='material-icons-round'>last_page</span>",
+        next: "<span class='material-icons-round'>navigate_next</span>",
+        previous: "<span class='material-icons-round'>navigate_before</span>",
+      },
+    },
+  });
+});
+
+jQuery.fn.hasScrollbar = function () {
+  // Used like $('#my-id').hasScrollbar();
+
+  var scrollWidth = this.get(0).scrollWidth;
+  if (this.width() < scrollWidth) return true;
+  else return false;
+};
+function styleTable() {
+  if (
+    $("#kalender-akademik-table")
+      .closest(".dataTables_scrollBody")
+      .hasScrollbar()
+  ) {
+    $("#kalender-akademik-table")
+      .closest(".dataTables_wrapper")
+      .addClass("scrolled-left");
+    $(".dataTables_wrapper .dataTables_scrollBody").on("scroll", function () {
+      var positionLeft = $(this).scrollLeft();
+      var maxScrollLeft =
+        $(this).get(0).scrollWidth - $(this).get(0).clientWidth;
+      if (positionLeft == "0") {
+        $(this).closest(".dataTables_wrapper").addClass("scrolled-left");
+      } else {
+        $(this).closest(".dataTables_wrapper").removeClass("scrolled-left");
+      }
+      if (positionLeft > maxScrollLeft - 1) {
+        $(this).closest(".dataTables_wrapper").addClass("scrolled-right");
+      } else {
+        $(this).closest(".dataTables_wrapper").removeClass("scrolled-right");
+      }
+    });
+  } else {
+    $("#kalender-akademik-table")
+      .closest(".dataTables_scroll")
+      .addClass("none");
+  }
+}
+$(".search-bar button").click(function () {
+  otable.search($("#search-input-kegiatan").val()).draw();
+});
+// $("#search-input-kegiatan").on("keyup", function () {
+//   otable.search(this.value).draw();
+// });
+$("#search-input-kegiatan").keydown(function (event) {
+  if (event.which == 13) {
+    otable.search(this.value).draw();
+  }
+});
+
+function filterme() {
+  //build a regex filter string with an or(|) condition
+  var types = $(".modal-cs:checked")
+    .map(function () {
+      var text = $(this).next().find("p").html();
+      return "^" + text + "$";
+    })
+    .get()
+    .join("|");
+  //filter in column 1, with an regex, no smart filtering, no inputbox,not case sensitive
+  //  otable.fnFilter(types, 1, true, false, false, false);
+  if (types === "") {
+    otable.column(1).search(null, true, false, false).draw();
+    $("#kalender-akademik-table .dataTables_empty").html(
+      "Silakan pilih filter"
+    );
+  } else {
+    otable.column(1).search(types, true, false, false).draw();
+  }
+}
+
+//!endof table functions

@@ -1,0 +1,25 @@
+{
+  "_meta": {
+    "status_data": "CONTOH DEMO - bukan data resmi UPGRISBA"
+  },
+  "items": [
+    {
+      "jenis_layanan": "cuti",
+      "jumlah_antrean": 6,
+      "status": "buka",
+      "estimasi_menit_per_orang": 5
+    },
+    {
+      "jenis_layanan": "krs",
+      "jumlah_antrean": 12,
+      "status": "buka",
+      "estimasi_menit_per_orang": 3
+    },
+    {
+      "jenis_layanan": "administrasi",
+      "jumlah_antrean": 4,
+      "status": "buka",
+      "estimasi_menit_per_orang": 4
+    }
+  ]
+}

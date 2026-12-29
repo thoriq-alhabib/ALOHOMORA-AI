@@ -1,0 +1,35 @@
+{
+  "_meta": {
+    "status_data": "CONTOH DEMO - bukan data resmi UPGRISBA"
+  },
+  "items": [
+    {
+      "jenis": "cuti",
+      "syarat_wajib": [
+        "formulir_cuti",
+        "transkrip_sementara",
+        "surat_persetujuan_pa"
+      ],
+      "prosedur": "Serahkan berkas lengkap ke staf administrasi prodi maksimal H-3 tenggat.",
+      "lokasi": "Loket Akademik"
+    },
+    {
+      "jenis": "krs",
+      "syarat_wajib": [
+        "bukti_pembayaran",
+        "persetujuan_pa"
+      ],
+      "prosedur": "Isi KRS melalui portal SIAKAD setelah mendapat persetujuan dosen PA.",
+      "lokasi": "Portal SIAKAD / Prodi"
+    },
+    {
+      "jenis": "administrasi",
+      "syarat_wajib": [
+        "ktm",
+        "formulir_permohonan"
+      ],
+      "prosedur": "Ajukan surat keterangan aktif kuliah di loket akademik.",
+      "lokasi": "Loket Akademik"
+    }
+  ]
+}
